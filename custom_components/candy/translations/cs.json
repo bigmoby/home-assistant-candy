@@ -717,6 +717,26 @@
       }
     }
   },
+  "device": {
+    "washing_machine": {
+      "name": "Pračka"
+    },
+    "washer_dryer": {
+      "name": "Pračka se sušičkou"
+    },
+    "tumble_dryer": {
+      "name": "Sušička"
+    },
+    "oven": {
+      "name": "Trouba"
+    },
+    "dishwasher": {
+      "name": "Myčka"
+    },
+    "wine_cooler": {
+      "name": "Vinotéka"
+    }
+  },
   "selector": {
     "next_step": {
       "options": {
