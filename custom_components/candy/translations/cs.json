@@ -1,0 +1,829 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Zařízení je již nakonfigurováno",
+      "reconfigure_successful": "Změna nastavení proběhla úspěšně"
+    },
+    "error": {
+      "unknown": "Neočekávaná chyba",
+      "detect_encryption": "Nepodařilo se zjistit šifrování, zkontrolujte logy",
+      "cloud_auth": "Nepodařilo se připojit ke cloudu Simply-Fi. Zkontrolujte přihlašovací údaje a zkuste to znovu."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "ip_address": "IP adresa zařízení"
+        }
+      },
+      "select": {
+        "title": "Spotřebiče Candy nalezené ve vaší síti",
+        "description": "Vyberte zařízení, které chcete nastavit, nebo zvolte \"Zadat IP adresu ručně\".",
+        "data": {
+          "ip_address": "Zařízení"
+        }
+      },
+      "mode": {
+        "title": "Režim integrace",
+        "description": "Zvolte **Jen pro čtení**, pokud chcete spotřebič pouze sledovat bez připojení ke cloudu.\n\nZvolte **Plné ovládání**, pokud chcete programy také spouštět a zastavovat. Jednou budou potřeba přihlašovací údaje k účtu Simply-Fi. Použijí se jen ke stažení nastavení spotřebiče a nikdy se neukládají.",
+        "data": {
+          "mode": "Režim"
+        }
+      },
+      "washer_dryer": {
+        "title": "Pračka se sušičkou",
+        "description": "V režimu Jen pro čtení nelze automaticky rozlišit běžnou pračku od pračky se sušičkou. Zaškrtněte, pokud váš spotřebič umí sušit.",
+        "data": {
+          "is_washer_dryer": "Spotřebič je pračka se sušičkou"
+        }
+      },
+      "cloud": {
+        "title": "Účet Simply-Fi",
+        "description": "Zadejte přihlašovací údaje k účtu Simply-Fi / hOn.\n\nÚdaje se použijí jen ke stažení dat spotřebiče a poté se zahodí. Spotřebič už musí být zaregistrován ve službě Candy Simply-Fi.",
+        "data": {
+          "email": "E-mail",
+          "password": "Heslo"
+        }
+      },
+      "language": {
+        "title": "Jazyk spotřebiče",
+        "description": "Zvolte jazyk názvů programů a hlášení spotřebiče (připomínky, chyby a výsledky kontrol). Může se lišit od jazyka Home Assistantu.",
+        "data": {
+          "program_language": "Jazyk"
+        }
+      },
+      "maintenance": {
+        "title": "Počítadla údržby",
+        "description": "Integrace může sledovat, kdy je pračku potřeba odvápnit a vyčistit filtr. Vychází z celkového počtu pracích cyklů, stejně jako aplikace Simply-Fi.",
+        "data": {
+          "maintenance_enabled": "Zapnout počítadla údržby"
+        }
+      },
+      "maintenance_types": {
+        "title": "Výběr počítadel",
+        "description": "Kontrolní cykly se sledují vždy. Vyberte, která další počítadla chcete zapnout.",
+        "data": {
+          "maintenance_limescale_enabled": "Odvápnění",
+          "maintenance_filter_enabled": "Čištění filtru"
+        }
+      },
+      "dishwasher_settings": {
+        "title": "Nastavení myčky",
+        "description": "Nastavte hardwarové parametry myčky. Odešlou se přímo do spotřebiče přes místní Wi-Fi.",
+        "data": {
+          "water_hardness": "Tvrdost vody",
+          "dishwasher_buzzer": "Zvukový signál na konci cyklu",
+          "dishwasher_remember_last_cycle": "Pamatovat si naposledy použitý program"
+        }
+      },
+      "hardness": {
+        "title": "Tvrdost vody",
+        "description": "Vyberte tvrdost vody ve vašem místě. Podle ní se určuje, jak často se zobrazí připomínka odvápnění.",
+        "data": {
+          "water_hardness": "Tvrdost vody"
+        }
+      },
+      "maintenance_baselines": {
+        "title": "Aktuální stav počítadel",
+        "description": "U každé položky údržby zadejte zbývající počet cyklů podle aplikace Simply-Fi. Pokud ponecháte výchozí hodnotu, začne se počítat nový celý cyklus od teď.",
+        "data": {
+          "maintenance_last_full_checkup": "Úplná kontrola: zbývající cykly",
+          "maintenance_last_limescale": "Odvápnění: zbývající cykly",
+          "maintenance_last_filter": "Čištění filtru: zbývající cykly"
+        }
+      },
+      "checkup": {
+        "title": "Automatická samokontrola",
+        "description": "Integrace může na konci každého cyklu spustit vestavěnou elektronickou samodiagnostiku spotřebiče. Výsledek bude v Home Assistantu dostupný jako senzor.",
+        "data": {
+          "checkup_enabled": "Zapnout automatickou samokontrolu"
+        }
+      },
+      "checkup_schedule": {
+        "title": "Plán samokontroly",
+        "description": "Jak často se má samokontrola spouštět?",
+        "data": {
+          "checkup_schedule": "Plán"
+        }
+      },
+      "reconfigure": {
+        "title": "Přechod na plné ovládání",
+        "description": "Zadejte přihlašovací údaje k účtu Simply-Fi / hOn.\n\nÚdaje se použijí jen ke stažení dat spotřebiče a poté se zahodí. Spotřebič už musí být zaregistrován ve službě Candy Simply-Fi.",
+        "data": {
+          "email": "E-mail",
+          "password": "Heslo"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavení integrace",
+        "description": "Vyberte akci.",
+        "data": {
+          "next_step": "Akce"
+        }
+      },
+      "update_cloud_data": {
+        "title": "Účet Simply-Fi",
+        "description": "Zadejte přihlašovací údaje k účtu Simply-Fi / hOn.\n\nÚdaje se použijí jen ke stažení dat spotřebiče a poté se zahodí. Spotřebič už musí být zaregistrován ve službě Candy Simply-Fi.",
+        "data": {
+          "email": "E-mail",
+          "password": "Heslo"
+        }
+      },
+      "switch_to_read_only": {
+        "title": "Přepnout na Jen pro čtení",
+        "description": "Odstraní všechny ovládací prvky (výběr programu, start/stop, pára, odložený start). Integrace bude spotřebič dál sledovat.\n\nPotvrďte tlačítkem Odeslat."
+      },
+      "language": {
+        "title": "Jazyk spotřebiče",
+        "description": "Zvolte jazyk názvů programů a hlášení spotřebiče (připomínky, chyby a výsledky kontrol). Může se lišit od jazyka Home Assistantu.",
+        "data": {
+          "program_language": "Jazyk"
+        }
+      },
+      "maintenance": {
+        "title": "Počítadla údržby",
+        "description": "Integrace může sledovat, kdy je pračku potřeba odvápnit a vyčistit filtr. Vychází z celkového počtu pracích cyklů, stejně jako aplikace Simply-Fi.",
+        "data": {
+          "maintenance_enabled": "Zapnout počítadla údržby"
+        }
+      },
+      "maintenance_types": {
+        "title": "Výběr počítadel",
+        "description": "Kontrolní cykly se sledují vždy. Vyberte, která další počítadla chcete zapnout.",
+        "data": {
+          "maintenance_limescale_enabled": "Odvápnění",
+          "maintenance_filter_enabled": "Čištění filtru"
+        }
+      },
+      "dishwasher_settings": {
+        "title": "Nastavení myčky",
+        "description": "Nastavte hardwarové parametry myčky. Odešlou se přímo do spotřebiče přes místní Wi-Fi.",
+        "data": {
+          "water_hardness": "Tvrdost vody",
+          "dishwasher_buzzer": "Zvukový signál na konci cyklu",
+          "dishwasher_remember_last_cycle": "Pamatovat si naposledy použitý program"
+        }
+      },
+      "hardness": {
+        "title": "Tvrdost vody",
+        "description": "Vyberte tvrdost vody ve vašem místě. Podle ní se určuje, jak často se zobrazí připomínka odvápnění.",
+        "data": {
+          "water_hardness": "Tvrdost vody"
+        }
+      },
+      "maintenance_baselines": {
+        "title": "Aktuální stav počítadel",
+        "description": "U každé položky údržby zadejte zbývající počet cyklů podle aplikace Simply-Fi. Pokud ponecháte výchozí hodnotu, začne se počítat nový celý cyklus od teď.",
+        "data": {
+          "maintenance_last_full_checkup": "Úplná kontrola: zbývající cykly",
+          "maintenance_last_limescale": "Odvápnění: zbývající cykly",
+          "maintenance_last_filter": "Čištění filtru: zbývající cykly"
+        }
+      },
+      "checkup": {
+        "title": "Automatická samokontrola",
+        "description": "Integrace může na konci každého cyklu spustit vestavěnou elektronickou samodiagnostiku spotřebiče. Výsledek bude v Home Assistantu dostupný jako senzor.",
+        "data": {
+          "checkup_enabled": "Zapnout automatickou samokontrolu"
+        }
+      },
+      "checkup_schedule": {
+        "title": "Plán samokontroly",
+        "description": "Jak často se má samokontrola spouštět?",
+        "data": {
+          "checkup_schedule": "Plán"
+        }
+      }
+    },
+    "error": {
+      "cloud_auth": "Nepodařilo se připojit ke cloudu Simply-Fi. Zkontrolujte přihlašovací údaje a zkuste to znovu."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "remote_control": {
+        "name": "Dálkové ovládání"
+      },
+      "door": {
+        "name": "Dvířka"
+      },
+      "clean_filter": {
+        "name": "Vyčistit filtr"
+      },
+      "water_tank_full": {
+        "name": "Plná nádržka na vodu"
+      },
+      "wash_detergent_empty": {
+        "name": "Došel prací prostředek"
+      },
+      "wash_softener_empty": {
+        "name": "Došla aviváž"
+      },
+      "wash_detergent_reserve": {
+        "name": "Málo pracího prostředku"
+      },
+      "wash_softener_reserve": {
+        "name": "Málo aviváže"
+      },
+      "dishwasher_salt_empty": {
+        "name": "Došla sůl"
+      },
+      "dishwasher_rinse_aid_empty": {
+        "name": "Došlo leštidlo"
+      },
+      "dishwasher_door": {
+        "name": "Dvířka"
+      },
+      "dishwasher_maint_clean": {
+        "name": "Upozornění na čištění"
+      },
+      "dishwasher_remember_last_cycle": {
+        "name": "Pamatovat poslední cyklus"
+      }
+    },
+    "sensor": {
+      "washing_machine": {
+        "name": "Pračka"
+      },
+      "washer_dryer": {
+        "name": "Pračka se sušičkou"
+      },
+      "wash_cycle_status": {
+        "name": "Stav cyklu"
+      },
+      "wash_remaining_time": {
+        "name": "Zbývající čas cyklu"
+      },
+      "wash_temperature": {
+        "name": "Teplota"
+      },
+      "wash_spin_speed": {
+        "name": "Otáčky odstřeďování"
+      },
+      "wash_fill_level": {
+        "name": "Hladina vody"
+      },
+      "wash_error_code": {
+        "name": "Kód chyby"
+      },
+      "wash_delay_start": {
+        "name": "Odložený start praní"
+      },
+      "wash_ntc_water": {
+        "name": "NTC voda"
+      },
+      "wash_ntc_drum": {
+        "name": "NTC buben"
+      },
+      "wash_motor_frequency": {
+        "name": "Frekvence motoru"
+      },
+      "wash_maintenance": {
+        "name": "Údržba pračky"
+      },
+      "wash_checkup_result": {
+        "name": "Výsledek poslední kontroly",
+        "state": {
+          "not_run": "Zatím neproběhla",
+          "ok": "OK",
+          "problem": "Zjištěn problém"
+        }
+      },
+      "wash_last_checkup": {
+        "name": "Poslední kontrola"
+      },
+      "wash_purchase_date": {
+        "name": "Datum nákupu"
+      },
+      "wash_total_cycles": {
+        "name": "Celkem pracích cyklů"
+      },
+      "wash_dry_total_cycles": {
+        "name": "Celkem sušicích cyklů"
+      },
+      "wash_maint_full_checkup": {
+        "name": "Kontrola: zbývající cykly"
+      },
+      "wash_maint_limescale": {
+        "name": "Odvápnění: zbývající cykly"
+      },
+      "wash_maint_filter": {
+        "name": "Čištění filtru: zbývající cykly"
+      },
+      "wash_soil_level": {
+        "name": "Míra znečištění",
+        "state": {
+          "low": "Nízká",
+          "normal": "Normální",
+          "high": "Vysoká"
+        }
+      },
+      "wash_dry_target": {
+        "name": "Cíl sušení",
+        "state": {
+          "no_dry": "Bez sušení",
+          "extra_dry": "Extra suché",
+          "iron_dry": "Suché k žehlení",
+          "cupboard_dry": "Suché do skříně",
+          "cooldown": "Chladnutí",
+          "120_minutes": "120 minut",
+          "90_minutes": "90 minut",
+          "60_minutes": "60 minut",
+          "30_minutes": "30 minut",
+          "wool_dry": "Sušení vlny"
+        }
+      },
+      "wash_estimated_duration": {
+        "name": "Odhadovaná délka cyklu"
+      },
+      "wash_scheduled_start": {
+        "name": "Plánovaný začátek praní"
+      },
+      "wash_scheduled_finish": {
+        "name": "Plánovaný konec praní"
+      },
+      "wash_liquid_detergent": {
+        "name": "Dávka tekutého pracího prostředku"
+      },
+      "wash_powder_detergent": {
+        "name": "Dávka pracího prášku"
+      },
+      "wash_cycle_capacity": {
+        "name": "Maximální náplň"
+      },
+      "wash_program": {
+        "name": "Prací program"
+      },
+      "wash_program_description": {
+        "name": "Popis programu"
+      },
+      "tumble_dryer": {
+        "name": "Sušička"
+      },
+      "tumble_cycle_status": {
+        "name": "Stav cyklu sušičky"
+      },
+      "tumble_remaining_time": {
+        "name": "Zbývající čas sušení"
+      },
+      "tumble_program": {
+        "name": "Program sušičky"
+      },
+      "tumble_dry_level": {
+        "name": "Stupeň vysušení",
+        "state": {
+          "iron_dry": "Suché k žehlení",
+          "hang_dry": "Suché k pověšení",
+          "store_dry": "Suché do skříně",
+          "bone_dry": "Extra suché"
+        }
+      },
+      "tumble_error": {
+        "name": "Chyba sušičky"
+      },
+      "tumble_checkup_state": {
+        "name": "Stav kontroly"
+      },
+      "oven": {
+        "name": "Trouba"
+      },
+      "oven_temperature": {
+        "name": "Teplota"
+      },
+      "oven_program": {
+        "name": "Program"
+      },
+      "dishwasher": {
+        "name": "Myčka"
+      },
+      "dishwasher_program": {
+        "name": "Program"
+      },
+      "dishwasher_program_description": {
+        "name": "Popis programu"
+      },
+      "dishwasher_remaining_time": {
+        "name": "Zbývající čas"
+      },
+      "dishwasher_cycle_status": {
+        "name": "Stav cyklu"
+      },
+      "dishwasher_water_hardness": {
+        "name": "Tvrdost vody"
+      },
+      "dishwasher_buzzer": {
+        "name": "Hlasitost zvukového signálu"
+      },
+      "dishwasher_lifetime_cycles": {
+        "name": "Dokončené cykly"
+      },
+      "dishwasher_total_cycles": {
+        "name": "Celkem cyklů"
+      },
+      "dishwasher_maint_full_checkup": {
+        "name": "Zbývající cykly do kontroly"
+      },
+      "dishwasher_maint_limescale": {
+        "name": "Zbývající cykly do odstranění vodního kamene"
+      },
+      "dishwasher_maint_filter": {
+        "name": "Zbývající cykly do čištění filtru"
+      },
+      "wine_cooler": {
+        "name": "Vinotéka"
+      },
+      "wine_cooler_program": {
+        "name": "Program"
+      },
+      "wine_cooler_temperature": {
+        "name": "Cílová teplota"
+      },
+      "wine_cooler_light": {
+        "name": "Osvětlení"
+      },
+      "wine_cooler_error_code": {
+        "name": "Kód chyby"
+      },
+      "wash_detergent_cycles": {
+        "name": "Prací prostředek: zbývající cykly"
+      },
+      "wash_softener_cycles": {
+        "name": "Aviváž: zbývající cykly"
+      },
+      "tumble_delay": {
+        "name": "Odložený start sušičky"
+      },
+      "dishwasher_error_code": {
+        "name": "Kód chyby"
+      },
+      "wine_cooler_lower_temperature": {
+        "name": "Cílová teplota spodní zóny"
+      },
+      "wine_cooler_lower_program": {
+        "name": "Program spodní zóny"
+      }
+    },
+    "light": {
+      "wine_cooler_light": {
+        "name": "Osvětlení"
+      }
+    },
+    "select": {
+      "wash_program_type": {
+        "name": "Typ programu",
+        "state": {
+          "washing": "Praní",
+          "drying": "Sušení",
+          "wash_and_dry": "Praní a sušení"
+        }
+      },
+      "wash_program_select": {
+        "name": "Prací program"
+      },
+      "wash_temp_select": {
+        "name": "Teplota"
+      },
+      "wash_spin_select": {
+        "name": "Otáčky odstřeďování"
+      },
+      "wash_soil_select": {
+        "name": "Míra znečištění",
+        "state": {
+          "low": "Nízká",
+          "normal": "Normální",
+          "high": "Vysoká"
+        }
+      },
+      "wash_dry_select": {
+        "name": "Nastavení sušení",
+        "state": {
+          "no_dry": "Bez sušení",
+          "extra_dry": "Extra suché",
+          "iron_dry": "Suché k žehlení",
+          "cupboard_dry": "Suché do skříně",
+          "120_minutes": "120 minut",
+          "90_minutes": "90 minut",
+          "60_minutes": "60 minut",
+          "30_minutes": "30 minut"
+        }
+      },
+      "dryer_program_select": {
+        "name": "Program sušičky"
+      },
+      "dryer_level_select": {
+        "name": "Stupeň vysušení",
+        "state": {
+          "iron_dry": "Suché k žehlení",
+          "hang_dry": "Suché k pověšení",
+          "store_dry": "Suché do skříně",
+          "bone_dry": "Extra suché"
+        }
+      },
+      "dryer_time_select": {
+        "name": "Časované sušení",
+        "state": {
+          "off": "Vypnuto",
+          "30": "30 minut",
+          "45": "45 minut",
+          "60": "60 minut",
+          "90": "90 minut",
+          "120": "120 minut"
+        }
+      },
+      "wash_water_hardness": {
+        "name": "Tvrdost vody",
+        "state": {
+          "soft": "Měkká",
+          "medium": "Středně tvrdá",
+          "hard": "Tvrdá"
+        }
+      },
+      "dryer_rapid_select": {
+        "name": "Rychlé sušení",
+        "state": {
+          "off": "Vypnuto",
+          "30": "30 minut",
+          "45": "45 minut",
+          "59": "59 minut"
+        }
+      },
+      "dishwasher_program_select": {
+        "name": "Program",
+        "state": {
+          "panel": "Podle nastavení na panelu",
+          "eco_45": "ECO 45°C",
+          "intensive_75": "Intenzivní 75°C",
+          "night_55": "Noční 55°C",
+          "universal_60": "Univerzální 60°C",
+          "auto": "Auto 55-65°C",
+          "glass_45": "Sklo 45°C",
+          "zoom_39": "Zoom 39' 60°C",
+          "rapid_24": "Rychlý 24' 50°C",
+          "prewash": "Předmytí"
+        }
+      },
+      "wash_program_description": {
+        "name": "Popis programu"
+      }
+    },
+    "number": {
+      "wash_delay_number": {
+        "name": "Odložený start"
+      },
+      "dryer_delay_number": {
+        "name": "Odložený start"
+      },
+      "dishwasher_delay_number": {
+        "name": "Odložený start"
+      }
+    },
+    "switch": {
+      "wash_steam_switch": {
+        "name": "Pára"
+      },
+      "wash_nfc_switch": {
+        "name": "Speciální programy"
+      },
+      "wash_option_prewash": {
+        "name": "Předpírka"
+      },
+      "wash_option_hygiene": {
+        "name": "Hygiena"
+      },
+      "wash_option_anticrease": {
+        "name": "Proti zmačkání"
+      },
+      "wash_option_goodnight": {
+        "name": "Good Night"
+      },
+      "wash_option_rinse_1": {
+        "name": "Máchání navíc +1"
+      },
+      "wash_option_rinse_2": {
+        "name": "Máchání navíc +2"
+      },
+      "wash_option_rinse_3": {
+        "name": "Máchání navíc +3"
+      },
+      "wash_option_acquaplus": {
+        "name": "AquaPlus"
+      },
+      "wash_detergent_autodose": {
+        "name": "Automatické dávkování pracího prostředku"
+      },
+      "wash_softener_autodose": {
+        "name": "Automatické dávkování aviváže"
+      },
+      "wash_extra_dose": {
+        "name": "Dávka navíc"
+      },
+      "dishwasher_eco_switch": {
+        "name": "Úsporný režim"
+      },
+      "dishwasher_three_in_one_switch": {
+        "name": "Tablety 3v1"
+      },
+      "dishwasher_half_load_switch": {
+        "name": "Poloviční náplň"
+      },
+      "dishwasher_extra_dry_switch": {
+        "name": "Extra sušení"
+      },
+      "dishwasher_auto_door_switch": {
+        "name": "Automatické otevření dvířek"
+      }
+    },
+    "button": {
+      "wash_start_button": {
+        "name": "Spustit praní"
+      },
+      "wash_pause_button": {
+        "name": "Pozastavit praní"
+      },
+      "wash_resume_button": {
+        "name": "Pokračovat v praní"
+      },
+      "wash_resume_good_night": {
+        "name": "Pokračovat v Good Night"
+      },
+      "wash_stop_button": {
+        "name": "Zastavit praní"
+      },
+      "dishwasher_start_button": {
+        "name": "Spustit"
+      },
+      "dishwasher_stop_button": {
+        "name": "Zastavit"
+      },
+      "dishwasher_pause_button": {
+        "name": "Pozastavit"
+      },
+      "dishwasher_resume_button": {
+        "name": "Pokračovat"
+      },
+      "dishwasher_open_door_button": {
+        "name": "Otevřít dvířka"
+      },
+      "dishwasher_checkup_button": {
+        "name": "Kontrola"
+      },
+      "dishwasher_maint_full_checkup_reset": {
+        "name": "Vynulovat údržbu – kontrola"
+      },
+      "dishwasher_maint_limescale_reset": {
+        "name": "Vynulovat údržbu – vodní kámen"
+      },
+      "dishwasher_maint_filter_reset": {
+        "name": "Vynulovat údržbu – filtr"
+      },
+      "wash_full_checkup": {
+        "name": "Úplná kontrola"
+      },
+      "wash_limescale_clean": {
+        "name": "Odvápnění"
+      },
+      "wash_maint_full_checkup_reset": {
+        "name": "Vynulovat počítadlo kontroly"
+      },
+      "wash_maint_limescale_reset": {
+        "name": "Vynulovat počítadlo odvápnění"
+      },
+      "wash_maint_filter_reset": {
+        "name": "Vynulovat počítadlo čištění filtru"
+      },
+      "dryer_start_button": {
+        "name": "Spustit sušení"
+      },
+      "dryer_pause_button": {
+        "name": "Pozastavit sušení"
+      },
+      "dryer_resume_button": {
+        "name": "Pokračovat v sušení"
+      },
+      "dryer_stop_button": {
+        "name": "Zastavit sušení"
+      },
+      "dryer_anti_crease_cancel_button": {
+        "name": "Zrušit ochranu proti zmačkání"
+      },
+      "dryer_checkup_button": {
+        "name": "Kontrola"
+      },
+      "dryer_reset_warnings_button": {
+        "name": "Vymazat upozornění"
+      }
+    }
+  },
+  "selector": {
+    "next_step": {
+      "options": {
+        "update_cloud_data": "Aktualizovat data z cloudu",
+        "switch_to_read_only": "Přepnout na Jen pro čtení",
+        "dishwasher_settings": "Hardwarové nastavení myčky",
+        "maintenance_settings": "Nastavení počítadel údržby",
+        "checkup_settings": "Nastavení samokontroly"
+      }
+    },
+    "water_hardness": {
+      "options": {
+        "0": "Velmi měkká (0–3 °fH / 0–4 °dH)",
+        "1": "Měkká (4–6 °fH / 4–8 °dH)",
+        "2": "Středně tvrdá (7–11 °fH / 8–12 °dH)",
+        "3": "Mírně tvrdá (12–16 °fH / 12–18 °dH)",
+        "4": "Tvrdá (17–22 °fH / 18–30 °dH)",
+        "5": "Velmi tvrdá (23–27 °fH / >30 °dH)"
+      }
+    },
+    "dishwasher_water_hardness_led": {
+      "options": {
+        "0": "Velmi měkká (0–5 °fH / 0–3 °dH, bez soli)",
+        "1": "Měkká (6–15 °fH / 4–9 °dH)",
+        "2": "Středně tvrdá (16–30 °fH / 10–16 °dH)",
+        "3": "Mírně tvrdá (31–45 °fH / 17–25 °dH)",
+        "4": "Tvrdá (46–60 °fH / 26–33 °dH)",
+        "5": "Velmi tvrdá (61–90 °fH / 34–50 °dH)"
+      }
+    },
+    "dishwasher_water_hardness_digit": {
+      "options": {
+        "0": "Extrémně měkká (0–5 °fH / 0–3 °dH, bez soli)",
+        "1": "Velmi měkká (6–10 °fH / 4–6 °dH)",
+        "2": "Měkká (11–20 °fH / 7–11 °dH)",
+        "3": "Středně tvrdá (21–30 °fH / 12–16 °dH)",
+        "4": "Mírně tvrdá (31–40 °fH / 17–22 °dH)",
+        "5": "Tvrdá (41–50 °fH / 23–27 °dH)",
+        "6": "Velmi tvrdá (51–60 °fH / 28–33 °dH)",
+        "7": "Extrémně tvrdá (61–90 °fH / 34–50 °dH)"
+      }
+    },
+    "checkup_schedule": {
+      "options": {
+        "0": "Každý cyklus",
+        "1": "Týdně",
+        "2": "Měsíčně"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "washing_started": "Praní zahájeno",
+      "washing_completed": "Praní dokončeno",
+      "drying_started": "Sušení zahájeno",
+      "drying_completed": "Sušení dokončeno",
+      "dishwashing_started": "Mytí nádobí zahájeno",
+      "dishwashing_completed": "Mytí nádobí dokončeno",
+      "clean_filter_needed": "Připomínka čištění filtru",
+      "water_tank_full": "Připomínka plné nádržky na vodu",
+      "error_reported": "Nahlášena chyba",
+      "maintenance_full_checkup_due": "Připomínka úplné kontroly",
+      "maintenance_limescale_due": "Připomínka odvápnění",
+      "maintenance_filter_due": "Připomínka čištění filtru"
+    }
+  },
+  "issues": {
+    "dishwasher_full_control_required": {
+      "title": "Ovládání myčky vyžaduje režim Full Control ({entry_title})",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Režim ovládání myčky",
+            "description": "V této verzi vyžadují ovládací entity myčky (start, stop, program, odložený start, eco, 3v1) režim Full Control, aby integrace mohla ze Simply-Fi načíst katalog programů a hardwarové rozhraní vašeho spotřebiče.\n\nVyberte, jak aktualizovat {entry_title}.",
+            "menu_options": {
+              "switch_to_full_control": "Přepnout na Full Control (přihlášení do Simply-Fi)",
+              "keep_read_only": "Ponechat Read-Only (odebrat staré ovládací entity)"
+            }
+          },
+          "switch_to_full_control": {
+            "title": "Účet Simply-Fi",
+            "description": "Zadejte přihlašovací údaje k účtu Simply-Fi / hOn.\n\nÚdaje se použijí jen ke stažení dat spotřebiče a poté se zahodí. Spotřebič by už měl být zaregistrovaný ve službě Candy Simply-Fi.",
+            "data": {
+              "email": "E-mail",
+              "password": "Heslo"
+            }
+          },
+          "language": {
+            "title": "Jazyk spotřebiče",
+            "description": "Vyberte jazyk pro názvy programů a hlášení spotřebiče.",
+            "data": {
+              "program_language": "Jazyk"
+            }
+          },
+          "keep_read_only": {
+            "title": "Ponechat režim Read-Only",
+            "description": "Nedostupné ovládací entity se z Home Assistantu odeberou a myčka zůstane v režimu Read-Only (jen sledování).\n\nNa Full Control můžete přepnout později v nabídce Nastavit u integrace."
+          }
+        },
+        "error": {
+          "cloud_auth": "Nepodařilo se připojit ke cloudu Simply-Fi. Zkontrolujte přihlašovací údaje a zkuste to znovu."
+        },
+        "abort": {
+          "entry_not_found": "Položka integrace myčky už neexistuje."
+        }
+      }
+    }
+  },
+  "title": "Candy"
+}
