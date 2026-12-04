@@ -1035,7 +1035,8 @@ class CandyWashCheckUpResultSensor(CandyBaseSensor, RestoreSensor):
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
         if (last := await self.async_get_last_sensor_data()) is not None:
-            if last.native_value in self._attr_options:
+            options = self._attr_options or []
+            if last.native_value in options:
                 self._restored_state = str(last.native_value)
 
     @property

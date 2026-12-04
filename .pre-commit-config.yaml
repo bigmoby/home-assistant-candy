@@ -22,14 +22,16 @@ repos:
         args: ["--maxkb=1000"]
       - id: check-merge-conflict
       - id: check-case-conflict
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.9.0
+  - repo: local
     hooks:
-      - id: mypy
-        args: [--strict]
-        files: ^(custom_components|tests)/
-        exclude: ^tools/
+      - id: ty
+        name: ty
+        # ty needs the project venv (created by `make setup`) to resolve
+        # Home Assistant imports. See scripts/ty-check.
+        entry: scripts/ty-check
         language: python
-        language_version: python3.13
         additional_dependencies:
-          - "pydantic>=1.10.12"
+          - "ty==1.1.0"
+        types: [python]
+        files: ^custom_components/
+        pass_filenames: false

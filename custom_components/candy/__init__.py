@@ -453,16 +453,15 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> b
             resting_interval = (
                 SCAN_INTERVAL_RESTING_DISHWASHER if is_dw else SCAN_INTERVAL_RESTING
             )
-            if is_already_off:
+            # is_already_off and can_infer_off are only True when
+            # last_known_status is not None; the explicit check is for the type checker.
+            if is_already_off and last_known_status is not None:
                 coordinator.update_interval = resting_interval
                 last_known_status = _make_off_status(last_known_status)
                 return last_known_status
 
-            if can_infer_off:
-                if (
-                    consecutive_timeouts < MAX_CONSECUTIVE_TIMEOUTS
-                    and last_known_status is not None
-                ):
+            if can_infer_off and last_known_status is not None:
+                if consecutive_timeouts < MAX_CONSECUTIVE_TIMEOUTS:
                     _LOGGER.debug(
                         "Device at %s is unreachable (attempt %d/%d, last state: %s). "
                         "Retrying in %s.",

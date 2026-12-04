@@ -2,6 +2,6 @@
 -r requirements.txt
 
 ruff>=0.13.3
-mypy>=1.18.2
+ty==1.1.0
 pylint>=3.3.8
 pre-commit>=4.3.0
