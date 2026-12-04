@@ -511,7 +511,7 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> b
             _restore_last_known_statistics(hass, config_entry.entry_id, False),
         )
 
-        async def update_statistics() -> WashingMachineStatistics:
+        async def update_statistics() -> WashingMachineStatistics | None:
             nonlocal last_known_statistics
             entry_data_dict = hass.data.get(DOMAIN, {}).get(config_entry.entry_id, {})
             if (
@@ -523,7 +523,9 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> b
             if getattr(coordinator.data, "machine_state", None) == MachineState.OFF:
                 if last_known_statistics is not None:
                     return last_known_statistics
-                raise UpdateFailed("Machine is OFF; statistics unavailable.")
+                # Being off without a cached counter is an expected state.
+                # Keep the value unknown until the appliance can provide statistics.
+                return None
 
             domain_data = hass.data.setdefault(DOMAIN, {}).setdefault(
                 config_entry.entry_id, {}
@@ -1099,7 +1101,7 @@ def _register_full_checkup_listener(
     hass: HomeAssistant,
     config_entry: ConfigEntry,
     coordinator: DataUpdateCoordinator[Any],
-    stats_coordinator: DataUpdateCoordinator[WashingMachineStatistics] | None,
+    stats_coordinator: DataUpdateCoordinator[WashingMachineStatistics | None] | None,
     client: CandyClient,
 ) -> Callable[[], None]:
     """Register a coordinator listener that handles Full Check-up completion."""
@@ -1228,7 +1230,7 @@ def _register_limescale_listener(
     hass: HomeAssistant,
     config_entry: ConfigEntry,
     coordinator: DataUpdateCoordinator[Any],
-    stats_coordinator: DataUpdateCoordinator[WashingMachineStatistics] | None,
+    stats_coordinator: DataUpdateCoordinator[WashingMachineStatistics | None] | None,
 ) -> Callable[[], None]:
     """Register a coordinator listener that handles Limescale Cleaning completion."""
     if not config_entry.data.get(CONF_KEY_MAINTENANCE_LIMESCALE_ENABLED, True):
@@ -1342,7 +1344,7 @@ def _register_stats_refresh_listener(
     coordinator: DataUpdateCoordinator[Any],
     stats_coordinator: DataUpdateCoordinator[Any],
 ) -> Callable[[], None]:
-    """Refresh statistics when a cycle transitions into a finished state."""
+    """Refresh after a cycle finishes or an offline device wakes without statistics."""
     initial = coordinator.data
     prev_state: list[MachineState | None] = [
         getattr(initial, "machine_state", None) if initial is not None else None
@@ -1355,7 +1357,15 @@ def _register_stats_refresh_listener(
         curr = getattr(status, "machine_state", None)
         prev = prev_state[0]
         prev_state[0] = curr
-        if curr in _FINISHED_STATES and prev not in _FINISHED_STATES:
+        needs_initial_statistics = (
+            prev == MachineState.OFF
+            and curr is not None
+            and curr != MachineState.OFF
+            and stats_coordinator.data is None
+        )
+        if (
+            curr in _FINISHED_STATES and prev not in _FINISHED_STATES
+        ) or needs_initial_statistics:
             config_entry.async_create_background_task(
                 hass,
                 stats_coordinator.async_request_refresh(),

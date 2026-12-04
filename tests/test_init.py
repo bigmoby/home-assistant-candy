@@ -1600,8 +1600,29 @@ async def test_update_statistics_machine_off_without_cached_stats(
     await hass.async_block_till_done()
 
     stats_coordinator = hass.data[DOMAIN][entry.entry_id][DATA_KEY_STATS_COORDINATOR]
-    with pytest.raises(UpdateFailed, match="Machine is OFF; statistics unavailable"):
-        await stats_coordinator._async_update_data()
+    client = hass.data[DOMAIN][entry.entry_id][DATA_KEY_CLIENT]
+    main_coordinator = hass.data[DOMAIN][entry.entry_id][DATA_KEY_COORDINATOR]
+    with patch.object(client, "statistics_with_retry", new_callable=AsyncMock) as fetch:
+        # An hourly/manual refresh while off is successful but has no counter yet.
+        await stats_coordinator.async_refresh()
+        assert stats_coordinator.data is None
+        assert stats_coordinator.last_update_success is True
+        fetch.assert_not_awaited()
+
+        # Once the device wakes, fetch the missing counter without waiting an hour.
+        fetch.return_value = WashingMachineStatistics(50, 0, 0, 0)
+        awake = _offline_washing_machine()
+        awake.machine_state = MachineState.IDLE
+        main_coordinator.async_set_updated_data(awake)
+        await hass.async_block_till_done()
+        fetch.assert_awaited_once()
+        assert stats_coordinator.data.total_cycles == 50
+
+        # Switching off again keeps the real counter, without another request.
+        main_coordinator.async_set_updated_data(_offline_washing_machine())
+        await stats_coordinator.async_refresh()
+        assert stats_coordinator.data.total_cycles == 50
+        fetch.assert_awaited_once()
 
 
 async def test_setup_machine_off_without_restored_stats_skips_fetch(
@@ -3733,3 +3754,48 @@ async def test_update_statistics_transient_reading_with_baseline(
 
     assert stats_coordinator3.data.total_cycles == 0
     assert stats_coordinator3.last_update_success is True
+
+
+@pytest.mark.parametrize(
+    ("previous", "current", "has_statistics", "expected_refreshes"),
+    [
+        (MachineState.OFF, MachineState.IDLE, False, 1),
+        (MachineState.OFF, MachineState.RUNNING, False, 1),
+        (MachineState.OFF, MachineState.IDLE, True, 0),
+        (MachineState.OFF, MachineState.OFF, False, 0),
+        (MachineState.IDLE, MachineState.IDLE, False, 0),
+        (MachineState.RUNNING, MachineState.RUNNING, False, 0),
+        (MachineState.RUNNING, MachineState.FINISHED1, True, 1),
+        (MachineState.RUNNING, MachineState.FINISHED2, False, 1),
+    ],
+)
+async def test_stats_refresh_listener_wakeup_and_finished(
+    hass: HomeAssistant, previous, current, has_statistics, expected_refreshes
+):
+    """Fetch missing statistics on wakeup and preserve finish-triggered refreshes."""
+    status = _offline_washing_machine()
+    status.machine_state = previous
+    coordinator = MagicMock()
+    coordinator.data = status
+    listeners = []
+    coordinator.async_add_listener.side_effect = lambda listener: (
+        listeners.append(listener) or MagicMock()
+    )
+    stats_coordinator = MagicMock()
+    stats_coordinator.data = (
+        WashingMachineStatistics(50, 0, 0, 0) if has_statistics else None
+    )
+    stats_coordinator.async_request_refresh = AsyncMock()
+    entry = MagicMock()
+    entry.entry_id = "statistics-wakeup"
+    entry.async_create_background_task.side_effect = (
+        lambda task_hass, coroutine, **kwargs: task_hass.async_create_task(coroutine)
+    )
+    _register_stats_refresh_listener(hass, entry, coordinator, stats_coordinator)
+
+    status.machine_state = current
+    listeners[0]()
+    listeners[0]()
+    await hass.async_block_till_done()
+
+    assert stats_coordinator.async_request_refresh.await_count == expected_refreshes
