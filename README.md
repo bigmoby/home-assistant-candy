@@ -113,7 +113,7 @@ Untested or unlisted appliances families may not behave correctly. If such cases
 
 <a id="simplyfi-tool"></a>
 
-## 🚀 Built-in Debugging Tool (`simplyfi.py` v2.0.0)
+## 🚀 Built-in Debugging Tool (`simplyfi.py` v2.1.0)
 
 Want to troubleshoot network reachability, verify your 16-character encryption key, test remote control readiness, or inspect raw and decoded telemetry from your appliance? We've got you covered:
 
