@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import cast
+from typing import Any, cast
 
 from homeassistant.components.select import SelectEntity
 from homeassistant.components.sensor import SensorEntity
@@ -610,7 +610,7 @@ class WashProgramSelect(CandyWashSelectBase):
             self._dry_select.update_for_program_type(program_type)
 
     @property
-    def extra_state_attributes(self) -> dict | None:
+    def extra_state_attributes(self) -> dict[str, Any] | None:
         option = self.current_option
         if option is None:
             return None
@@ -719,7 +719,7 @@ class CandyWashProgramDescriptionSensor(CoordinatorEntity, SensorEntity):
     def _seed_from_coordinator(self) -> None:
         if not isinstance(self.coordinator.data, WashingMachineStatus):
             return
-        status = cast(WashingMachineStatus, self.coordinator.data)
+        status = self.coordinator.data
         lang = self.config_entry.data.get(CONF_KEY_PROGRAM_LANGUAGE, "en")
         if status.recipe_id and status.recipe_id not in ("0", ""):
             dl_programs = load_downloadable_programs(

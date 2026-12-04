@@ -531,4 +531,3 @@ cards:
               perform_action: button.press
               target:
                 entity_id: button.<machine_name>_reset_warnings
-

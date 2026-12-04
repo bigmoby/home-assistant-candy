@@ -7,6 +7,7 @@ import dataclasses
 import hashlib
 import logging
 import secrets
+from typing import Any
 
 import aiohttp
 
@@ -38,9 +39,9 @@ class CloudApplianceData:
     appliance_model: str
     serial_number: str
     purchase_date: str
-    programs: list[dict]
+    programs: list[dict[str, Any]]
     interface_type: str
-    downloadable_programs: list[dict]
+    downloadable_programs: list[dict[str, Any]]
     brand: str
     appliance_type: str
 
@@ -75,7 +76,7 @@ async def _authenticate(
     session: aiohttp.ClientSession,
     email: str,
     password: str,
-) -> dict:
+) -> dict[str, Any]:
     """Perform PKCE auth against hOn CIAM. Returns token dict."""
     verifier, challenge = _generate_pkce_pair()
 
@@ -125,8 +126,8 @@ async def _authenticate(
 
 async def _fetch_appliances(
     session: aiohttp.ClientSession,
-    tokens: dict,
-) -> list[dict]:
+    tokens: dict[str, Any],
+) -> list[dict[str, Any]]:
     """Fetch appliance list from Simply-Fi."""
     headers = {
         "id-token": tokens["id_token"],
@@ -157,8 +158,8 @@ async def _fetch_appliances(
 
 async def _fetch_downloadable_programs(
     session: aiohttp.ClientSession,
-    tokens: dict,
-) -> list[dict]:
+    tokens: dict[str, Any],
+) -> list[dict[str, Any]]:
     """Fetch global downloadable programs catalog from Simply-Fi."""
     headers = {
         "id-token": tokens["id_token"],
@@ -187,8 +188,8 @@ async def _fetch_downloadable_programs(
 
 async def _fetch_dishwasher_downloadable_programs(
     session: aiohttp.ClientSession,
-    tokens: dict,
-) -> list[dict]:
+    tokens: dict[str, Any],
+) -> list[dict[str, Any]]:
     """Fetch downloadable dishwasher recipes catalog from Simply-Fi if available."""
     headers = {
         "id-token": tokens["id_token"],
@@ -218,10 +219,10 @@ async def _fetch_dishwasher_downloadable_programs(
 
 
 def _match_appliance(
-    appliances: list[dict],
+    appliances: list[dict[str, Any]],
     device_ip: str,
-    downloadable_programs: list[dict],
-    dw_downloadable_programs: list[dict],
+    downloadable_programs: list[dict[str, Any]],
+    dw_downloadable_programs: list[dict[str, Any]],
 ) -> CloudApplianceData:
     """Find the appliance that matches device_ip via current_status_parameters.
 
