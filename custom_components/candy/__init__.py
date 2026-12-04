@@ -1102,7 +1102,7 @@ def _register_full_checkup_listener(
     hass: HomeAssistant,
     config_entry: ConfigEntry,
     coordinator: DataUpdateCoordinator[Any],
-    stats_coordinator: DataUpdateCoordinator[WashingMachineStatistics] | None,
+    stats_coordinator: DataUpdateCoordinator[WashingMachineStatistics | None] | None,
     client: CandyClient,
 ) -> Callable[[], None]:
     """Register a coordinator listener that handles Full Check-up completion."""
@@ -1231,7 +1231,7 @@ def _register_limescale_listener(
     hass: HomeAssistant,
     config_entry: ConfigEntry,
     coordinator: DataUpdateCoordinator[Any],
-    stats_coordinator: DataUpdateCoordinator[WashingMachineStatistics] | None,
+    stats_coordinator: DataUpdateCoordinator[WashingMachineStatistics | None] | None,
 ) -> Callable[[], None]:
     """Register a coordinator listener that handles Limescale Cleaning completion."""
     if not config_entry.data.get(CONF_KEY_MAINTENANCE_LIMESCALE_ENABLED, True):

@@ -3778,8 +3778,8 @@ async def test_stats_refresh_listener_wakeup_and_finished(
     coordinator = MagicMock()
     coordinator.data = status
     listeners = []
-    coordinator.async_add_listener.side_effect = (
-        lambda listener: listeners.append(listener) or MagicMock()
+    coordinator.async_add_listener.side_effect = lambda listener: (
+        listeners.append(listener) or MagicMock()
     )
     stats_coordinator = MagicMock()
     stats_coordinator.data = (

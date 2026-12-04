@@ -101,10 +101,10 @@ async def _setup(
 # ---------------------------------------------------------------------------
 
 
-async def test_off_guard_raises_when_no_cache(
+async def test_off_guard_returns_none_when_no_cache(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
 ):
-    """Machine is OFF with no cached stats: manual refresh must fail with UpdateFailed, no HTTP call."""
+    """Machine is OFF with no cached stats: refresh succeeds with no data and no HTTP call."""
     entry = await _setup(hass, aioclient_mock, _STATUS_OFF, with_statistics=False)
 
     stats_coordinator = hass.data[DOMAIN][entry.entry_id].get(
@@ -115,13 +115,14 @@ async def test_off_guard_raises_when_no_cache(
 
     calls_before = len(aioclient_mock.mock_calls)
 
-    # Trigger the hourly poll manually — should raise UpdateFailed without HTTP
+    # Trigger the hourly poll manually — being off is expected, so no error and no HTTP
     await stats_coordinator.async_request_refresh()
     await hass.async_block_till_done()
 
     calls_after = len(aioclient_mock.mock_calls)
     assert calls_after == calls_before
-    assert not stats_coordinator.last_update_success
+    assert stats_coordinator.last_update_success
+    assert stats_coordinator.data is None
 
 
 async def test_off_guard_returns_cache_without_http_call(
