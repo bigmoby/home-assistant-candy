@@ -1,5 +1,6 @@
 {
   "checkup_button_message": {
+    "cs": "Než spustíte Clever Check-up, ujistěte se, že je buben prázdný.\n\nCyklus trvá přibližně tři minuty.\nNa konci vás pračka upozorní pípnutím.",
     "de": "Prüfen Sie, ob die Trommel leer ist, bevor Sie mit der Prüfung beginnen.\n\nDieses Programm dauert drei Minuten.\nDie Waschmaschine weist Sie mit einem Piepton auf den erfolgreichen Abschluss hin.",
     "en": "Make sure the drum is empty before proceeding with the Clever Check-up\n\nThis cycle will take about three minutes.\nA beep sound from the washing machine will warn you at the end of the process.",
     "es": "Asegúrate de que el tambor esté vacío antes de iniciar la Comprobación Inteligente\n\nEste ciclo durará unos tres minutos.\n Una alarma sonora te avisará al finalizar el proceso.",
@@ -12,6 +13,7 @@
     "tr": "Clever Check-up'a devam etmeden önce, tamburun boş olduğundan emin olun\n\nBu program yaklaşık üç dakika sürer.\nÇamaşır makinesinden gelen bir bip sesi işlemin sonunda sizleri uyarır."
   },
   "dishwasher_checkup_button_message": {
+    "cs": "Probíhá kontrola",
     "de": "Checkup wird ausgeführt",
     "en": "Check up in execution",
     "es": "Comprobación en ejecución",
@@ -24,6 +26,7 @@
     "tr": "Check up in execution"
   },
   "dishwasher_checkup_error_message": {
+    "cs": "Kontrola skončila chybou",
     "de": "Check-up ended with an error",
     "en": "Check-up ended with an error",
     "es": "Check-up ended with an error",
@@ -36,6 +39,7 @@
     "tr": "Check-up ended with an error"
   },
   "dishwasher_error_14_message": {
+    "cs": "E14 – Ee – Problém s ohřevem vody\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E14 - Ee-Fehler im Wasseraufheizsystem\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E14 - Ee-Troubles with the water heating system\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E14-Problemas con el sistema de calentamiento del agua\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -48,6 +52,7 @@
     "tr": "E14 - Ee-Su ısıtma sistemi ile ilgili sorunlar\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dishwasher_error_14_title": {
+    "cs": "E14 – Ee – Problém s ohřevem vody",
     "de": "E14 - Ee-Fehler im Wasseraufheizsystem",
     "en": "E14 - Ee-Troubles with the water heating system",
     "es": "E14-Problemas con el sistema de calentamiento del agua",
@@ -60,6 +65,7 @@
     "tr": "E14 - Ee-Su ısıtma sistemi ile ilgili sorunlar"
   },
   "dishwasher_error_15_message": {
+    "cs": "E15 – Ef – Problém s hladinou vody\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E15 - Ef-Fehler in der Wassermengenregulierung\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E15 - Ef-Troubles with the water level\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E15- Ef-problemas con el nivel de agua\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -72,6 +78,7 @@
     "tr": "E15 - Ef-Su seviyesi ile ilgili sorunlar\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dishwasher_error_15_title": {
+    "cs": "E15 – Ef – Problém s hladinou vody",
     "de": "E15 - Ef-Fehler in der Wassermengenregulierung",
     "en": "E15 - Ef-Troubles with the water level",
     "es": "E15- Ef-problemas con el nivel de agua",
@@ -84,6 +91,7 @@
     "tr": "E15 - Ef-Su seviyesi ile ilgili sorunlar"
   },
   "dishwasher_error_16_message": {
+    "cs": "E16 – Eh – Problém s ohřevem vody\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E16 - Eh-Fehler im Wasseraufheizsystem\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E16 - Eh-Troubles with the water heating system\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E16-Problemas con el sistema de calentamiento del agua\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -96,6 +104,7 @@
     "tr": "E16 - Eh-Su ısıtma sistemi ile ilgili sorunlar\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dishwasher_error_16_title": {
+    "cs": "E16 – Eh – Problém s ohřevem vody",
     "de": "E16 - Eh-Fehler im Wasseraufheizsystem",
     "en": "E16 - Eh-Troubles with the water heating system",
     "es": "E16-Problemas con el sistema de calentamiento del agua",
@@ -108,6 +117,7 @@
     "tr": "E16 - Eh-Su ısıtma sistemi ile ilgili sorunlar"
   },
   "dishwasher_error_17_message": {
+    "cs": "E17 – Ei – Problém s ohřevem vody\n\nZopakujte mycí cyklus.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E17 - Ei-Fehler im Wasseraufheizsystem\n\nStarten Sie das Reinigungsprogramm erneut.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E17 - Ei-Troubles with the water heating system\n\nRepeat a washing cycle.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E17 - Ei-Problemas con el sistema de calentamiento del agua\n\nRepite un programa de lavado\n\nPor favor, pónte en contacto con Servicio de Atención al Cliente de tu país. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -120,6 +130,7 @@
     "tr": "E17 - Ei-Su ısıtma sistemi ile ilgili sorunlar\n\nYıkama programını tekrarlayın.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dishwasher_error_17_title": {
+    "cs": "E17 – Ei – Problém s ohřevem vody",
     "de": "E17 - Ei-Fehler im Wasseraufheizsystem",
     "en": "E17 - Ei-Troubles with the water heating system",
     "es": "E17 - Ei-Problemas con el sistema de calentamiento del agua",
@@ -132,6 +143,7 @@
     "tr": "E17 - Ei-Su ısıtma sistemi ile ilgili sorunlar"
   },
   "dishwasher_error_18_message": {
+    "cs": "E18 – El – Problém s hladinou vody\n\nUjistěte se, že je odpadní hadice ve správné výšce (viz návod k obsluze).\n\nZavřete vodovodní kohoutek.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E18 - El-Fehler in der Wassermengenregulierung\n\nStellen Sie sicher, dass der Ablaufschlauch korrekt und in der richtigen Höhe installiert (s. hierzu Hinweise in der Gebrauchsanleitung).\n\nBitte schließen Sie die Wasserzufuhr und setzen sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E18 - El-Troubles with the water level\n\nMake sure that the water drain hose is installed at the correct height (Link to the instruction booklet).\n\nClose the water tap and please contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code",
     "es": "E18 - EI-Problemas con el nivel del agua\n\nAsegurate que la manguera de vaciado de agua está instalada a la altura correcta.\n\nPor favor, pónte en contacto con Servicio de Atención al Cliente de tu país. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -144,6 +156,7 @@
     "tr": "E18 - El-Su seviyesi ile ilgili sorunlar\n\nTahliye hortumunun doğru yükseklikte takılı olduğuna emin olun (bkz. kullanım kitapçığına bağlantı verin).\n\nMusluğu kapatın ve yerel Müşteri Hizmetlerinizle irtibata geçin. Bilgi için İrtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın"
   },
   "dishwasher_error_18_title": {
+    "cs": "E18 – El – Problém s hladinou vody",
     "de": "E18 - El-Fehler in der Wassermengenregulierung",
     "en": "E18 - El-Troubles with the water level",
     "es": "E18 - EI-Problemas con el nivel del agua",
@@ -156,6 +169,7 @@
     "tr": "E18 - El-Su seviyesi ile ilgili sorunlar"
   },
   "dishwasher_error_2_message": {
+    "cs": "E02 – Problém s napouštěním vody\n\nZkontrolujte, zda je otevřený vodovodní kohoutek a zda má vodovodní síť správný tlak.\n\nZkontrolujte, zda přívodní hadice není přiskřípnutá nebo přetočená. Tip: přívodní hadice je na zadní straně myčky a vede z vodovodního kohoutku do zadní části myčky.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E02-Fehler beim Wasserzulauf\n\nBitte überprüfen Sie, ob der Wasseranschluß geöffnet ist und der Wasserdruck im erforderlichen Bereich liegt.\n\nÜberprüfen Sie bitte, dass der Zulaufschlauch (befindet sich auf der Geräterückseite und ist am einen Ende mit dem Wasserzulauf und am anderem mit dem Gerät verbunden) nicht geknickt oder blockiert ist.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E02-Troubles with loading water\n\nCheck that the water tap is open. Make sure that the water supply network functions under correct pressure.\n\nCheck that the water loading hose is not pinched or twisted. Tip: The loading hose is located in the back of your dishwasher; it is connected on one side to the tap water and the other side to the rear of the dishwasher.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E02-problemas con la carga de agua\n\nComprueba que el grifo del agua esté abierto. Asegúrate de que las funciones de la red de suministro de agua están con la presión correcta\n\nComprueba que la manguera del agua no esté torcida o estrangulada. Consejo: El tubo de carga se encuentra en la parte posterior de su lavavajillas está conectado por un lado a la toma de agua y el otro a la parte posterior del lavavajillas.\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -168,6 +182,7 @@
     "tr": "E02-Su alma ile ilgili sorunlar\n\nMusluğun açık olduğunu kontrol edin. Su tedarik ağının doğru basınçla işlediğine emin olun.\n\nSu alma hortumunun sıkışmadığını veya bükülmediğini kontrol edin. İpucu: Su alma hortumu bulaşık makinenizin arkasında bulunur; bir ucu musluğa diğer ucu bulaşık makinesinin arkasına bağlıdır (Resimdeki 1. Ref.).\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dishwasher_error_2_title": {
+    "cs": "E02 – Problém s napouštěním vody",
     "de": "E02-Fehler beim Wasserzulauf",
     "en": "E02-Troubles with loading water",
     "es": "E02-problemas con la carga de agua",
@@ -180,6 +195,7 @@
     "tr": "E02-Su alma ile ilgili sorunlar"
   },
   "dishwasher_error_3_message": {
+    "cs": "E03 – Problém s vypouštěním vody\n\nZkontrolujte, zda jsou vyjímatelný filtr a filtrační deska čisté (viz kapitola o čištění filtrů v návodu k obsluze).\n\nZkontrolujte, zda odpadní hadice není přetočená nebo zamotaná a zda je ve správné výšce (viz návod k obsluze). Tip: odpadní hadice je na zadní straně myčky, je spirálová a šedá.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E03-Fehler im Wasserablaufsystem\n\nStellen Sie bitte sicher, dass die Filter im Spülraum sauber und frei von Verschmutzungen sind (s. hierzu auch Hinweise in der Bedienungsanleitung).\n\nStellen Sie sicher, dass der Ablaufschlauch (befindet sich hinten am Gerät) korrekt und in der richtigen Höhe installiert (s. hierzu Hinweise in der Gebrauchsanleitung).\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E03-Troubles with the water drain circuit\n\nCheck that the removable filter and the filter plate are clean. (Link to User Manual, chapter on cleaning the filters.)\n\nCheck that the drain hose is not twisted or tangled and make sure it is installed at the correct height (see instruction leaflet). Tip: The water loading hose is located in the back of your dishwasher, it is coiled and gray.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E03-Problemas con el circuito de drenaje del agua\n\nComprueba que el filtro extraíble y la placa de filtro estén limpios. (enlace al capítulo folleto de instrucciones de limpiar los filtros)\n\nComprueba que la manguera de desagüe no esté rizada o estrangulada y asegúrate de que está instalada a la altura correcta (ver folleto de instrucciones). Consejo: La manguera de entrada de agua se encuentra en la parte posterior de su lavavajillas es en espiral y de color gris.\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -192,6 +208,7 @@
     "tr": "E03-Su tahliye devresi ile ilgili sorunlar\n\nÇıkarılabilir filtrenin ve filtre plakasının temiz olduğunu kontrol edin. (Kullanım Kılavuzu'nda filtrelerin temizlenmesi bölümüne bağlantı verin).\n\nTahliye hortumunun bükülmediğini veya dolaşmadığını kontrol edin ve doğru yükseklikte takılmış olduğuna emin olun (bkz. kullanım kılavuzu). İpucu: Su alma hortumu bulaşık makinenizin arkasında bulunur; sarmal halde ve gri renktedir.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dishwasher_error_3_title": {
+    "cs": "E03 – Problém s vypouštěním vody",
     "de": "E03-Fehler im Wasserablaufsystem",
     "en": "E03-Troubles with the water drain circuit",
     "es": "E03-Problemas con el circuito de drenaje del agua",
@@ -204,6 +221,7 @@
     "tr": "E03-Su tahliye devresi ile ilgili sorunlar"
   },
   "dishwasher_error_4_message": {
+    "cs": "E04 – Problém s hladinou vody\n\nZavřete vodovodní kohoutek.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E04-Fehler in der Wassermengenregulierung\n\nBitte schließen Sie die Wasserzufuhr und setzen sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E04-Troubles with the water level\n\nClose the water tap and please contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code",
     "es": "E04-Problemas con el nivel de agua\n\nCierre el grifo de agua, póngase en contacto con El Servicio de Atención al Usuario para su país. Para todos los detalles visite simplyfiservice.candy-hoover.com en la sección de Contacto. Recuerde que debe especificar el código de error que aparece.",
@@ -216,6 +234,7 @@
     "tr": "E04-Su seviyesi ile ilgili sorunlar\n\nMusluğu kapatın ve yerel Müşteri Hizmetlerinizle irtibata geçin. Bilgi için İrtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın"
   },
   "dishwasher_error_4_title": {
+    "cs": "E04 – Problém s hladinou vody",
     "de": "E04-Fehler in der Wassermengenregulierung",
     "en": "E04-Troubles with the water level",
     "es": "E04-Problemas con el nivel de agua",
@@ -228,6 +247,7 @@
     "tr": "E04-Su seviyesi ile ilgili sorunlar"
   },
   "dishwasher_error_5_message": {
+    "cs": "E05 – Problém s elektronikou\n\nZopakujte mycí program.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E05-Fehler im elektrischen Schaltkreis\n\nStarten Sie das Reinigungsprogramm erneut.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E05-Troubles with the electronic circuit\n\nRepeat a washing program.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E05-Problemas con el circuito electrónico\n\nRepite un programa de lavado\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -240,6 +260,7 @@
     "tr": "E05-Elektronik devre ile ilgili sorunlar\n\nBir yıkama programını tekrarlayın.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dishwasher_error_5_title": {
+    "cs": "E05 – Problém s elektronikou",
     "de": "E05-Fehler im elektrischen Schaltkreis",
     "en": "E05-Troubles with the electronic circuit",
     "es": "E05-Problemas con el circuito electrónico",
@@ -252,6 +273,7 @@
     "tr": "E05-Elektronik devre ile ilgili sorunlar"
   },
   "dishwasher_error_6_message": {
+    "cs": "E06 – Problém s elektronikou\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E06-Fehler im elektrischen Schaltkreis\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E06-Troubles with the electronic circuit\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E06-Problemas con el circuito electrónico\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -264,6 +286,7 @@
     "tr": "E06-Elektronik devre ile ilgili sorunlar\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dishwasher_error_6_title": {
+    "cs": "E06 – Problém s elektronikou",
     "de": "E06-Fehler im elektrischen Schaltkreis",
     "en": "E06-Troubles with the electronic circuit",
     "es": "E06-Problemas con el circuito electrónico",
@@ -276,6 +299,7 @@
     "tr": "E06-Elektronik devre ile ilgili sorunlar"
   },
   "dishwasher_error_7_message": {
+    "cs": "E07 – Problém s mycím okruhem\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E07-Fehler während des Waschzyklus\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E07-Troubles with the washing circuit\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E07-Problemas con el circuito electrónico\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -288,6 +312,7 @@
     "tr": "E07-Yıkama devresi ile ilgili sorunlar\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dishwasher_error_7_title": {
+    "cs": "E07 – Problém s mycím okruhem",
     "de": "E07-Fehler während des Waschzyklus",
     "en": "E07-Troubles with the washing circuit",
     "es": "E07-Problemas con el circuito electrónico",
@@ -300,6 +325,7 @@
     "tr": "E07-Yıkama devresi ile ilgili sorunlar"
   },
   "dishwasher_error_8_message": {
+    "cs": "E08 – Problém s ohřevem vody\n\nZkontrolujte, zda nejsou znečištěné filtrační deska a vyjímatelný filtr (podrobnosti najdete v návodu k obsluze v části o čištění filtrů). Problém mohla způsobit i nadměrná pěna. (Tip: pěnu rychle odstraníte mácháním, při kterém přidáte lžičku olivového oleje přímo do mycího prostoru.)\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E08-Fehler im Wasseraufheizsystem\n\nStellen Sie bitte sicher, dass die Filter im Spülraum sauber und frei von Verschmutzungen sind (s. hierzu auch Hinweise in der Bedienungsanleitung). Auch Schaumrückstände könnten die Fehlermeldung hervorgerufen haben (ggf. Spülprogramm mit leerem Gerät durchführen).\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E08-Troubles with the water heating system\n\nEnsure that the filter plate and the removable filter are not dirty. (More details can be found in the instructions manual , in the cleaning filters section). Any foam excess could have caused the problem. (Tip: To quickly eliminate the foam, carry out a rinse adding a teaspoon of olive oil directly into the washing chamber)\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E08-Problemas con el sistema de calentamiento del agua\n\nAsegúrate de que la placa del filtro y el filtro extraíble no esté sucio (Más detalles se pueden encontrar en las instrucciones del manual de la sección de filtros de limpieza), el exceso de espuma podría haber causado el problema (Consejo: Para eliminar rápidamente la espuma presente, realiza un enjuague con la adición de una cucharadita de aceite de oliva directamente en la cuba de lavado)\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -312,6 +338,7 @@
     "tr": "E08-Su ısıtma sistemi ile ilgili sorunlar\n\nFiltre plakasının ve çıkarılabilir filtrenin temiz olduğuna emin olun. (Daha fazla bilgiyi kullanım kılavuzunda, filtrelerin temizlenmesi bölümünde bulabilirsiniz). Bu soruna herhangi bir aşırı köpük durumu yol açmış olabilir. (İpucu: Köpüğü hızla ortadan kaldırmak için, bir çay kaşığı zeytin yağını doğrudan yıkama odasına ekleyerek durulama yapın)\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dishwasher_error_8_title": {
+    "cs": "E08 – Problém s ohřevem vody",
     "de": "E08-Fehler im Wasseraufheizsystem",
     "en": "E08-Troubles with the water heating system",
     "es": "E08-Problemas con el sistema de calentamiento del agua",
@@ -324,6 +351,7 @@
     "tr": "E08-Su ısıtma sistemi ile ilgili sorunlar"
   },
   "dishwasher_error_title": {
+    "cs": "Chyba myčky",
     "de": "Geschirrspülerfehler",
     "en": "Dishwasher error",
     "es": "Error del lavavajillas",
@@ -336,6 +364,7 @@
     "tr": "Bulaşık makinesi hatası"
   },
   "dishwasher_filter_due_message": {
+    "cs": "Pro zachování nejlepšího výkonu doporučujeme vyčistit filtr.",
     "de": "Um stets eine optimale Leistung zu garantieren, empfehlen wir, den Filter zu reinigen.",
     "en": "To always guarantee the best performance, we suggest you clean the filter",
     "es": "Para garantizar el mejor rendimiento, te sugerimos que limpies el filtro",
@@ -348,6 +377,7 @@
     "tr": "To always guarantee the best performance, we suggest you clean the filter"
   },
   "dishwasher_filter_title": {
+    "cs": "Čištění filtru",
     "de": "Nächstes Reinigen des Filters",
     "en": "Filter cleaning",
     "es": "Limpieza del filtro",
@@ -360,6 +390,7 @@
     "tr": "Filtre temizliği"
   },
   "dishwasher_full_checkup_result_message": {
+    "cs": "Následující součásti myčky byly zkontrolovány a fungují správně.\n• Zámek dvířek\n• Napouštěcí ventil\n• Průtokoměr\n• Oběhové čerpadlo\n• Regenerační ventil\n• Ohřev\n• Vypouštěcí čerpadlo",
     "de": "Folgende Komponenten des Geschirrspülers wurden überprüft und funktionieren ordnungsgemäß:\n• Türverriegelung\n• Einlassventil Beladekomponente \n• Durchflussmesser\n• Motorpumpe\n• Regenerationsventil\n• Aufheizen\n• Ablaufpumpe",
     "en": "The following components of the dishwasher have been checked and they are working properly.\n• Door lock\n• Load inlet valve \n• Flow-meter\n• Motor pump\n• Regeneration valve\n• Heating\n• Drain pump",
     "es": "Los siguientes componenetes del lavavajillas han sido analizados y funcionan correctamente:\n• Cierre de puerta\n• Carga de agua \n• Caudalímetro\n• Motor bomba\n• Descalcificador\n• Calentador\n• Bomba de desagüe",
@@ -372,6 +403,7 @@
     "tr": "Bulaşık makinenizin şu bileşenleri kontrol edildi ve düzgün çalışıyor.\n• Kapı kilidi\n• Yük girişi valfi \n• Akış ölçer\n• Motor pompası\n• Rejenerasyon valfi\n• Isıtma\n• Tahliye pompası"
   },
   "dishwasher_full_checkup_result_title": {
+    "cs": "Výsledky úplné kontroly",
     "de": "Prüfergebnisse",
     "en": "Full Check-up Results",
     "es": "Resultados Check-up",
@@ -384,6 +416,7 @@
     "tr": "Check-up Results"
   },
   "dishwasher_limescale_due_message": {
+    "cs": "Pro zachování nejlepšího výkonu doporučujeme spustit cyklus Autoclean.\n\nSpeciální cyklus pro vyčištění myčky a odstranění vodního kamene. Spusťte ho se speciálním čisticím prostředkem (postupujte podle návodu na jeho obalu). Myčka musí být prázdná.\nAplikace vám připomene, kdy je čas ho spustit.",
     "de": "Um stets eine optimale Leistung zu garantieren, empfehlen wir, die automatische Reinigung zu starten.\n\nSpezialprogramm für die Reinigung der Spülmaschine und zum Entkalken. Programm mit einem bestimmten Reinigungsprodukt starten (siehe Anweisungen auf der Packungsbeilage). Die Maschine muss leer sein\nDie App schlägt automatisch vor, wenn Zeit für das Programm ist.",
     "en": "To always guarantee the best performance, we suggest you start Autoclean cycle\n\nSpecial cycle designed to clean the dishwasher and remove limescale. Start it using a specific cleaning product (follow the instructions on its package). The machine must be empty\nThe App will suggest you when it's time to launch it.",
     "es": "Para garantizar el mejor rendimiento, te sugerimos que inicies el ciclo de Autolavado\n\nCiclo especial diseñado para limpiar el lavavajillas y eliminar la cal. Empieza usando un producto de limpieza específico (sigue las instrucciones del envase). El electrodoméstico debe estar vacío\nLa aplicación te sugerirá cuándo es el momento de iniciarlo.",
@@ -396,6 +429,7 @@
     "tr": "To always guarantee the best performance, we suggest you start Autoclean cycle\n\nSpecial cycle designed to clean the dishwasher and remove limescale. Start it using a specific cleaning product (follow the instructions on its package). The machine must be empty\nThe App will suggest you when it's time to launch it."
   },
   "dishwasher_limescale_title": {
+    "cs": "Odstranění vodního kamene",
     "de": "Nächstes Entkalken",
     "en": "Limescale cleaning",
     "es": "Limpieza calcárea",
@@ -408,6 +442,7 @@
     "tr": "Kireç temizliği"
   },
   "dishwasher_rinse_empty_message": {
+    "cs": "Došlo leštidlo. Doplňte zásobník leštidla.",
     "de": "Klarspülervorrat alle. Bitte nachfüllen.",
     "en": "Rinse is missing. Please refill the rinse tray.",
     "es": "Falta abrillantante. Añadir abrillantante",
@@ -420,6 +455,7 @@
     "tr": "Parlatıcı yok. Lütfen parlatıcı haznesini doldurun."
   },
   "dishwasher_rinse_empty_title": {
+    "cs": "Došlo leštidlo. Doplňte zásobník leštidla.",
     "de": "Klarspülervorrat alle. Bitte nachfüllen.",
     "en": "Rinse is missing. Please refill the rinse tray.",
     "es": "Falta abrillantante. Añadir abrillantante",
@@ -432,6 +468,7 @@
     "tr": "Parlatıcı yok. Lütfen parlatıcı haznesini doldurun."
   },
   "dishwasher_salt_empty_message": {
+    "cs": "Došla sůl. Doplňte zásobník soli.",
     "de": "Salzvorrat alle. Bitte nachfüllen.",
     "en": "Salt is missing. Please refill the salt tray.",
     "es": "Falta Sal. Añadir sal",
@@ -444,6 +481,7 @@
     "tr": "Tuz yok. Lütfen tuz haznesini doldurun."
   },
   "dishwasher_salt_empty_title": {
+    "cs": "Došla sůl. Doplňte zásobník soli.",
     "de": "Salzvorrat alle. Bitte nachfüllen.",
     "en": "Salt is missing. Please refill the salt tray.",
     "es": "Falta Sal. Añadir sal",
@@ -456,6 +494,7 @@
     "tr": "Tuz yok. Lütfen tuz haznesini doldurun."
   },
   "dryer_clean_filter_message": {
+    "cs": "Vyčistěte filtr na vlákna, aby sušení zůstalo účinné a nedošlo k přehřátí.",
     "de": "Bitte reinigen Sie das Flusensieb, um die Trocknungseffizienz aufrechtzuerhalten und Überhitzung zu vermeiden.",
     "en": "Please clean the fluff filter to maintain drying efficiency and prevent overheating.",
     "es": "Por favor, limpie el filtro de pelusas para mantener la eficiencia de secado y evitar sobrecalentamientos.",
@@ -468,6 +507,7 @@
     "tr": "Kurutma verimliliğini korumak ve aşırı ısınmayı önlemek için lütfen tiftik filtresini temizleyin."
   },
   "dryer_clean_filter_title": {
+    "cs": "Vyčistěte filtr na vlákna",
     "de": "Flusensieb reinigen",
     "en": "Clean Lint Filter",
     "es": "Limpiar filtro de pelusas",
@@ -480,6 +520,7 @@
     "tr": "Tiftik Filtresini Temizleyin"
   },
   "dryer_error_10_message": {
+    "cs": "E10 – Problém s komunikací I2C\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E10 - I2C Communication problem\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E10 - I2C Communication problem\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E10 - Problema de comunicación I2C\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -492,6 +533,7 @@
     "tr": "E10 - I2C Communication problem\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_10_title": {
+    "cs": "E10 – Problém s komunikací I2C",
     "de": "E10 - I2C Communication problem",
     "en": "E10 - I2C Communication problem",
     "es": "E10 - Problema de comunicación I2C",
@@ -504,6 +546,7 @@
     "tr": "E10 - I2C Communication problem"
   },
   "dryer_error_11_message": {
+    "cs": "E11 – Přehřátí v části kondenzátoru\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E11 - Overheathing in the condenser section\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E11 - Overheathing in the condenser section\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E11 - Sobrecalentamiento en la zona del condensador\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -516,6 +559,7 @@
     "tr": "E11 - Overheathing in the condenser section\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_11_title": {
+    "cs": "E11 – Přehřátí v části kondenzátoru",
     "de": "E11 - Overheathing in the condenser section",
     "en": "E11 - Overheathing in the condenser section",
     "es": "E11 - Sobrecalentamiento en la zona del condensador",
@@ -528,6 +572,7 @@
     "tr": "E11 - Overheathing in the condenser section"
   },
   "dryer_error_12_message": {
+    "cs": "E12 – Problém s tlakovým spínačem / snímačem hladiny vody\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E12 - Problem with pressure switch / water level sensor\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E12 - Problem with pressure switch / water level sensor\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E12 - Problema en el presostato / sensor de nivel de agua\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -540,6 +585,7 @@
     "tr": "E12 - Problem with pressure switch / water level sensor\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_12_title": {
+    "cs": "E12 – Problém s tlakovým spínačem / snímačem hladiny vody",
     "de": "E12 - Problem with pressure switch / water level sensor",
     "en": "E12 - Problem with pressure switch / water level sensor",
     "es": "E12 - Problema en el presostato / sensor de nivel de agua",
@@ -552,6 +598,7 @@
     "tr": "E12 - Problem with pressure switch / water level sensor"
   },
   "dryer_error_13_message": {
+    "cs": "E13 – Problém s elektronikou\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E13 -  Problem with the Electronic circuit\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E13 -  Problem with the Electronic circuit\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E13 - Problemas con el circuito electrónico\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -564,6 +611,7 @@
     "tr": "E13 -  Problem with the Electronic circuit\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_13_title": {
+    "cs": "E13 – Problém s elektronikou",
     "de": "E13 -  Problem with the Electronic circuit",
     "en": "E13 -  Problem with the Electronic circuit",
     "es": "E13 - Problemas con el circuito electrónico",
@@ -576,6 +624,7 @@
     "tr": "E13 -  Problem with the Electronic circuit"
   },
   "dryer_error_14_message": {
+    "cs": "E14 – Problém s elektronikou\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E14 -  Problem with the Electronic circuit\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E14 -  Problem with the Electronic circuit\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E14 - Problemas con el circuito electrónico\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -588,6 +637,7 @@
     "tr": "E14 -  Problem with the Electronic circuit\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_14_title": {
+    "cs": "E14 – Problém s elektronikou",
     "de": "E14 -  Problem with the Electronic circuit",
     "en": "E14 -  Problem with the Electronic circuit",
     "es": "E14 - Problemas con el circuito electrónico",
@@ -600,6 +650,7 @@
     "tr": "E14 -  Problem with the Electronic circuit"
   },
   "dryer_error_15_message": {
+    "cs": "E15 – Problém s elektronikou\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E15 -  Problem with the Electronic circuit\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E15 -  Problem with the Electronic circuit\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E15 - Problemas con el circuito electrónico\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -612,6 +663,7 @@
     "tr": "E15 -  Problem with the Electronic circuit\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_15_title": {
+    "cs": "E15 – Problém s elektronikou",
     "de": "E15 -  Problem with the Electronic circuit",
     "en": "E15 -  Problem with the Electronic circuit",
     "es": "E15 - Problemas con el circuito electrónico",
@@ -624,6 +676,7 @@
     "tr": "E15 -  Problem with the Electronic circuit"
   },
   "dryer_error_19_message": {
+    "cs": "E19 – Selhala komunikace se zařízením NFC\n\nOdpojte spotřebič na 10 sekund ze zásuvky a zopakujte postup v aplikaci. Zkontrolujte připojení NFC v používaném chytrém zařízení, případně to zkuste s jiným zařízením.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E19 -  keine Verbindung zum NFC Gerät\n\nGerät 10 Sekunden lang von der Stromversorgung trennen, dann APP Prozedur weiderholen. Sicherstellen, dass die NFC Verbindung des Smartphones aktiviert ist und/oder mit einem anderem Gerät prüfen.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E19 - Failure to communicate with the NFC device.\n\nDisconnect the unit from the wall outlet for 10 seconds and repeat the APP using procedure. Check the NFC connection on the smart device in use and/or check with another device.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E19 - Fallo de comunicación con el dispositivo NFC\n\nDesconecte el aparato de la toma de corriente durante 10 segundos y repita el proceso de uso de la aplicación. Verifique que la conexión NFC esté activa en el dispositivo.\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -636,6 +689,7 @@
     "tr": "E19 - NFC cihazı ile iletişim hatası.\n\nCihazın 10sn kadar enerjisini kesin ve prosedürü kullanarak Uygulamayı tekrar edin. Kullanımdaki ve / veya başka bir mobil cihaz üzerindeki NFC bağlantısını kontrol edin.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_19_title": {
+    "cs": "E19 – Selhala komunikace se zařízením NFC",
     "de": "E19 -  keine Verbindung zum NFC Gerät",
     "en": "E19 - Failure to communicate with the NFC device.",
     "es": "E19 - Fallo de comunicación con el dispositivo NFC",
@@ -648,6 +702,7 @@
     "tr": "E19 - NFC cihazı ile iletişim hatası."
   },
   "dryer_error_21_message": {
+    "cs": "E21 – Přehřátí\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E21 -  Overheating Alarm\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E21 -  Overheating Alarm\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E21 - Alarma de sobrecalentamiento\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -660,6 +715,7 @@
     "tr": "E21 -  Overheating Alarm\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_21_title": {
+    "cs": "E21 – Přehřátí",
     "de": "E21 -  Overheating Alarm",
     "en": "E21 -  Overheating Alarm",
     "es": "E21 - Alarma de sobrecalentamiento",
@@ -672,6 +728,7 @@
     "tr": "E21 -  Overheating Alarm"
   },
   "dryer_error_22_message": {
+    "cs": "E22 – Problém s elektronikou\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E22 -  Problem with the Electronic circuit\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E22 -  Problem with the Electronic circuit\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E22 - Problemas con el circuito electrónico\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -684,6 +741,7 @@
     "tr": "E22 -  Problem with the Electronic circuit\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_22_title": {
+    "cs": "E22 – Problém s elektronikou",
     "de": "E22 -  Problem with the Electronic circuit",
     "en": "E22 -  Problem with the Electronic circuit",
     "es": "E22 - Problemas con el circuito electrónico",
@@ -696,6 +754,7 @@
     "tr": "E22 -  Problem with the Electronic circuit"
   },
   "dryer_error_3_message": {
+    "cs": "E03 – Nádržka na vodu je plná\n\nJe potřeba vyprázdnit nádržku na vodu.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E03 -  The water tank is full\n\nThe water tank needs to be emptied.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E03 -  The water tank is full\n\nThe water tank needs to be emptied.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E03 - El depósito de agua está lleno\n\nEl depósito de agua necesita ser vaciado.\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -708,6 +767,7 @@
     "tr": "E03 -  The water tank is full\n\nThe water tank needs to be emptied.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_3_title": {
+    "cs": "E03 – Nádržka na vodu je plná",
     "de": "E03 -  The water tank is full",
     "en": "E03 -  The water tank is full",
     "es": "E03 - El depósito de agua está lleno",
@@ -720,6 +780,7 @@
     "tr": "E03 -  The water tank is full"
   },
   "dryer_error_5_message": {
+    "cs": "E05 – Problém s elektronikou\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E05 -  Problem with the Electronic circuit\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E05 -  Problem with the Electronic circuit\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E05 - Problemas con el circuito electrónico\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -732,6 +793,7 @@
     "tr": "E05 -  Problem with the Electronic circuit\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_5_title": {
+    "cs": "E05 – Problém s elektronikou",
     "de": "E05 -  Problem with the Electronic circuit",
     "en": "E05 -  Problem with the Electronic circuit",
     "es": "E05 - Problemas con el circuito electrónico",
@@ -744,6 +806,7 @@
     "tr": "E05 -  Problem with the Electronic circuit"
   },
   "dryer_error_7_message": {
+    "cs": "E07 – Ucpané filtry\n\nVyjměte filtry a důkladně je vyčistěte (viz návod k obsluze).\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E07 -  Occluded Filters Alarm\n\nRemove the filters and clean them thoroughly (See the instruction booklet)\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E07 -  Occluded Filters Alarm\n\nRemove the filters and clean them thoroughly (See the instruction booklet)\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E07 - Alarma de filtros obstruidos\n\nRetira los filtros y límpialos a fondo (ver indicaciones en el manual de instrucciones).\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -756,6 +819,7 @@
     "tr": "E07 -  Occluded Filters Alarm\n\nRemove the filters and clean them thoroughly (See the instruction booklet)\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_7_title": {
+    "cs": "E07 – Ucpané filtry",
     "de": "E07 -  Occluded Filters Alarm",
     "en": "E07 -  Occluded Filters Alarm",
     "es": "E07 - Alarma de filtros obstruidos",
@@ -768,6 +832,7 @@
     "tr": "E07 -  Occluded Filters Alarm"
   },
   "dryer_error_8_message": {
+    "cs": "E08 – Zásah tepelné pojistky topného tělesa\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E08 -  Heater Thermofuse intervention\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E08 -  Heater Thermofuse intervention\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E08 - Intervención del termofusible de calentamiento\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -780,6 +845,7 @@
     "tr": "E08 -  Heater Thermofuse intervention\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_8_title": {
+    "cs": "E08 – Zásah tepelné pojistky topného tělesa",
     "de": "E08 -  Heater Thermofuse intervention",
     "en": "E08 -  Heater Thermofuse intervention",
     "es": "E08 - Intervención del termofusible de calentamiento",
@@ -792,6 +858,7 @@
     "tr": "E08 -  Heater Thermofuse intervention"
   },
   "dryer_error_9_message": {
+    "cs": "E09 – Zásah bezpečnostního termostatu (automatický reset)\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E09 - Safety thermostat intervention (automatic reset\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E09 - Safety thermostat intervention (automatic reset\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E09 - Intervención del termostato de seguridad (rearme automático)\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -804,6 +871,7 @@
     "tr": "E09 - Safety thermostat intervention (automatic reset\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "dryer_error_9_title": {
+    "cs": "E09 – Zásah bezpečnostního termostatu (automatický reset)",
     "de": "E09 - Safety thermostat intervention (automatic reset",
     "en": "E09 - Safety thermostat intervention (automatic reset",
     "es": "E09 - Intervención del termostato de seguridad (rearme automático)",
@@ -816,6 +884,7 @@
     "tr": "E09 - Safety thermostat intervention (automatic reset"
   },
   "dryer_error_title": {
+    "cs": "Chyba sušičky",
     "de": "Wäschetrocknerfehler",
     "en": "Tumble dryer error",
     "es": "Error de la secadora",
@@ -828,6 +897,7 @@
     "tr": "Kurutma makinesi hatası"
   },
   "dryer_water_tank_full_message": {
+    "cs": "Nádržka na kondenzovanou vodu je plná. Pro pokračování sušení ji vyprázdněte.",
     "de": "Der Kondenswasserbehälter ist voll. Bitte leeren Sie den Behälter, um das Trocknen fortzusetzen.",
     "en": "The condensate water tank is full. Please empty the tank to continue drying.",
     "es": "El depósito de condensación está lleno. Por favor, vacíe el depósito para continuar el secado.",
@@ -840,6 +910,7 @@
     "tr": "Yoğuşma suyu haznesi dolu. Kurutmaya devam etmek için lütfen hazneyi boşaltın."
   },
   "dryer_water_tank_full_title": {
+    "cs": "Nádržka na vodu je plná",
     "de": "Kondenswasserbehälter voll",
     "en": "Water Tank Full",
     "es": "Depósito de agua lleno",
@@ -852,6 +923,7 @@
     "tr": "Su Tankı Dolu"
   },
   "filter_due_message": {
+    "cs": "Pro zachování nejlepšího výkonu doporučujeme vyčistit filtr.\n\nJe čas zkontrolovat filtr pračky:\n • Spusťte samotné vypouštění.\n • Pod dvířka filtru položte savý hadřík na zbylou vodu.\n • Vyjměte filtr a vyčistěte ho pod tekoucí vodou.\n • Vraťte filtr zpět.",
     "de": "Um immer die besten Leistungen zu gewährleisten, empfehlen wir, die Filterreinigung durchzuführen.\n\nZeit, Ihren Waschmaschinenfilter zu überprüfen:\n• Starten Sie einen reinen Abpumpvorgang.\n• Legen Sie ein saugfähiges Tuch unter die Filtertür, um das Restwasser aufzusaugen.\n• Entfernen Sie den Filter und spülen Sie ihn unter dem Wasserhahn ab.\n• Setzen sie den Filter wieder ein.",
     "en": "To always guarantee the best performance, we suggest you clean the filter\n\nIt's time to check your washing machine filter: \n • Start a drain only cycle.\n • Place an absorbent cloth under the filter door to collect the residual water .\n • Remove the filter and clean it under the tap. \n • Replace the filter.",
     "es": "Para garantizar siempre el mejor rendimiento, te sugerimos que limpies el filtro\n\nEs el momento de revisar el filtro de tu lavadora: \n • Inicia un ciclo de solo desagüe.\n • Coloca un paño absorbente debajo de la puerta del filtro para recoger el agua residual .\n • Retira el filtro y límpialo debajo del grifo. \n • Vuelve a colocar el filtro.",
@@ -864,6 +936,7 @@
     "tr": "Her zaman en iyi performansı sağlamak için filtreyi temizlemenizi öneririz\n\nÇamaşır makinenizin filtresini kontrol etme zamanı geldi: \n • Sadece sıkma programını başlatın.\n • Artık suyu toplamak için filtre kapağının altına emici bir bez koyun.\n • Filtreyi sökün ve musluğun altında temizleyin. \n • Filtreyi geri takın."
   },
   "filter_title": {
+    "cs": "Čištění filtru",
     "de": "Nächstes Reinigen des Filters",
     "en": "Filter cleaning",
     "es": "Limpieza del filtro",
@@ -876,6 +949,7 @@
     "tr": "Filtre temizliği"
   },
   "full_checkup_due_message": {
+    "cs": "Pro zachování nejlepšího výkonu doporučujeme spustit cyklus FULL CHECK-UP.\n\nKrátký diagnostický cyklus (asi 3–5 minut), který ověří správnou funkci hlavních součástí pračky.\nSpusťte ho s prázdným bubnem.",
     "de": "Um immer die besten Leistungen zu gewährleisten, empfehlen wir, den Zyklus Full Check-up zu starten\n\nKurzer Diagnoselauf (ca. 3-5 Min.), bei dem überprüft wird, ob die Hauptkomponenten und -funktionen Ihrer Maschine richtig funktionieren. Beginnen Sie mit einer leeren Trommel.",
     "en": "To always guarantee the best performance, we suggest you start the FULL CHECK-UP cycle\n\nShort diagnostic cycle (about 3-5 min), to control the correct functioning of the main components of your machine.\nStart it with empty drum.",
     "es": "Para garantizar siempre el mejor rendimiento, te sugerimos que inicies el ciclo completo de comprobación.\n\nCiclo corto de diagnóstico (3-5 minutos), para controlar el correcto funcionamiento de los cprincipales componentes de la lavadora.\nComenzar con el tambor vacío.",
@@ -888,6 +962,7 @@
     "tr": "Her zaman en iyi performansı sağlamak için Tam Kontrol çevrimini başlatmanızı öneririz\n\nKısa hata tespiti programı (yaklaşık 3-5 dk) makinenizin ana bileşenlerinin doğru çalışıp çalışmadığını kontrol eder.\nBoş tamburla çalıştırın."
   },
   "full_checkup_result_message": {
+    "cs": "Stav: 100 %\n\nProvedené kontroly:\n\n· Zámek dvířek\n· Napouštění vody – předpírka\n· Napouštění vody – praní\n· Napouštění vody – aviváž\n· Pomalé otáčení bubnu\n· Vypouštění vody\n· Odstřeďování",
     "de": "Gesundheitsniveau: 100%\n\nAusgeführte Prüfungen:\n\n· Türsperre\n· Wasserzulauf Vorwäsche \n· Wasserzulauf Wäsche \n· Wasserzulauf Weichspüler \n· Langsame Trommelbewegung \n· Wasserablauf \n· Schleudern",
     "en": "Healthy level: 100%\n\nChecks carried out:\n\n· Door lock\n· Load water prewash \n· Load water wash \n· Load water fabric softener \n· Slow drum rotation\n· Drain water \n· Spin",
     "es": "Nivel de salud: 100%\n\nVerificaciones efectuadas:\n\n· Puerta bloqueada\n· Carga de agua prelavado \n· Carga de agua lavado \n· Carga de agua suavizante \n· Rotación lenta del cesto\n· Drenaje de agua \n· Centrifugado",
@@ -900,6 +975,7 @@
     "tr": "Healthy level: 100%\n\nVerifications effectuate:\n\n· Block door\n· Load water prewash \n· Load water wash \n· Load water fabric softener \n· Slow basket handling \n· Drain water \n· Centrifuge"
   },
   "full_checkup_result_title": {
+    "cs": "Výsledky úplné kontroly",
     "de": "Prüfergebnisse",
     "en": "Full Check-up Results",
     "es": "Resultados Check-up",
@@ -912,6 +988,7 @@
     "tr": "Check-up Results"
   },
   "full_checkup_title": {
+    "cs": "Kontrola",
     "de": "Check-up",
     "en": "Check-up",
     "es": "Check-up",
@@ -924,6 +1001,7 @@
     "tr": "Check-up"
   },
   "limescale_message": {
+    "cs": "Aby byla pračka stále čistá a bez usazenin, doporučujeme spustit cyklus odstranění vodního kamene.\n\nCyklus čistí a hygienizuje buben. Použijte pouze prací prášek nebo odvápňovač pro pračky. Nespouštějte ho s prádlem v bubnu.",
     "de": "Um die Maschine immer sauber zu halten und etwaige Rückstände zu entfernen, empfehlen wir, den Anti-Kalk-Zyklus zu starten.\n\nZum hygienischen Reinigen der Trommel nur mit Pulverwaschmittel oder einem Waschmaschinenentkalker. Das Programm darf nur mit leerer Trommel gestartet werden.",
     "en": "To keep your washing machine always clean and to remove any deposits, we suggest you start the Limescale Removal cycle.\n\nDesigned to clean and sanitaze the drum, using only powder detergent or a washing machine limescale remover. Do not start the programme with laundry in the drum.",
     "es": "Para mantener tu lavadora siempre limpia y eliminar los depósitos, te sugerimos que inicies el ciclo de Eliminación de cal.\n\nCiclo especial para el mantenimiento y limpieza del tambor, utilizando detergente en polvo o un producto específico antical. Este programa se debe utilizar únicamente con el tabor vacío.",
@@ -936,6 +1014,7 @@
     "tr": "Çamaşır makinenizi her zaman temiz tutmak ve birikintileri temizlemek için, Kireç Çözücü çevrimini başlatmanızı öneririz.\n\nDesigned to clean and sanitaze the drum, using only powder detergent or a washing machine limescale remover. Do not start the programme with laundry in the drum."
   },
   "limescale_result_message": {
+    "cs": "Cyklus odstranění vodního kamene byl úspěšně dokončen. Počítadlo údržby bylo vynulováno.",
     "de": "Das Entkalkungsprogramm wurde erfolgreich abgeschlossen. Der Wartungszähler wurde zurückgesetzt.",
     "en": "The limescale cleaning cycle has completed successfully. The maintenance counter has been reset.",
     "es": "El ciclo de limpieza de cal se ha completado con éxito. El contador de mantenimiento se ha reiniciado.",
@@ -948,6 +1027,7 @@
     "tr": "Kireç temizleme programı başarıyla tamamlandı. Bakım sayacı sıfırlandı."
   },
   "limescale_result_title": {
+    "cs": "Odstranění vodního kamene dokončeno",
     "de": "Entkalkung abgeschlossen",
     "en": "Limescale cleaning completed",
     "es": "Limpieza de cal completada",
@@ -960,6 +1040,7 @@
     "tr": "Kireç temizliği tamamlandı"
   },
   "limescale_title": {
+    "cs": "Odstranění vodního kamene",
     "de": "Nächstes Entkalken",
     "en": "Limescale cleaning",
     "es": "Limpieza calcárea",
@@ -972,6 +1053,7 @@
     "tr": "Kireç temizliği"
   },
   "wash_error_11_message": {
+    "cs": "E11 – Problém s elektronikou\n\nZkuste jiný cyklus sušení.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E11-Fehler im elektrischen Schaltkreis\n\nTrocknungszyklus erneut starten.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E11-Troubles with the electronic circuit\n\nTry another drying cycle.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E11-Problemas con el circuito electrónico\n\nSelecciona otro ciclo de centrifugado.\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -984,6 +1066,7 @@
     "tr": "E11-Elektronik devre ile ilgili sorunlar\n\nBaşka bir kurutma programı deneyin.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_11_title": {
+    "cs": "E11 – Problém s elektronikou",
     "de": "E11-Fehler im elektrischen Schaltkreis",
     "en": "E11-Troubles with the electronic circuit",
     "es": "E11-Problemas con el circuito electrónico",
@@ -996,6 +1079,7 @@
     "tr": "E11-Elektronik devre ile ilgili sorunlar"
   },
   "wash_error_12_message": {
+    "cs": "E12 – Problém se systémem sušení\n\nZkuste jiný cyklus sušení.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E12-Fehler im Trocknungssystem\n\nTrocknungszyklus erneut starten.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E12-Troubles with the drying system\n\nTry another drying cycle.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E12-Problemas con el sistema de secado\n\nEfectua otro ciclo de centrifugado\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1008,6 +1092,7 @@
     "tr": "E12-Kurutma sistemi ile ilgili sorunlar\n\nBaşka bir kurutma programı deneyin.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_12_title": {
+    "cs": "E12 – Problém se systémem sušení",
     "de": "E12-Fehler im Trocknungssystem",
     "en": "E12-Troubles with the drying system",
     "es": "E12-Problemas con el sistema de secado",
@@ -1020,6 +1105,7 @@
     "tr": "E12-Kurutma sistemi ile ilgili sorunlar"
   },
   "wash_error_13_message": {
+    "cs": "E13 – Problém s elektronikou\n\nZopakujte prací cyklus.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E13-Fehler im elektrischen Schaltkreis\n\nStarten Sie das Waschprogramm erneut.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E13-Troubles with the electronic circuit\n\nRepeat a washing cycle.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E13-Problemas con el circuito electrónico\n\nRepite un programa de lavado\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1032,6 +1118,7 @@
     "tr": "E13-Elektronik devre ile ilgili sorunlar\n\nYıkama programını tekrarlayın.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_13_title": {
+    "cs": "E13 – Problém s elektronikou",
     "de": "E13-Fehler im elektrischen Schaltkreis",
     "en": "E13-Troubles with the electronic circuit",
     "es": "E13-Problemas con el circuito electrónico",
@@ -1044,6 +1131,7 @@
     "tr": "E13-Elektronik devre ile ilgili sorunlar"
   },
   "wash_error_15_message": {
+    "cs": "E15 – Problém s elektronikou\n\nZopakujte prací cyklus.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E15-Fehler im elektrischen Schaltkreis\n\nStarten Sie das Waschprogramm erneut.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E15-Troubles with the electronic circuit\n\nRepeat a washing cycle.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E15-Problemas con el circuito electrónico\n\nRepite un programa de lavado\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1056,6 +1144,7 @@
     "tr": "E15-Elektronik devre ile ilgili sorunlar\n\nYıkama programını tekrarlayın.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_15_title": {
+    "cs": "E15 – Problém s elektronikou",
     "de": "E15-Fehler im elektrischen Schaltkreis",
     "en": "E15-Troubles with the electronic circuit",
     "es": "E15-Problemas con el circuito electrónico",
@@ -1068,6 +1157,7 @@
     "tr": "E15-Elektronik devre ile ilgili sorunlar"
   },
   "wash_error_16_message": {
+    "cs": "E16 – Problém s ohřevem vody\n\nZopakujte prací cyklus.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E16-Fehler im Wasseraufheizsystem\n\nStarten Sie das Waschprogramm erneut.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E16-Troubles with the water heating system\n\nRepeat a washing cycle.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E16-Problemas con el sistema de calentamiento del agua\n\nRepite un programa de lavado\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1080,6 +1170,7 @@
     "tr": "E16-Su ısıtma sistemi ile ilgili sorunlar\n\nYıkama programını tekrarlayın.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_16_title": {
+    "cs": "E16 – Problém s ohřevem vody",
     "de": "E16-Fehler im Wasseraufheizsystem",
     "en": "E16-Troubles with the water heating system",
     "es": "E16-Problemas con el sistema de calentamiento del agua",
@@ -1092,6 +1183,7 @@
     "tr": "E16-Su ısıtma sistemi ile ilgili sorunlar"
   },
   "wash_error_17_message": {
+    "cs": "E17 – Problém s elektronikou\n\nZopakujte prací cyklus.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E17-Fehler im elektrischen Schaltkreis\n\nStarten Sie das Waschprogramm erneut.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E17-Troubles with the electronic circuit\n\nRepeat a washing cycle.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E17-Problemas con el circuito electrónico\n\nRepite un programa de lavado\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1104,6 +1196,7 @@
     "tr": "E17-Elektronik devre ile ilgili sorunlar\n\nYıkama programını tekrarlayın.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_17_title": {
+    "cs": "E17 – Problém s elektronikou",
     "de": "E17-Fehler im elektrischen Schaltkreis",
     "en": "E17-Troubles with the electronic circuit",
     "es": "E17-Problemas con el circuito electrónico",
@@ -1116,6 +1209,7 @@
     "tr": "E17-Elektronik devre ile ilgili sorunlar"
   },
   "wash_error_1_message": {
+    "cs": "E01 – Problém se zámkem dvířek\n\nZkontrolujte, zda jsou dvířka správně zavřená (ujistěte se, že zavření nebrání žádné prádlo ve dvířkách).\n\nZavřete dvířka, znovu spusťte program tlačítkem „START“ a ověřte, že se po několika sekundách rozsvítí kontrolka zámku dvířek (svítí trvale, nebliká) a program se spustí.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E01-Fehler im Türverriegelungssystem\n\nBitte stellen Sie sicher, dass keine Gegenstände in der Türe eingeklemmt sind und diese ordnungsgemäß geschlossen ist.\n\nSchließen Sie die Tür und starten das Waschprogramm durch drücken der Taste \"Start\". Nach einigen Momenten sollte die Türverriegelungsanzeige aufleuchten (nicht blinken!) und das Programm beginnen.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E01-Troubles with the locking system of the porthole door\n\nCheck that the door is closed properly. (Make sure that there are no clothes in the door which might impede the closing of the door)\n\nClose the door, Re-Start the washing program by pressing the \"START\" button, and make sure that after a few seconds the the door lock signaling light is turned on (with a still light-with no flashing) and that the program starts.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E01-Problemas con el sistema de bloqueo del ojo de buey\n\nVerifica si la escotilla está cerrada correctamente (asegurate que no hayan prendas en la puerta que impidan su cierre)\n\nCierra la escotilla, Re-inicia el programa de lavado accionanado \"START\" y asegurate que la señal \"puerta segura\", después de unos breves segundos se enciende (sin intermitencia) y que el programa se inicia.\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1128,6 +1222,7 @@
     "tr": "E01-Camlı kapağın kilitleme sistemi ile ilgili sorunlar\n\nKapağın düzgün kapandığını kontrol edin. (Kapakta kapağın kapanmasına engel olabilecek giyecek olmadığına emin olun)\n\nKapağı kapatın, \"START\" (BAŞLAT) düğmesine basarak yıkama programını yeniden başlatın ve birkaç saniye sonra kapak kilidi sinyal ışığının yandığına (yanıp sönmeyen sabit ışık) ve programın başladığına emin olun.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_1_title": {
+    "cs": "E01 – Problém se zámkem dvířek",
     "de": "E01-Fehler im Türverriegelungssystem",
     "en": "E01-Troubles with the locking system of the porthole door",
     "es": "E01-Problemas con el sistema de bloqueo del ojo de buey",
@@ -1140,6 +1235,7 @@
     "tr": "E01-Camlı kapağın kilitleme sistemi ile ilgili sorunlar"
   },
   "wash_error_2_message": {
+    "cs": "E02 – Problém s napouštěním vody\n\nZkontrolujte, zda je otevřený vodovodní kohoutek a zda má vodovodní síť správný tlak.\n\nZkontrolujte, zda přívodní hadice není přetočená nebo příliš ohnutá. Tip: přívodní hadice je na zadní straně pračky (hladká a šedá) a vede z vodovodního kohoutku k elektromagnetickému ventilu.\n\nZkontrolujte, zda není ucpaný filtr proti písku. Zavřete kohoutek a povolením upevňovacího kroužku odpojte přívodní hadici ze zadní strany spotřebiče. Připravte si hadřík na vodu, která v hadici zůstala. Sítko filtru důkladně vyčistěte, hadici znovu připevněte otáčením kroužku po směru hodinových ručiček až na doraz, otevřete kohoutek a zkontrolujte, že nic neteče. (Poznámka: u některých modelů je filtr součástí přívodní hadice.)\n\nUjistěte se, že konec odpadní hadice (spirálová, šedá) je ve správné výšce (podrobnosti najdete v návodu k obsluze).\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E02-Fehler beim Wasserzulauf\n\nBitte überprüfen Sie, ob der Wasseranschluß geöffnet ist und der Wasserdruck im erforderlichen Bereich liegt.\n\nÜberprüfen Sie bitte, dass der Zulaufschlauch (befindet sich auf der Geräterückseite und ist am einen Ende mit dem Wasserzulauf und am anderem mit dem Gerät verbunden) nicht geknickt oder blockiert ist.\n\nBitte stellen Sie sicher, dass der Fremdkörperfilter im Schlauch frei und nicht zugesetzt ist. Schließen Sie hierfür zunächst die Wasserzufuhr und entfernen den Zulaufschlauch durch drehen am Fixierring vom Wasserzulauf. Halten Sie ein Tuch zur Aufnahme von auslaufendem Wasser bereit. Reinigen Sie ggf. die Fremdkörperfalle im Schlauch. Anschließend Schlauch durch drehen des Fixierrings im Uhrzeigersinn wieder anbringen, den Wasserzulauf öffnen und ggf. auf Leckage prüfen.\n\nStellen Sie bitte sicher, dass der Anschluß des Ablaufschlauchs (befindet sich auf der Geräterückseite) sich auf der korrekten Höhe befindet (s. hierzu auch Hinweise in der Bedienungsanleitung).\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E02-Troubles with loading water\n\nCheck that the water tap is open. Make sure that the water supply network functions under correct pressure.\n\nCheck that the water inlet hose is not twisted or bent excessively. Tip: Is the loading hose, located in the back of your washing machine (is smooth and gray), connected on one side to the tap water and on the other to the solenoid valve\n\nCheck that the \"anti-sand\" filter is not clogged. Close the water tap remove the loading hose from the rear of the appliance by loosening the dedicated fixing ring. Keep a cloth on hand, you will need to dry the small leakage of water left inside the hose. Clean the filter gauze well; when you have finished, fasten the loading hose back by turning the ring clockwise until it is tight - then open the faucet, make sure there are no leaks. (Note: On some models the filter is integrated into the loading hose).\n\nMake sure that the output of the water unloading/draining hose (is spiral and gray) is positioned at the correct height. (For more details see the instruction leaflet).\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E02- Problemas con la carga de agua\n\nComprueba que el grifo del agua esté abierto. Asegúrate de que las funciones de la red de suministro de agua estén a presión correcta\n\nVerifica que el tubo de entrada de agua no esté obstruido o doblado excesivamente. Sugerencia: el tubo de carga se encuentra en la parte posterior de la lavadora, es liso y de color gris, está conectado por un lado con la entrada de agua y por otro con la electroválvula.\n\nComprueba que el filtro no está obstruido. Precaución: cerrar el grifo retirar el tubo de alimentación de la parte posterior de la lavadora aflojando la tuerca de seguridad. Manten a mano un paño, que tendrá que secar la pequeña fuga de agua que queda en el tubo. Limpia bien el filtro, cuando termine se sujeta de nuevo la manguera de entrada girandola hacia la derecha hasta que esté apretado a continuación, abre la llave de entrada agua, asegúrate de que no haya fugas. (Nota: En algunos modelos el filtro está integrado en la manguera de entrada).\n\nAsegúrate de que la salida de la manguera de desagüe (el gris en espiral) está a la altura correcta. (Para más detalles consulta el manual de instrucciones).\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1152,6 +1248,7 @@
     "tr": "E02-Su alma ile ilgili sorunlar\n\nMusluğun açık olduğunu kontrol edin. Su tedarik ağının doğru basınçla işlediğine emin olun.\n\nSu giriş hortumunun çok fazla kıvrılıp bükülmediğini kontrol edin. İpucu: Yükleme hortumu çamaşır makinenizin arkasında bulunur (düz ve gri), bir ucu musluğa, diğer ucu solenoid valfe bağlıdır.\n\n\"Kum giderme\" filtresinin tıkalı olmadığını kontrol edin (Bkz. Resimde \"A\" Referansı). Musluğu kapatın (1) Tahsis edilmiş sabitleme halkasını gevşeterek yükleme hortumunu cihazın arkasından çıkarın (2). Elinizde bir bezi hazır bulundurun, hortumun içinde kalan suyu hafif hafif sızması halinde kurutmanız gerekecektir. Filtre telini iyice temizleyin (Resimdeki A Referansı); işiniz bittiğinde, halkasını sıkışana kadar saat yönünde çevirerek yükleme hortumunu yeniden yerine bağlayın - daha sonra musluğu açın, sızıntı olmadığına emin olun. (Not: Bazı modellerde, filtre yükleme hortumuna takılıdır).\n\nSu boşaltma/tahliye hortumunun çıkışının (spiral şekilli ve gri) doğru yükseklikte konumlandırıldığına emin olun. (Daha fazla ayrıntı için, bkz. kullanma talimatı).\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_2_title": {
+    "cs": "E02 – Problém s napouštěním vody",
     "de": "E02-Fehler beim Wasserzulauf",
     "en": "E02-Troubles with loading water",
     "es": "E02- Problemas con la carga de agua",
@@ -1164,6 +1261,7 @@
     "tr": "E02-Su alma ile ilgili sorunlar"
   },
   "wash_error_3_message": {
+    "cs": "E03 – Problém s vypouštěním vody\n\nZkontrolujte odpadní filtr a ujistěte se, že v jeho prostoru nejsou nečistoty ani cizí předměty, které by i jen částečně bránily průtoku vody (např. mince, sponky, kostice podprsenky).\n\nZkontrolujte, zda odpadní hadice (šedá spirálová hadice na zadní straně pračky) není přiskřípnutá, zalomená nebo příliš ohnutá, což by bránilo průtoku vody.\n\nUjistěte se, že je odpadní hadice ve správné výšce (viz návod k obsluze).\n\nUjistěte se, že není ucpaný odpad ve zdi. (Pro ověření vyjměte odpadní hadici z odpadu ve zdi a dejte ji do umyvadla. Spusťte vypouštění a sledujte, zda voda z hadice vytéká plynule. Pokud ano, je ucpaný odpad ve zdi.)\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E03-Fehler im Wasserablaufsystem\n\nÜberprüfen Sie bitte die Klammerfalle vorne unten am Gerät und stellen sicher, dass sich hier keine Gegenstände verfangen haben und den Wasserablauf verhindern (s. hierzu auch Bedienungsanleitung).\n\nÜberprüfen Sie bitte, dass der geriffelte Ablaufschlauch (befindet sich auf der Geräterückseite) nicht beschädigt, geknickt oder blockiert ist und das Wasser ordentlich abfließen kann.\n\nStellen Sie sicher, dass der Ablaufschlauch korrekt und in der richtigen Höhe installiert ist (s. hierzu Hinweise in der Gebrauchsanleitung).\n\nBitte überprüfen Sie bitte, dass der Wasserablaufanschluß nicht verstopft ist (ggf. zu Überprüfung Ablaufschlauch trennen und in ein Gefäß umleiten. Dann die Funktion \"Abpumpen\" am Gerät betätigen und beobachten, ob das Wasser gleichmäßig herausfliesst. Falls ja, ist der Wasserablaufanschluß vermutlich verstopft).\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E03-Troubles with the water drain circuit\n\nCheck the drainage filter, make sure that inside the filter compartment there is no dirt or foreign objects that may obstruct the flow of water also partially (eg, coins, pins, bra under-wire, etc.) (Link to Owners Manual for the operating mode?).\n\nCheck that the drainage hose of the water drainage hose (the coiled gray on the back of the washing machine) are not pinched or kinked and / or excessive bending that may impede the proper flow of water.\n\nMake sure the water drainage hose is installed at the correct height (see instruction leaflet). (insert any scheme and info taken from the instruction booklet)\n\nMake sure that the \"wall drain hole\" is not obstructed. (NOTE: for verification, disconnect the drain hose from the wall drain and place it in a sink. Turn on the draining cycle and visually check that the water flows regularly from the hose.) If now the water drain is flowing freely into the sink , it means that the wall drain hole is clogged.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E03-Problemas con el circuito de drenaje del agua\n\nComprueba el filtro de desagüe, asegúrate de que dentro del compartimiento del filtro no haya suciedad u objetos extraños que puedan obstruir el flujo de agua, aunque sea parcialmente (por ejemplo. Monedas, alfileres, aro de sujetadores etc.).\n\nComprueba que la manguera de desagüe (la espiral de color gris en la parte posterior de la lavadora) no se engancha o se estrechan y / o una flexión excesiva que pueda impedir el flujo adecuado de agua.\n\nAsegúrate que la manguera de drenaje está instalada a la altura correcta (ver folleto de instrucciones). (usa cualquier esquema y la información tomada del libro de instrucciones)\n\nAsegúrate que la \"el tubo de desagüe en la pared\" no está bloqueado. (ATENCIÓN: para la verificación desconectar la manguera de descarga del desagüe a la pared y colócalo en un fregadero, activa el ciclo de vaciado y controla visualmente que el vaciado del agua es correcto) Si ahora la descarga de agua se lleva a cabo regularmente significa que el descarga de pared está obstruido.\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1176,6 +1274,7 @@
     "tr": "E03-Su tahliye devresi ile ilgili sorunlar\n\nTahliye filtresini kontrol edin, filtre bölmesinin içinde, su akışını kısmen de olsa engelleyebilecek kir ya da yabancı cisimler (örn. bozuk para, saç tokası, sutyen çengeli, vs.) bulunmadığından emin olun (çalışma modu için Kullanım Kılavuzu linki verilsin mi?).\n\nSu tahliye hortumunun (çamaşır makinesinin arkasındaki sarılı haldeki gri hortum) sıkışmış ya da dirsek yapmış olmadığını veya düzenli su akışını engelleyebilecek kadar bükülmediğini kontrol edin.\n\nTahliye hortumunun doğru yükseklikte takılı olduğuna emin olun (bkz. kullanım talimatı). (kullanım talimatından alınan bir şemayı ve bilgiyi ekleyin)\n\n\"Duvar tahliye deliği\"nin tıkanmadığına emin olun. (NOT: doğrulama amacıyla, tahliye hortumunu duvar tahliye deliğinden çıkarın ve bir lavaboya yerleştirin.  Boşaltma programını başlatın ve suyun hortumdan düzgün geçtiğini görsel olarak kontrol edin. Şimdi tahliye olan su lavaboya rahatça akıyorsa, su tahliye hortumu tıkalıdır.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_3_title": {
+    "cs": "E03 – Problém s vypouštěním vody",
     "de": "E03-Fehler im Wasserablaufsystem",
     "en": "E03-Troubles with the water drain circuit",
     "es": "E03-Problemas con el circuito de drenaje del agua",
@@ -1188,6 +1287,7 @@
     "tr": "E03-Su tahliye devresi ile ilgili sorunlar"
   },
   "wash_error_4_message": {
+    "cs": "E04 – Problém s hladinou vody\n\nNepoužili jste příliš mnoho pracího prostředku, který vytvořil nadměrné množství pěny (nebo prostředek, který příliš pění)? Pěnu odstraníte několika cykly máchání.\n\nPokud pračka stále napouští vodu, zavřete vodovodní kohoutek a otočte voličem programů do polohy „OFF“.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E04-Fehler in der Wassermengenregulierung\n\nHaben Sie versehentlich zu viel Waschmittel oder ein nicht schaumgebremstes Reinigungsmittel verwendet, so dass sich übermässig viel Schaum gebildet hat? Bitte starten Sie das Programm \"Abpumpen\" einige Male hintereinander.\n\nWenn die Waschmaschine weiter Wasser aus der Leitung zieht, den Wasserzulauf schließen und den Programmwahlschalter auf \"AUS/OFF\" drehen.\n\nSetzen Sie sich mit dem Kundendienst in Verbindung, wählen die Option 1 im Auswahlmenü und halten den angezeigten Fehlercode bereit.",
     "en": "E04-Troubles with the water level\n\nHave you used a too much detergent that may have generated an excessive foam buildup (or, have you used a type of detergent that foams too much? ). To remove the foam, you need to perform few rinse cycles.\n\nIf the washing machine continues to load water, close the water tap and turn the program selector to \"OFF\" position.\n\nContact Customer Service at 03446 923 607. Remember to specify the displayed error code.",
     "es": "E04-Problemas con el nivel de agua\n\nHas utilizado una cantidad demasiado elevada de detergente que podría generar una formación excesiva de espuma (o quizás un tipo de detergente demasiado espumante). Para eliminar la espuma debes realizar algunos aclarados.\n\nSi la lavadora continua a cargando agua, cierra el grifo de agua y gira el selector de programas a la posición \"OFF\".\n\nContacto Servicio Usuario 902.100.150. Recuerda de especificar el tipo de Error en display.",
@@ -1200,6 +1300,7 @@
     "tr": "E04-Su seviyesi ile ilgili sorunlar\n\nAşırı köpük yaratacak kadar çok deterjan mı kullandınız (ya da çok fazla köpüren bir deterjan tipi mi kullandınız)? Köpüğü gidermek için birkaç durulama programı uygulamanız gerekir\n\nÇamaşır makinesi su almaya devam ediyorsa, musluğu kapatın ve program seçiciyi \"OFF\" (KAPALI) konuma getirin.\n\n199.XXX.YYY numarasından Müşteri Hizmetleri ile irtibata geçin ve 1 no.lu seçeneği seçin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_4_title": {
+    "cs": "E04 – Problém s hladinou vody",
     "de": "E04-Fehler in der Wassermengenregulierung",
     "en": "E04-Troubles with the water level",
     "es": "E04-Problemas con el nivel de agua",
@@ -1212,6 +1313,7 @@
     "tr": "E04-Su seviyesi ile ilgili sorunlar"
   },
   "wash_error_5_message": {
+    "cs": "E05 – Problém s elektronikou\n\nSpusťte prací cyklus s vysokou teplotou a zjistěte, zda problém sám nezmizí.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E05-Fehler im elektrischen Schaltkreis\n\nFühren Sie einen Waschgang bei höchster Waschtemeperatur durch und schauen, ob das Problem hiernach noch besteht.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E05-Troubles with the electronic circuit\n\nDo a washing cycle at high temperature to see if the problem is solved by itself.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E05-Problemas con el circuito electrónico\n\nEfectuar un ciclo de lavado a alta temperatura para verificar si el problema se ha resuelto por si mismo.\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1224,6 +1326,7 @@
     "tr": "E05-Elektronik devre ile ilgili sorunlar\n\nSorun kendiliğinden çözülmüş olup olmadığını görmek için yüksek sıcaklıkta yıkama devrini gerçekleştirin.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_5_title": {
+    "cs": "E05 – Problém s elektronikou",
     "de": "E05-Fehler im elektrischen Schaltkreis",
     "en": "E05-Troubles with the electronic circuit",
     "es": "E05-Problemas con el circuito electrónico",
@@ -1236,6 +1339,7 @@
     "tr": "E05-Elektronik devre ile ilgili sorunlar"
   },
   "wash_error_6_message": {
+    "cs": "E06 – Nesprávně vložené prádlo\n\nPrádlo je nevyvážené a ani po několika pokusech se nepodařilo správně odstředit. Tip: otočte voličem do polohy „OFF“ a počkejte, až se uvolní zámek dvířek. Otevřete dvířka, vyjměte všechno prádlo a vložte ho znovu tak, aby bylo v bubnu rovnoměrněji rozložené. Zavřete dvířka, otočte voličem programů na „Odstřeďování“, zvolte otáčky podle druhu prádla a stiskněte tlačítko „START“.",
     "de": "E06-Fehler im Unwuchtkontrollsystem\n\nDer eingefüllte Wäscheposten konnte in mehrfachen Anläufen nicht gleichmäßig in der Trommel verteilt werden und durch die Unwucht wurde der Schleudervorgang abgebrochen. (Bitte den Programmwahlschalter auf \"AUS/OFF\" drehen, warten bis die Türverriergelung ausgeht, Türe öffnen, Wäsche neu und gleichmäßig in der Trommel verteilen, über den Programmwahlschalter ein reines Schleuderprogramm auswählen, gewünschte Schleuderdrehzahl einstellen und Taste \"Start\" drücken.",
     "en": "E06-Incorrect load of laundry\n\nThe laundry that you've introduced seems \"unbalanced\" and despite numerous expected attempts to it was impossible to perform the spin cycle properly . Tip: Rotate the dial to \"OFF\" position and wait the for the door-lock to be turned off. Then, open the door, remove all linen. Reintroduce the laundry again, varying the disposition of clothing and try to better distribute the load inside the washing compartment. Now close the door, turn the program selector dial to the \"spin cycle\" position, select the desired speed according to the type of laundry and press the \"start\"button.",
     "es": "E06-Carga incorrecta de la colada\n\nLa ropa que has introducido parece \"desequilibrada\" y a pesar de numerosos intentos de espera, es imposible llevar a cabo el ciclo de centrifugado correctamente. Consejo: Girar el programador a la posición \"OFF\" y esperar que el seguro de la escotilla se desactive. A continuación, abre la puerta, quita toda la ropa. Reintroduce la ropa de nuevo, variando la disposición de la ropa y tratando de distribuir mejor la carga en el interior . Ahora cierra la puerta, gira el selector de programas a la posición \"centrifugado\", seleccionar la velocidad deseada según el tipo de ropa y pulsa el botón \"Inicio\".",
@@ -1248,6 +1352,7 @@
     "tr": "E06-Çamaşırın hatalı yüklenmesi\n\nYüklediğiniz çamaşır \"dengesiz\" görünür ve birkaç kere denemenize rağmen dönme programı düzgün başlamaz. İpucu: Kadranı \"OFF\" (KAPALI) konumuna çevirin ve kapak kilidinin kapanmasını bekleyin. Daha sonra kapağı açıp bütün çamaşırları çıkarın. Çamaşırların yerini değiştirerek yeniden yerleştirin ve yıkama bölmesindeki yükü daha iyi dağıtmaya çalışın. Şimdi kapağı kapatın, program seçme kadranını \"döndürme programı\" konumuna çevirin, çamaşırın türüne göre istenen hızı seçin ve \"başlat\" tuşuna basın."
   },
   "wash_error_6_title": {
+    "cs": "E06 – Nesprávně vložené prádlo",
     "de": "E06-Fehler im Unwuchtkontrollsystem",
     "en": "E06-Incorrect load of laundry",
     "es": "E06-Carga incorrecta de la colada",
@@ -1260,6 +1365,7 @@
     "tr": "E06-Çamaşırın hatalı yüklenmesi"
   },
   "wash_error_7_message": {
+    "cs": "E07 – Problém se zámkem dvířek\n\nOtočte voličem programů do polohy „OFF“, počkejte několik minut a zkontrolujte, zda se dvířka otevřou. Vyřešilo se tím?\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E07-Fehler im Türverriegelungssystem\n\nStellen Sie den Programmwahlknopf auf die Position \"AUS/OFF\", warten einige Minuten und versuchen dann erneut die Tür zu öffnen. Hat sich das Problem damit gelöst?\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E07-Troubles with the locking system of the porthole door\n\nRotate the program selector dial to \"OFF\" position, wait a few minutes and check to see if the door opens. Have you solved the problem?\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E07-Problemas con el sistema de bloqueo del ojo de buey\n\nSitua el selector a la posición \"OFF\", espera unos segundos y controla si la escotilla se abre. ¿Has resuelto el problema?\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1272,6 +1378,7 @@
     "tr": "E07-Camlı kapağın kilitleme sistemi ile ilgili sorunlar\n\nProgram seçme kadranını \"OFF\" (KAPALI) konumuna çevirin, birkaç dakika bekleyin ve kapağın kapanıp kapanmadığını kontrol edin. Sorun çözüldü mü?\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_7_title": {
+    "cs": "E07 – Problém se zámkem dvířek",
     "de": "E07-Fehler im Türverriegelungssystem",
     "en": "E07-Troubles with the locking system of the porthole door",
     "es": "E07-Problemas con el sistema de bloqueo del ojo de buey",
@@ -1284,6 +1391,7 @@
     "tr": "E07-Camlı kapağın kilitleme sistemi ile ilgili sorunlar"
   },
   "wash_error_8_message": {
+    "cs": "E08 – Problém s otáčením bubnu\n\nOtočte voličem programů do polohy „OFF“, počkejte několik minut a otevřete dvířka. Zkontrolujte, zda se některý kus prádla nezaklínil a nebrání bubnu v otáčení.\n\nZopakujte prací cyklus a prádlo v bubnu rozložte jinak.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E08-Trommel dreht nicht korrekt\n\nStellen Sie den Programmwahlknopf auf die Position \"AUS/OFF\", warten einige Minuten, öffnen die Tür und überprüfen, ob sich Kleidungsstücke oder Gegenstände festgesetzt haben, die die Trommel blockieren und ein freies Drehen verhindern.\n\nVerteilen Sie die Wäsche gleichmäßiger in der Trommel und starten das Waschprogramm erneut.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E08-Troubles with the drum rotation\n\nRotate the program selector to \"OFF\" position, wait a few minutes and open the door. Check if one or more pieces of clothing are stuck and prevent the drum to rotate properly.\n\nRepeat the washing cycle by varying the distribution of the laundry inside the washing compartment.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E08-Problemas con la rotación del tambor\n\nGira el selector de programas a la posición \"OFF\", esperar unos minutos y abrir la puerta. Comprueba si una o más piezas de ropa están atrapados y evitan que el tambor gire correctamente.\n\nRepite el ciclo de lavado pero variando la distribución y composición de la colada en el cesto.\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1296,6 +1404,7 @@
     "tr": "E08-Tamburun dönüşü ile ilgili sorunlar\n\nProgram seçme kadranını \"OFF\" (KAPALI) konumuna çevirin, birkaç dakika bekleyin ve kapağı açın. Bir veya birkaç parça çamaşırın sıkışıp tamburun rahat dönmesini engelleyip engellemediğini kontrol edin.\n\nYıkama bölmesi içindeki çamaşırın dağılımını değiştirerek yıkama programını tekrarlayın.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_8_title": {
+    "cs": "E08 – Problém s otáčením bubnu",
     "de": "E08-Trommel dreht nicht korrekt",
     "en": "E08-Troubles with the drum rotation",
     "es": "E08-Problemas con la rotación del tambor",
@@ -1308,6 +1417,7 @@
     "tr": "E08-Tamburun dönüşü ile ilgili sorunlar"
   },
   "wash_error_9_message": {
+    "cs": "E09 – Problém s elektronikou\n\nZopakujte prací cyklus.\n\nObraťte se na místní zákaznický servis. Informace najdete na simplyfiservice.candy-hoover.com v sekci Kontakt. Nezapomeňte uvést zobrazený kód chyby.",
     "de": "E09-Fehler im elektrischen Schaltkreis\n\nStarten Sie das Waschprogramm erneut.\n\nBitte setzen Sie sich mit dem Kundendienst in Verbindung. Weitere Informationen hierzu finden Sie im Bereich \"Kontakt\" unter simplyfiservice.candy-hoover.com. Bitte halten Sie hierfür unbedingt den angezeigten Fehlercode bereit.",
     "en": "E09-Troubles with the electronic circuit\n\nRepeat a washing cycle.\n\nPlease contact your local Customer Service. For information visit simplyfiservice.candy-hoover.com in the Contact area. Remember to mention the displayed error code.",
     "es": "E09-Problemas con el circuito electrónico\n\nRepite un programa de lavado\n\nPor favor, póngase en contacto con Servicio al Cliente. Para más información visite simplyfiservice.candy-hoover.com en la zona de contacto. Recuerde mencionar el código de error que aparece.",
@@ -1320,6 +1430,7 @@
     "tr": "E09-Elektronik devresi ile ilgili sorunlar\n\nYıkama programını tekrarlayın.\n\nLütfen yerel Müşteri Hizmetleriniz ile irtibata geçin. Bilgi için irtibat alanında bulunan simplyfiservice.candy-hoover.com adresini ziyaret edin. Görüntülenen hata kodunu belirtmeyi unutmayın."
   },
   "wash_error_9_title": {
+    "cs": "E09 – Problém s elektronikou",
     "de": "E09-Fehler im elektrischen Schaltkreis",
     "en": "E09-Troubles with the electronic circuit",
     "es": "E09-Problemas con el circuito electrónico",
@@ -1332,6 +1443,7 @@
     "tr": "E09-Elektronik devresi ile ilgili sorunlar"
   },
   "wash_error_title": {
+    "cs": "Chyba pračky",
     "de": "Waschmaschinenfehler",
     "en": "Washing machine error",
     "es": "Error de la lavadora",
