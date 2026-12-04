@@ -13,7 +13,7 @@
 ## Checklist
 
 - [ ] I ran `make lint` and `make test`, and they pass.
-- [ ] I understand every line of this change and I can answer questions about it.
+- [ ] I take full responsibility for this change: I understand every line and I can answer questions about it (using AI tools is fine).
 - [ ] There are no AI signatures in the commits or in this description (no `Co-Authored-By` for AI tools, no session links, no "Generated with ...").
 
 See [CONTRIBUTING.md](https://github.com/bigmoby/home-assistant-candy/blob/main/CONTRIBUTING.md) for more details.
