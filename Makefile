@@ -1,6 +1,6 @@
 # Makefile for Candy Simply-Fi Home Assistant Integration
 
-.PHONY: help setup test test-coverage lint lint-ruff lint-mypy format format-ruff pre-commit-install pre-commit-uninstall pre-commit-run clean install-dev install develop check ci
+.PHONY: help setup test test-coverage lint lint-ruff lint-ty format format-ruff pre-commit-install pre-commit-uninstall pre-commit-run clean install-dev install develop check ci
 
 help: ## Show this help message
 	@echo "Available commands:"
@@ -19,15 +19,15 @@ test-coverage: ## Run tests with coverage
 	@bash -c "source venv/bin/activate && python3 -m pytest tests/ -v --cov=custom_components.candy --cov-report=term-missing"
 
 
-lint: lint-ruff lint-mypy ## Run all linting checks
+lint: lint-ruff lint-ty ## Run all linting checks
 
 lint-ruff: ## Run ruff linting
 	@echo "🔍 Running ruff linting..."
 	@bash -c "source venv/bin/activate && python3 -m ruff check custom_components/candy/"
 
-lint-mypy: ## Run mypy type checking
-	@echo "🔍 Running mypy type checking..."
-	@bash -c "source venv/bin/activate && python3 -m mypy custom_components/candy/"
+lint-ty: ## Run ty type checking
+	@echo "🔍 Running ty type checking..."
+	@bash -c "source venv/bin/activate && ty check"
 
 format: ## Format code
 	@echo "✨ Formatting code..."
@@ -62,7 +62,6 @@ clean: ## Clean up temporary files
 	@rm -rf htmlcov/
 	@rm -rf .pytest_cache/
 	@rm -rf venv/
-	@rm -rf .mypy_cache/
 
 install-dev: ## Install in development mode
 	@echo "📦 Installing in development mode..."

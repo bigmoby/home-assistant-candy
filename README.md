@@ -22,7 +22,7 @@ Fully compliant with strictly-typed Home Assistant (>= 2024.x) development stand
   - 🍷 Wine Cooler / Cellar
 - **Full Remote Control:** Complete interactive control panel for **washing machines**, **washer-dryer combos**, **tumble dryers** and **dishwashers** (see the [compatibility matrix](#compatibility-note) for supported and tested models). Select localized programs, adjust wash & dry parameters (temp, spin speed, soil level, drying mode), start/pause/stop cycles, and track remote status.
 - **Zero-Config Decryption:** Say goodbye to manually extracting encryption keys. This integration boasts a natively built-in *sliding-window/known-plaintext* algorithm that unlocks your device seamlessly in fractions of a second during setup.
-- **Strict HA Compatibility:** Follows the rigorous MyPy styling standards enforced by Home Assistant 2025.
+- **Strict HA Compatibility:** Type checked with [ty](https://github.com/astral-sh/ty) on every pull request.
 - Uses the **local device API** for real-time responsiveness, even in Full Control mode: the Simply-Fi Cloud is used once only to download detailed information about your appliance.
 - Creates dedicated, native semantic sensors (e.g., remaining time, current status, machine cycle) and exposes granular information cleanly as sensor attributes.
 - **Intelligent Fault Notifications & Error Handling:** Intercepts appliance error codes and shows persistent Home Assistant notifications with authentic vendor troubleshooting steps
@@ -189,7 +189,7 @@ Use the `Makefile` for all standard operations:
 ```bash
 make setup         # Setup development environment and venv
 make check         # Run all checks (lint + test)
-make lint          # Run ruff spacing and mypy static type checking
+make lint          # Run ruff spacing and ty static type checking
 make format        # Format python code to meet standard
 make test          # Run tests with coverage
 make clean         # Deep clean cache folders

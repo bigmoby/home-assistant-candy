@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Run ty with the project venv, so it can resolve Home Assistant imports.
+# In a git worktree without its own venv, use the main checkout's venv.
+
+set -e
+
+cd "$(dirname "$0")/.."
+
+main_root="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
+
+for candidate in venv .venv "$main_root/venv" "$main_root/.venv"; do
+  if [ -d "$candidate" ]; then
+    exec ty check --python "$candidate" "$@"
+  fi
+done
+
+echo "ty-check: no venv found. Run 'make setup' first." >&2
+exit 1

@@ -205,10 +205,10 @@ The integration provides native Home Assistant device triggers for automations. 
 ```yaml
 alias: "Laundry: Notify when cycle is finished"
 trigger:
-  - domain: candy 
+  - domain: candy
     device_id: <YOUR_CANDY_DEVICE_ID>
     type: washing_completed
-    trigger: device   
+    trigger: device
 action:
   - action: notify.<your_notify_target>
     data:

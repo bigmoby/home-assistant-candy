@@ -280,7 +280,7 @@ async def async_setup_entry(
     interface_type = config_entry.data.get(CONF_KEY_INTERFACE_TYPE, "")
     supports_pause = supports_remote_pause(interface_type)
 
-    buttons: list = [
+    buttons: list[ButtonEntity] = [
         WashStartButton(coordinator, config_entry, client, programs, nfc_entries),
         WashStopButton(coordinator, config_entry, client),
         WashGoodNightResumeButton(coordinator, config_entry, client),
@@ -293,7 +293,9 @@ async def async_setup_entry(
     has_maint = bool(config_entry.data.get(CONF_KEY_MAINTENANCE_ENABLED, False))
     has_checkup = bool(config_entry.data.get(CONF_KEY_CHECKUP_ENABLED, False))
     if has_maint or has_checkup:
-        maint_buttons: list = [WashFullCheckUpButton(coordinator, config_entry, client)]
+        maint_buttons: list[ButtonEntity] = [
+            WashFullCheckUpButton(coordinator, config_entry, client)
+        ]
         if has_maint:
             autoclean = next(
                 (p for p in programs if "autoclean" in p.name.lower()),
@@ -718,7 +720,7 @@ class WashStartButton(CandyWashButtonBase):
         try:
             temp = (
                 int(temp_str)
-                if temp_str not in (None, "unavailable", "unknown")
+                if temp_str is not None and temp_str not in ("unavailable", "unknown")
                 else program.default_temperature
             )
         except (ValueError, TypeError):
@@ -727,7 +729,7 @@ class WashStartButton(CandyWashButtonBase):
         try:
             spin = (
                 int(spin_str)
-                if spin_str not in (None, "unavailable", "unknown")
+                if spin_str is not None and spin_str not in ("unavailable", "unknown")
                 else program.default_spin_speed
             )
         except (ValueError, TypeError):
@@ -737,7 +739,8 @@ class WashStartButton(CandyWashButtonBase):
             try:
                 soil = (
                     SOIL_LABELS_REVERSE[soil_str]
-                    if soil_str not in (None, "unavailable", "unknown")
+                    if soil_str is not None
+                    and soil_str not in ("unavailable", "unknown")
                     else program.default_soil_level
                 )
             except KeyError:

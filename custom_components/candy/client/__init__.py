@@ -56,19 +56,19 @@ for _entry in sorted(_raw_parent_map, key=lambda e: e["Priority"]):
 del _raw_parent_map, _entry
 
 
-def parse_wash_programs(raw: list[dict]) -> list[WashingMachineWashProgram]:
+def parse_wash_programs(raw: list[dict[str, Any]]) -> list[WashingMachineWashProgram]:
     """Parse and filter the raw program list stored in a config entry."""
     programs = [WashingMachineWashProgram.from_dict(p) for p in raw]
     return [p for p in programs if p.position != 0]
 
 
-def parse_dryer_programs(raw: list[dict]) -> list[TumbleDryerProgram]:
+def parse_dryer_programs(raw: list[dict[str, Any]]) -> list[TumbleDryerProgram]:
     """Parse and filter the raw dryer program list stored in a config entry."""
     programs = [TumbleDryerProgram.from_dict(p) for p in raw]
     return [p for p in programs if p.position != 0]
 
 
-def parse_dish_programs(raw: list[dict]) -> list[DishwasherProgram]:
+def parse_dish_programs(raw: list[dict[str, Any]]) -> list[DishwasherProgram]:
     """Parse and filter the raw dishwasher program list stored in a config entry."""
     programs = [DishwasherProgram.from_dict(p) for p in raw]
     return [p for p in programs if p.position != 0]

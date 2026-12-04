@@ -10,13 +10,13 @@ _PROGRAM_NAMES: dict[str, dict[str, str]] = json.loads(
     (Path(__file__).parent / "program_names.json").read_text(encoding="utf-8")
 )
 
-_NFC_PROGRAMS_RAW: list[dict] = json.loads(
+_NFC_PROGRAMS_RAW: list[dict[str, Any]] = json.loads(
     (Path(__file__).parent / "nfc_programs.json").read_text(encoding="utf-8")
 )
 
 # Maps DUAL_WM_WD_PROGRAM_DOWNLOAD_NAME_* → {translations, category_translations, description_translations}
 # Used by load_downloadable_programs to filter and translate the cloud catalog.
-_DOWNLOADABLE_PROGRAM_TRANSLATIONS: dict[str, dict] = {
+_DOWNLOADABLE_PROGRAM_TRANSLATIONS: dict[str, dict[str, Any]] = {
     e["name"].replace("NFC_PROGRAM_NAME_", "DUAL_WM_WD_PROGRAM_DOWNLOAD_NAME_"): {
         "translations": e["translations"],
         "category_translations": e["category_translations"],
@@ -667,7 +667,7 @@ class WashingMachineWashProgram:
     dry: int
 
     @classmethod
-    def from_dict(cls, program_dict: dict) -> WashingMachineWashProgram:
+    def from_dict(cls, program_dict: dict[str, Any]) -> WashingMachineWashProgram:
         """Parse a program entry from the Simply-Fi appliances JSON."""
         p = program_dict.get("program", program_dict)
         raw_params = p.get("command_parameters") or p.get("parameters") or []
@@ -837,7 +837,7 @@ class TumbleDryerProgram:
     mask2: int
 
     @classmethod
-    def from_dict(cls, program_dict: dict) -> TumbleDryerProgram:
+    def from_dict(cls, program_dict: dict[str, Any]) -> TumbleDryerProgram:
         """Parse a program entry from the Simply-Fi tumble dryer appliance JSON."""
         p = program_dict.get("program", program_dict)
         raw_params = p.get("command_parameters") or p.get("parameters") or []
@@ -1069,7 +1069,9 @@ def _safe_int(val: object, fallback: int) -> int:
     return fallback
 
 
-def load_downloadable_programs(cloud_raw: list[dict]) -> list[DownloadableProgram]:
+def load_downloadable_programs(
+    cloud_raw: list[dict[str, Any]],
+) -> list[DownloadableProgram]:
     """Build DownloadableProgram list from cloud wm_wd_programs response.
 
     Only programs present in nfc_programs.json (APK allowlist) are included,

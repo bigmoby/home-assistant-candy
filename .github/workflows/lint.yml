@@ -38,8 +38,8 @@ jobs:
       - name: "Run Ruff Format Check"
         run: python -m ruff format --check .
 
-      - name: "Run mypy"
-        run: python -m mypy custom_components/candy
+      - name: "Run ty"
+        run: ty check --python "$(python -c 'import sys; print(sys.prefix)')"
 
       - name: "Run pytest"
         run: |

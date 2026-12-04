@@ -70,7 +70,8 @@ def _config_entry_id_for_device(hass: HomeAssistant, device_id: str) -> str | No
     if device is None:
         return None
     if hasattr(device, "config_entry_id"):
-        entry_id = device.config_entry_id
+        # Older HA versions had a single config_entry_id on DeviceEntry.
+        entry_id = cast("str | None", device.config_entry_id)
         if entry_id is not None:
             entry = hass.config_entries.async_get_entry(entry_id)
             if entry is not None and entry.domain == DOMAIN:
