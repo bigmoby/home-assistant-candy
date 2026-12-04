@@ -1,4 +1,4 @@
-# Candy Simply-Fi Diagnostic & Dissection Tool (`simplyfi.py` v2.0.0)
+# Candy Simply-Fi Diagnostic & Dissection Tool (`simplyfi.py` v2.1.0)
 
 This documentation provides the technical and architectural reference for developers and LLM agents working with `tools/simplyfi.py`.
 
@@ -37,7 +37,7 @@ $$\text{ciphertext}[i] = \text{plaintext}[i] \oplus \text{key}[i \pmod{16}]$$
 
 ## 3. Appliance Family Telemetry Schemas
 
-`simplyfi.py` v2.0.0 automatically detects the root JSON envelope and decodes domain-specific registers across **all 9 appliance families**:
+`simplyfi.py` v2.1.0 automatically detects the root JSON envelope and decodes domain-specific registers across **all 9 appliance families**:
 
 | Appliance Family | Root Key | Authoritative Class (`classes4.dex`) | Primary Telemetry Registers |
 | :--- | :--- | :--- | :--- |

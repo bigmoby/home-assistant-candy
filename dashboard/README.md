@@ -46,4 +46,7 @@ You can install it via [HACS](https://hacs.xyz/):
      - For example, if your sensor is `sensor.washing_machine`, replace `<machine_name>` with `washing_machine`.
      - If your sensor is `sensor.dishwasher`, replace `<machine_name>` with `dishwasher`.
      - If your sensor is `sensor.my_candy_dryer`, replace `<machine_name>` with `my_candy_dryer`.
+
+   > [!NOTE]
+   > **Home Assistant in a language other than English:** the cards use English entity IDs, like `sensor.<machine_name>_wash_cycle_status`. On new installs, Home Assistant creates entity IDs in your language (for example `sensor.lavatrice_stato_ciclo_di_lavaggio` in Italian), so replacing `<machine_name>` is not enough. Check the real entity IDs in **Settings** > **Devices & Services** > **Candy** > your device, and update them in the card. You can also rename the entities to the English IDs used by the cards. Installs created before v1.8.0 keep their old entity IDs.
 4. Click **Save**.
