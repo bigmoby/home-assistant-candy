@@ -414,26 +414,26 @@ class CandyBaseSensor(CoordinatorEntity, SensorEntity):
     def device_info(self) -> DeviceInfo:
         brand = self.config_entry.data.get(CONF_KEY_BRAND, "candy")
         manufacturer = brand.capitalize() if brand else "Candy"
-        info = DeviceInfo(
+        mac = self.config_entry.data.get(CONF_KEY_MAC_ADDRESS)
+        is_full_control = self.config_entry.data.get(CONF_KEY_MODE) == MODE_FULL_CONTROL
+        return DeviceInfo(
             identifiers={(DOMAIN, self.config_id)},
             name=self.device_name(),
             translation_key=DEVICE_TRANSLATION_KEYS[self.device_name()],
             manufacturer=manufacturer,
             suggested_area=self.suggested_area(),
+            connections={(dr.CONNECTION_NETWORK_MAC, mac)} if mac else set(),
+            model=(
+                self.config_entry.data.get(CONF_KEY_DEVICE_MODEL) or None
+                if is_full_control
+                else None
+            ),
+            serial_number=(
+                self.config_entry.data.get(CONF_KEY_SERIAL_NUMBER) or None
+                if is_full_control
+                else None
+            ),
         )
-        if self.config_entry.data.get(CONF_KEY_MAC_ADDRESS):
-            info["connections"] = {
-                (
-                    dr.CONNECTION_NETWORK_MAC,
-                    self.config_entry.data[CONF_KEY_MAC_ADDRESS],
-                )
-            }
-        if self.config_entry.data.get(CONF_KEY_MODE) == MODE_FULL_CONTROL:
-            if self.config_entry.data.get(CONF_KEY_DEVICE_MODEL):
-                info["model"] = self.config_entry.data[CONF_KEY_DEVICE_MODEL]
-            if self.config_entry.data.get(CONF_KEY_SERIAL_NUMBER):
-                info["serial_number"] = self.config_entry.data[CONF_KEY_SERIAL_NUMBER]
-        return info
 
     @abstractmethod
     def device_name(self) -> str:
