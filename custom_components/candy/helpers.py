@@ -207,51 +207,30 @@ def _device_info(
 ) -> DeviceInfo:
     brand = config_entry.data.get(CONF_KEY_BRAND, "candy")
     manufacturer = brand.capitalize() if brand else "Candy"
-    info = DeviceInfo(
+    mac = config_entry.data.get(CONF_KEY_MAC_ADDRESS)
+    is_full_control = config_entry.data.get(CONF_KEY_MODE) == MODE_FULL_CONTROL
+    return DeviceInfo(
         identifiers={(DOMAIN, config_entry.entry_id)},
         name=name,
         translation_key=DEVICE_TRANSLATION_KEYS[name],
         manufacturer=manufacturer,
         suggested_area=suggested_area,
+        connections={(dr.CONNECTION_NETWORK_MAC, mac)} if mac else set(),
+        model=(
+            config_entry.data.get(CONF_KEY_DEVICE_MODEL) or None
+            if is_full_control
+            else None
+        ),
+        serial_number=(
+            config_entry.data.get(CONF_KEY_SERIAL_NUMBER) or None
+            if is_full_control
+            else None
+        ),
     )
-    if config_entry.data.get(CONF_KEY_MAC_ADDRESS):
-        info["connections"] = {
-            (
-                dr.CONNECTION_NETWORK_MAC,
-                config_entry.data[CONF_KEY_MAC_ADDRESS],
-            )
-        }
-    if config_entry.data.get(CONF_KEY_MODE) == MODE_FULL_CONTROL:
-        if config_entry.data.get(CONF_KEY_DEVICE_MODEL):
-            info["model"] = config_entry.data[CONF_KEY_DEVICE_MODEL]
-        if config_entry.data.get(CONF_KEY_SERIAL_NUMBER):
-            info["serial_number"] = config_entry.data[CONF_KEY_SERIAL_NUMBER]
-    return info
 
 
 def dryer_device_info(config_entry: ConfigEntry) -> DeviceInfo:
-    brand = config_entry.data.get(CONF_KEY_BRAND, "candy")
-    manufacturer = brand.capitalize() if brand else "Candy"
-    info = DeviceInfo(
-        identifiers={(DOMAIN, config_entry.entry_id)},
-        name=DEVICE_NAME_TUMBLE_DRYER,
-        translation_key=DEVICE_TRANSLATION_KEYS[DEVICE_NAME_TUMBLE_DRYER],
-        manufacturer=manufacturer,
-        suggested_area=SUGGESTED_AREA_BATHROOM,
-    )
-    if config_entry.data.get(CONF_KEY_MAC_ADDRESS):
-        info["connections"] = {
-            (
-                dr.CONNECTION_NETWORK_MAC,
-                config_entry.data[CONF_KEY_MAC_ADDRESS],
-            )
-        }
-    if config_entry.data.get(CONF_KEY_MODE) == MODE_FULL_CONTROL:
-        if config_entry.data.get(CONF_KEY_DEVICE_MODEL):
-            info["model"] = config_entry.data[CONF_KEY_DEVICE_MODEL]
-        if config_entry.data.get(CONF_KEY_SERIAL_NUMBER):
-            info["serial_number"] = config_entry.data[CONF_KEY_SERIAL_NUMBER]
-    return info
+    return _device_info(config_entry, DEVICE_NAME_TUMBLE_DRYER, SUGGESTED_AREA_BATHROOM)
 
 
 def get_appliance_error_notification_strings(
