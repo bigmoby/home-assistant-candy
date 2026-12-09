@@ -155,6 +155,46 @@ async def test_detect_encryption_without_key(hass, aioclient_mock):
     assert key is None
 
 
+async def test_detect_encryption_retries_after_disconnect(
+    hass, aioclient_mock, monkeypatch
+):
+    """Retry the encrypted status request after the appliance disconnects."""
+    aioclient_mock.get(
+        f"http://{TEST_IP}/http-read.json?encrypted=0", json={"response": "BAD REQUEST"}
+    )
+    encrypted_url = f"http://{TEST_IP}/http-read.json?encrypted=1"
+    aioclient_mock.get(
+        encrypted_url,
+        text=TEST_UNENCRYPTED_HEX_RESPONSE,
+    )
+    session = async_get_clientsession(hass)
+    original_request = session._request
+    attempts = 0
+    seen_headers = []
+    seen_timeouts = []
+
+    async def disconnect_once(method, url, **kwargs):
+        nonlocal attempts
+        if url == encrypted_url:
+            attempts += 1
+            seen_headers.append(kwargs.get("headers"))
+            seen_timeouts.append(kwargs.get("timeout"))
+            if attempts == 1:
+                raise aiohttp.ServerDisconnectedError
+        return await original_request(method, url, **kwargs)
+
+    monkeypatch.setattr(session, "_request", disconnect_once)
+
+    encryption_type, key = await detect_encryption(session, TEST_IP)
+
+    assert encryption_type is Encryption.ENCRYPTION_WITHOUT_KEY
+    assert key is None
+    assert attempts == 2
+    assert aioclient_mock.call_count == 2
+    assert seen_headers == [{"Connection": "close"}, {"Connection": "close"}]
+    assert seen_timeouts == [DEFAULT_CLIENT_TIMEOUT, DEFAULT_CLIENT_TIMEOUT]
+
+
 async def test_status_encryption_with_key(hass, aioclient_mock):
     aioclient_mock.get(
         f"http://{TEST_IP}/http-read.json",
