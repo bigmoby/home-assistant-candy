@@ -493,6 +493,22 @@ def _xor_encrypt(plaintext: str, key: str) -> str:
     return encrypted.hex().upper()
 
 
+@backoff.on_exception(
+    backoff.expo, aiohttp.ServerDisconnectedError, max_tries=3, logger=__name__
+)
+async def _fetch_encrypted_status_text(session: aiohttp.ClientSession, url: str) -> str:
+    """Fetch the encrypted status payload, retrying if the appliance disconnects."""
+    async with (
+        _LIMITER,
+        session.get(
+            url,
+            headers={"Connection": "close"},
+            timeout=DEFAULT_CLIENT_TIMEOUT,
+        ) as resp,
+    ):
+        return await resp.text()
+
+
 async def detect_encryption(
     session: aiohttp.ClientSession, device_ip: str
 ) -> tuple[Encryption, str | None]:
@@ -521,36 +537,28 @@ async def detect_encryption(
             "Failed to get a valid response without encryption, let's try with encrypted=1..."
         )
         url = _status_url(device_ip, use_encryption=True)
-        async with (
-            _LIMITER,
-            session.get(
-                url,
-                headers={"Connection": "close"},
-                timeout=DEFAULT_CLIENT_TIMEOUT,
-            ) as resp,
-        ):
-            resp_hex = await resp.text()  # Response is hex encoded encrypted data
-            resp_hex = resp_hex.strip().strip("\x00").strip()
-            try:
-                unhexed = bytes.fromhex(resp_hex)
-                _parse_json_safe(unhexed)
-            except Exception as json_err:
-                _LOGGER.info(
-                    "Brute force decryption key from the encrypted response..."
-                )
-                _LOGGER.debug("Response: %s", resp_hex)
-                key = await asyncio.to_thread(find_key, bytes.fromhex(resp_hex))
-                if key is None:
-                    raise ValueError("Couldn't brute force key") from json_err
+        resp_hex = await _fetch_encrypted_status_text(
+            session, url
+        )  # Response is hex encoded encrypted data
+        resp_hex = resp_hex.strip().strip("\x00").strip()
+        try:
+            unhexed = bytes.fromhex(resp_hex)
+            _parse_json_safe(unhexed)
+        except Exception as json_err:
+            _LOGGER.info("Brute force decryption key from the encrypted response...")
+            _LOGGER.debug("Response: %s", resp_hex)
+            key = await asyncio.to_thread(find_key, bytes.fromhex(resp_hex))
+            if key is None:
+                raise ValueError("Couldn't brute force key") from json_err
 
-                _LOGGER.info("Using key with encrypted=1 for future requests")
-                return Encryption.ENCRYPTION, key
-            else:
-                _LOGGER.info(
-                    "Response is not encrypted (despite encryption=1 in request), no need to brute force "
-                    "the key"
-                )
-                return Encryption.ENCRYPTION_WITHOUT_KEY, None
+            _LOGGER.info("Using key with encrypted=1 for future requests")
+            return Encryption.ENCRYPTION, key
+        else:
+            _LOGGER.info(
+                "Response is not encrypted (despite encryption=1 in request), no need to brute force "
+                "the key"
+            )
+            return Encryption.ENCRYPTION_WITHOUT_KEY, None
 
 
 def _status_url(device_ip: str, use_encryption: bool) -> str:
