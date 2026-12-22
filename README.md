@@ -86,8 +86,14 @@ Untested or unlisted appliances families may not behave correctly. If such cases
 | Series / Platform | Interface / Family | Tested | Notes |
 |---|---|---|---|
 | Candy Brava / Hoover H-DISH 300 & 500 | `DW_WIFI_*`, `BRAVA_*` | Yes | Reference hardware `CDIN 1D360PB`, `CDPN 4D620PX` and `HDIN 2L360PB`. |
-| Hoover AXI / H-DISH 700 | `AXI_FS_SMOOTH_OD`, `AXI_FS_SMOOTH`, `AXI_HI_DIGIT`, `AXI_BI_LED` | Yes | Statistics are not supported by `AXI_BI_LED`. |
-| Legacy Touch & Built-in | `DishwasherInterfaceTypeFSTouch`, `DishwasherInterfaceTypeBuiltIn`, `DW_NFC_DIGIT_FS` | No | Implemented from protocol specifications (`CandyDishWasherCommand`). Hardware settings and diagnostic self-tests are not supported. |
+| Rosières / Candy Nautilus | `NAUTILUS_BI_DIGIT_NEL` | Yes | Reference hardware `RDIN 2D622PB-47E`. Statistics are not supported (firmware Wi-Fi lockup). |
+| Hoover AXI / H-DISH 700 | `AXI_FS_SMOOTH_OD`, `AXI_FS_SMOOTH`, `AXI_HI_DIGIT`, `AXI_BI_LED` | Yes | Statistics are not supported by `AXI_BI_LED` (firmware Wi-Fi lockup). |
+| Legacy Touch & Built-in | `DishwasherInterfaceTypeFSTouch`, `DishwasherInterfaceTypeBuiltIn`, `DW_NFC_DIGIT_FS` | No | Implemented from protocol specifications (`CandyDishWasherCommand`). Hardware settings, statistics, and diagnostic self-tests are not supported. |
+
+> **Dishwasher Limitations:**
+> - **Auto-Open Door (`_OD`):** Only available on models whose interface includes `_OD`.
+> - **Statistics:** Disabled automatically on `AXI_BI_LED`, `NAUTILUS_BI_DIGIT_NEL`, and legacy interfaces to prevent firmware hangs/Wi-Fi lockups.
+> - **Command Pacing:** A 15-second settling delay is enforced after dishwasher commands to avoid overwhelming the appliance Wi-Fi module.
 
 ---
 
