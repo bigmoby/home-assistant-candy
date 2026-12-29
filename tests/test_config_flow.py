@@ -10,7 +10,12 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.candy import CONF_KEY_USE_ENCRYPTION, DOMAIN
 from custom_components.candy.client import Encryption
-from custom_components.candy.client.cloud import CloudApplianceData, SimplyFiCloudError
+from custom_components.candy.client.cloud import (
+    CloudApplianceData,
+    SimplyFiApplianceNotFoundError,
+    SimplyFiAuthError,
+    SimplyFiCloudError,
+)
 from custom_components.candy.client.model import (
     DishwasherStatus,
     DryerCycleState,
@@ -33,8 +38,10 @@ from custom_components.candy.config_flow import (
 from custom_components.candy.const import (
     CHECKUP_SCHEDULE_EVERY_CYCLE,
     CHECKUP_SCHEDULE_WEEKLY,
+    CONF_KEY_APPLIANCE_TYPE,
     CONF_KEY_CHECKUP_ENABLED,
     CONF_KEY_CHECKUP_SCHEDULE,
+    CONF_KEY_CLOUD_APPLIANCE,
     CONF_KEY_DEVICE_MODEL,
     CONF_KEY_DISHWASHER_BUZZER,
     CONF_KEY_DISHWASHER_REMEMBER_LAST_CYCLE,
@@ -553,7 +560,18 @@ def _mock_cloud_error_fixture():
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        side_effect=SimplyFiCloudError("bad credentials"),
+        side_effect=SimplyFiAuthError("bad credentials"),
+    ):
+        yield
+
+
+@pytest.fixture(name="mock_cloud_generic_error")
+def _mock_cloud_generic_error_fixture():
+    """Simulate a cloud failure that is not an authentication failure."""
+    with patch(
+        "custom_components.candy.config_flow.fetch_appliance_data",
+        new_callable=AsyncMock,
+        side_effect=SimplyFiCloudError("Simply-Fi appliances fetch failed (HTTP 500)"),
     ):
         yield
 
@@ -1986,7 +2004,7 @@ async def test_configure_local_status_exception(
 async def test_cloud_step_unexpected_exception(
     hass, no_discovery, detect_no_encryption
 ):
-    """Non-SimplyFiCloudError in cloud step shows cloud_auth error."""
+    """Non-SimplyFiCloudError in cloud step shows the generic cloud_error."""
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )
@@ -2010,7 +2028,7 @@ async def test_cloud_step_unexpected_exception(
 
     assert result["type"] == data_entry_flow.FlowResultType.FORM
     assert result["step_id"] == "cloud"
-    assert result["errors"] == {"base": "cloud_auth"}
+    assert result["errors"] == {"base": "cloud_error"}
 
 
 async def test_full_control_flow_with_checkup_schedule(
@@ -2393,7 +2411,7 @@ async def test_options_flow_update_cloud_data_exceptions_and_washer_dryer(hass):
         )
     assert result["type"] == data_entry_flow.FlowResultType.FORM
     assert result["step_id"] == "update_cloud_data"
-    assert result["errors"] == {"base": "cloud_auth"}
+    assert result["errors"] == {"base": "cloud_error"}
 
     # 2. appliance_type == 'washer_dryer' and malformed programs (lines 649, 652-654)
     wd_appliance = CloudApplianceData(
@@ -3900,3 +3918,143 @@ async def test_axi_bi_led_dishwasher_skips_maintenance_in_onboarding_and_options
     selector_opts = opts_res["data_schema"].schema["next_step"].config["options"]
     assert "dishwasher_settings" in selector_opts
     assert "maintenance_settings" not in selector_opts
+
+
+# ---------------------------------------------------------------------------
+# Appliance picker: Simply-Fi does not report the LAN IP of the Wi-Fi module,
+# so the IP match fails for every account with more than one appliance (#51)
+# ---------------------------------------------------------------------------
+
+
+def _cloud_candidate(model: str, appliance_type: str = "washer") -> dict:
+    """Build a raw Simply-Fi appliance dict, as the cloud returns it: without IP."""
+    return {
+        "mac_address": f"AA:BB:CC:DD:EE:{model[-2:]}",
+        "encryption_key": "cloud-key",
+        "appliance_model": model,
+        "sixteen_digits_code": "SN12345678901234",
+        "purchase_date": "2024-01-01",
+        "interface_type": "RAPIDO_4DIG_STM_NEL",
+        "brand": "candy",
+        "appliance_type": appliance_type,
+        "programs": [{"program": {"id": "p1", "name": "RESISTANT_COTTONS"}}],
+    }
+
+
+_CANDIDATES = [
+    _cloud_candidate("RO41274DWMSE/1-S"),
+    _cloud_candidate("CSOE_C10DE-80", "tumble_dryer"),
+    _cloud_candidate("CDIN_1L380PB", "dishwasher"),
+]
+
+
+async def test_cloud_step_offers_picker_when_ip_does_not_match(hass):
+    """No appliance matches the IP: the user is asked instead of failing setup."""
+    flow = ConfigFlow()
+    flow.hass = hass
+    flow._ip_address = "192.168.102.211"
+    flow._config_data = {CONF_IP_ADDRESS: "192.168.102.211"}
+
+    with patch(
+        "custom_components.candy.config_flow.fetch_appliance_data",
+        new_callable=AsyncMock,
+        side_effect=SimplyFiApplianceNotFoundError(
+            "No Simply-Fi appliance matched device IP 192.168.102.211",
+            _CANDIDATES,
+            [{"id": "dl-wm"}],
+            [{"id": "dl-dw"}],
+        ),
+    ):
+        result = await flow.async_step_cloud(
+            user_input={"email": "user@example.com", "password": "pass"}
+        )
+
+    assert result["type"] == data_entry_flow.FlowResultType.FORM
+    assert result["step_id"] == "cloud_appliance"
+    assert not result.get("errors")
+    # the already fetched data is kept, so no second authentication is needed
+    assert flow._cloud_candidates == _CANDIDATES
+    assert flow._cloud_downloadable_programs == [{"id": "dl-wm"}]
+    assert flow._cloud_dw_downloadable_programs == [{"id": "dl-dw"}]
+
+
+async def test_cloud_appliance_selection_applies_chosen_appliance(hass):
+    """Picking an appliance fills the config entry from that appliance."""
+    flow = ConfigFlow()
+    flow.hass = hass
+    flow._ip_address = "192.168.102.211"
+    flow._config_data = {CONF_IP_ADDRESS: "192.168.102.211"}
+    flow._cloud_candidates = _CANDIDATES
+    flow._cloud_downloadable_programs = [{"id": "dl-wm"}]
+    flow._cloud_dw_downloadable_programs = [{"id": "dl-dw"}]
+
+    result = await flow.async_step_cloud_appliance(
+        user_input={CONF_KEY_CLOUD_APPLIANCE: "1"}
+    )
+
+    assert result["type"] == data_entry_flow.FlowResultType.FORM
+    assert result["step_id"] == "language"
+    assert flow._config_data[CONF_KEY_DEVICE_MODEL] == "CSOE_C10DE-80"
+    assert flow._config_data[CONF_KEY_APPLIANCE_TYPE] == "tumble_dryer"
+    assert flow._config_data[CONF_KEY_DOWNLOADABLE_PROGRAMS] == [{"id": "dl-wm"}]
+
+
+async def test_cloud_appliance_selection_dishwasher_gets_dishwasher_catalog(hass):
+    """A picked dishwasher gets the dishwasher recipe catalog, not the wm/wd one."""
+    flow = ConfigFlow()
+    flow.hass = hass
+    flow._ip_address = "192.168.102.211"
+    flow._config_data = {CONF_IP_ADDRESS: "192.168.102.211"}
+    flow._cloud_candidates = _CANDIDATES
+    flow._cloud_downloadable_programs = [{"id": "dl-wm"}]
+    flow._cloud_dw_downloadable_programs = [{"id": "dl-dw"}]
+
+    result = await flow.async_step_cloud_appliance(
+        user_input={CONF_KEY_CLOUD_APPLIANCE: "2"}
+    )
+
+    assert result["step_id"] == "language"
+    assert flow._config_data[CONF_KEY_DOWNLOADABLE_PROGRAMS] == [{"id": "dl-dw"}]
+
+
+async def test_cloud_appliance_selection_without_programs_re_asks(hass):
+    """An appliance with no programs cannot drive Full Control: ask again."""
+    broken = _cloud_candidate("RO41274DWMSE/1-S")
+    broken["programs"] = []
+
+    flow = ConfigFlow()
+    flow.hass = hass
+    flow._ip_address = "192.168.102.211"
+    flow._config_data = {CONF_IP_ADDRESS: "192.168.102.211"}
+    flow._cloud_candidates = [broken, _CANDIDATES[1]]
+
+    result = await flow.async_step_cloud_appliance(
+        user_input={CONF_KEY_CLOUD_APPLIANCE: "0"}
+    )
+
+    assert result["type"] == data_entry_flow.FlowResultType.FORM
+    assert result["step_id"] == "cloud_appliance"
+    assert result["errors"] == {"base": "cloud_appliance_invalid"}
+
+
+async def test_cloud_step_generic_error_does_not_blame_credentials(
+    hass, no_discovery, detect_no_encryption, mock_cloud_generic_error
+):
+    """A non-auth cloud failure must not be reported as wrong credentials (#51)."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_IP_ADDRESS: "192.168.0.66"}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_KEY_MODE: MODE_FULL_CONTROL}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        user_input={"email": "user@example.com", "password": "right"},
+    )
+
+    assert result["type"] == data_entry_flow.FlowResultType.FORM
+    assert result["step_id"] == "cloud"
+    assert result["errors"] == {"base": "cloud_error"}

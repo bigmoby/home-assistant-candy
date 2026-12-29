@@ -9,7 +9,10 @@ import pytest
 
 from custom_components.candy.client.cloud import (
     CloudApplianceData,
+    SimplyFiApplianceNotFoundError,
+    SimplyFiAuthError,
     SimplyFiCloudError,
+    _appliance_ip,
     _authenticate,
     _fetch_appliances,
     _fetch_dishwasher_downloadable_programs,
@@ -17,6 +20,8 @@ from custom_components.candy.client.cloud import (
     _generate_pkce_pair,
     _match_appliance,
     base64url,
+    build_appliance_data,
+    describe_appliance,
     fetch_appliance_data,
 )
 
@@ -359,3 +364,196 @@ async def test_fetch_appliance_data_delegates():
     assert isinstance(result, CloudApplianceData)
     assert result.encryption_key == "secret-key"
     assert result.downloadable_programs == []
+
+
+# ---------------------------------------------------------------------------
+# Appliance picker (#51)
+#
+# The Simply-Fi cloud does not report the LAN IP of the Wi-Fi module, so the
+# IP match fails for every account with more than one registered appliance.
+# Instead of aborting setup the client hands the candidates to the config flow.
+# ---------------------------------------------------------------------------
+
+
+def _bare_appliance(model="RO41274DWMSE/1-S", appliance_type="washer", **extra):
+    """Build an appliance dict without any IP, as the cloud really returns it."""
+    appliance = {
+        "mac_address": "AA:BB:CC:DD:EE:FF",
+        "encryption_key": "secret-key",
+        "appliance_model": model,
+        "sixteen_digits_code": "SN12345678901234",
+        "purchase_date": "2024-01-01",
+        "interface_type": "RAPIDO_4DIG_STM_NEL",
+        "brand": "candy",
+        "appliance_type": appliance_type,
+        "programs": [{"program": {"id": "p1", "name": "RESISTANT_COTTONS"}}],
+    }
+    appliance.update(extra)
+    return appliance
+
+
+def test_match_appliance_no_ip_anywhere_raises_not_found():
+    """Four appliances and no IP in the payload: the exact situation of issue #51."""
+    appliances = [{"appliance": _bare_appliance(f"MODEL-{i}")} for i in range(4)]
+
+    with pytest.raises(SimplyFiApplianceNotFoundError) as excinfo:
+        _match_appliance(appliances, "192.168.102.211", [{"id": "wm"}], [{"id": "dw"}])
+
+    err = excinfo.value
+    assert len(err.candidates) == 4
+    assert [c["appliance_model"] for c in err.candidates] == [
+        f"MODEL-{i}" for i in range(4)
+    ]
+    # the fetched catalogs travel with the error, so picking needs no second auth
+    assert err.downloadable_programs == [{"id": "wm"}]
+    assert err.dw_downloadable_programs == [{"id": "dw"}]
+
+
+def test_appliance_not_found_is_a_cloud_error():
+    """Callers that only catch SimplyFiCloudError keep working."""
+    assert issubclass(SimplyFiApplianceNotFoundError, SimplyFiCloudError)
+    assert issubclass(SimplyFiAuthError, SimplyFiCloudError)
+
+
+def test_match_appliance_skips_malformed_entries():
+    appliances = [
+        {"not_an_appliance": {}},
+        "garbage",
+        {"appliance": _bare_appliance()},
+    ]
+    result = _match_appliance(appliances, "10.0.0.1", [], [])
+    assert result.appliance_model == "RO41274DWMSE/1-S"
+
+
+@pytest.mark.parametrize(
+    ("appliance", "expected"),
+    [
+        ({"current_status_parameters": {"ip_address": "10.0.0.5"}}, "10.0.0.5"),
+        ({"current_status_parameters": {"ipAddress": "10.0.0.6"}}, "10.0.0.6"),
+        ({"current_status_parameters": {"ip": " 10.0.0.7 "}}, "10.0.0.7"),
+        ({"ip_address": "10.0.0.8"}, "10.0.0.8"),
+        ({"current_status_parameters": {}}, None),
+        ({"current_status_parameters": "not-a-dict"}, None),
+        ({}, None),
+    ],
+)
+def test_appliance_ip_variants(appliance, expected):
+    assert _appliance_ip(appliance) == expected
+
+
+def test_match_appliance_by_alternative_ip_key():
+    first = _bare_appliance("FIRST")
+    second = _bare_appliance("SECOND", current_status_parameters={"ip": "10.0.0.7"})
+    result = _match_appliance(
+        [{"appliance": first}, {"appliance": second}], "10.0.0.7", [], []
+    )
+    assert result.appliance_model == "SECOND"
+
+
+# ---------------------------------------------------------------------------
+# build_appliance_data
+# ---------------------------------------------------------------------------
+
+
+def test_build_appliance_data_from_picked_candidate():
+    result = build_appliance_data(_bare_appliance("PICKED"), [{"id": "wm"}], [])
+    assert isinstance(result, CloudApplianceData)
+    assert result.appliance_model == "PICKED"
+    assert result.serial_number == "SN12345678901234"
+    assert result.downloadable_programs == [{"id": "wm"}]
+
+
+def test_build_appliance_data_dishwasher_uses_dishwasher_catalog():
+    appliance = _bare_appliance("CDIN", appliance_type="dishwasher")
+    result = build_appliance_data(appliance, [{"id": "wm"}], [{"id": "dw"}])
+    assert result.downloadable_programs == [{"id": "dw"}]
+
+
+def test_build_appliance_data_accepts_macaddress_spelling():
+    appliance = _bare_appliance()
+    del appliance["mac_address"]
+    appliance["macaddress"] = "11:22:33:44:55:66"
+    assert build_appliance_data(appliance, [], []).mac_address == "11:22:33:44:55:66"
+
+
+def test_build_appliance_data_without_programs():
+    appliance = _bare_appliance()
+    appliance["programs"] = []
+    with pytest.raises(SimplyFiCloudError, match="missing programs"):
+        build_appliance_data(appliance, [], [])
+
+
+# ---------------------------------------------------------------------------
+# describe_appliance — the label shown in the picker
+# ---------------------------------------------------------------------------
+
+
+def test_describe_appliance_full_label():
+    label = describe_appliance(_bare_appliance("RO41274DWMSE/1-S"))
+    assert "RO41274DWMSE/1-S" in label
+    assert "candy" in label
+    assert "AA:BB:CC:DD:EE:FF" in label
+
+
+def test_describe_appliance_without_mac():
+    appliance = _bare_appliance()
+    del appliance["mac_address"]
+    label = describe_appliance(appliance)
+    assert "(" not in label
+
+
+def test_describe_appliance_empty():
+    assert describe_appliance({}) == "Unknown appliance"
+
+
+# ---------------------------------------------------------------------------
+# Authentication failures are reported as such, not as generic cloud errors
+# ---------------------------------------------------------------------------
+
+
+async def test_authorize_failure_raises_auth_error():
+    session = _make_session(get_resps=[_make_resp(401, text="Unauthorized")])
+    with pytest.raises(SimplyFiAuthError):
+        await _authenticate(session, "u", "p")
+
+
+async def test_token_exchange_failure_raises_auth_error():
+    session = _make_session(
+        get_resps=[_make_resp(200, _GOOD_AUTHORIZE)],
+        post_resps=[_make_resp(500, text="Server Error")],
+    )
+    with pytest.raises(SimplyFiAuthError):
+        await _authenticate(session, "u", "p")
+
+
+async def test_fetch_appliance_data_propagates_not_found(monkeypatch):
+    """A failed match must not be mistaken for an authentication failure."""
+
+    async def _fake_auth(*_args, **_kwargs):
+        return _TOKENS
+
+    async def _fake_appliances(*_args, **_kwargs):
+        return [{"appliance": _bare_appliance(f"MODEL-{i}")} for i in range(4)]
+
+    async def _fake_programs(*_args, **_kwargs):
+        return []
+
+    monkeypatch.setattr(
+        "custom_components.candy.client.cloud._authenticate", _fake_auth
+    )
+    monkeypatch.setattr(
+        "custom_components.candy.client.cloud._fetch_appliances", _fake_appliances
+    )
+    monkeypatch.setattr(
+        "custom_components.candy.client.cloud._fetch_downloadable_programs",
+        _fake_programs,
+    )
+    monkeypatch.setattr(
+        "custom_components.candy.client.cloud._fetch_dishwasher_downloadable_programs",
+        _fake_programs,
+    )
+
+    with pytest.raises(SimplyFiApplianceNotFoundError):
+        await fetch_appliance_data(
+            MagicMock(), "user@example.com", "pass", "192.168.102.211"
+        )

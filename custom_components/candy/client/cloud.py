@@ -293,9 +293,7 @@ def _match_appliance(
             _appliance_ip(appliance),
         )
 
-    matched = next(
-        (app for app in candidates if _appliance_ip(app) == device_ip), None
-    )
+    matched = next((app for app in candidates if _appliance_ip(app) == device_ip), None)
 
     if matched is None:
         if len(candidates) == 1:

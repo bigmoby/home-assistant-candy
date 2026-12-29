@@ -955,7 +955,7 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             )
         except Exception:  # pylint: disable=broad-except
             _LOGGER.exception("Unexpected error in options flow cloud fetch")
-            errors["base"] = "cloud_auth"
+            errors["base"] = "cloud_error"
             return self.async_show_form(
                 step_id="update_cloud_data", data_schema=CLOUD_SCHEMA, errors=errors
             )
@@ -1315,7 +1315,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
             )
         except Exception:  # pylint: disable=broad-except
             _LOGGER.exception("Unexpected error during Simply-Fi cloud fetch")
-            errors["base"] = "cloud_auth"
+            errors["base"] = "cloud_error"
             return self.async_show_form(
                 step_id=step_id, data_schema=CLOUD_SCHEMA, errors=errors
             )
