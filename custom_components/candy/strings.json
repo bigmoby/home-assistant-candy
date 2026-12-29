@@ -104,20 +104,20 @@
           "password": "Password"
         }
       },
-      "dishwasher_settings": {
-        "title": "Dishwasher settings",
-        "description": "Configure dishwasher hardware settings. These parameters will be sent directly to the machine over local Wi-Fi.",
+      "cloud_appliance": {
+        "title": "Select your appliance",
+        "description": "Your Simply-Fi account has more than one registered appliance and the cloud does not report the local IP of the Wi-Fi module. Pick the one that matches the device at {ip_address}.",
         "data": {
-          "water_hardness": "Water hardness",
-          "dishwasher_buzzer": "End-of-cycle acoustic signal (buzzer)",
-          "dishwasher_remember_last_cycle": "Remember last used program"
+          "cloud_appliance": "Appliance"
         }
       }
     },
     "error": {
       "unknown": "[%key:common::config_flow::error::unknown%]",
       "detect_encryption": "Failed to detect encryption, check logs",
-      "cloud_auth": "Failed to connect to Simply-Fi cloud. Check your credentials and try again."
+      "cloud_auth": "Failed to connect to Simply-Fi cloud. Check your credentials and try again.",
+      "cloud_appliance_invalid": "That appliance has no program data. Pick a different one.",
+      "cloud_error": "Credentials were accepted, but downloading the appliance data from Simply-Fi failed. See the log for details."
     },
     "abort": {
       "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",

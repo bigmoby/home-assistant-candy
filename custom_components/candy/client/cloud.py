@@ -50,6 +50,41 @@ class SimplyFiCloudError(Exception):
     """Raised when cloud auth or appliance fetch fails."""
 
 
+class SimplyFiAuthError(SimplyFiCloudError):
+    """Raised when the Simply-Fi credentials themselves were rejected."""
+
+
+class SimplyFiApplianceNotFoundError(SimplyFiCloudError):
+    """Raised when authentication succeeded but no appliance could be matched.
+
+    Carries everything needed to finish the setup once the user picks an
+    appliance, so credentials never have to be kept or re-sent.
+    """
+
+    def __init__(
+        self,
+        message: str,
+        candidates: list[dict[str, Any]],
+        downloadable_programs: list[dict[str, Any]],
+        dw_downloadable_programs: list[dict[str, Any]],
+    ) -> None:
+        super().__init__(message)
+        self.candidates = candidates
+        self.downloadable_programs = downloadable_programs
+        self.dw_downloadable_programs = dw_downloadable_programs
+
+
+def describe_appliance(appliance: dict[str, Any]) -> str:
+    """Human readable label for an appliance entry, used in the picker."""
+    parts = [
+        str(appliance.get(key) or "").strip()
+        for key in ("brand", "appliance_model", "appliance_type")
+    ]
+    label = " ".join(p for p in parts if p) or "Unknown appliance"
+    mac = str(appliance.get("mac_address") or appliance.get("macaddress") or "")
+    return f"{label} ({mac})" if mac else label
+
+
 async def fetch_appliance_data(
     session: aiohttp.ClientSession,
     email: str,
@@ -90,7 +125,7 @@ async def _authenticate(
     ) as resp:
         if resp.status != 200:
             text = await resp.text()
-            raise SimplyFiCloudError(
+            raise SimplyFiAuthError(
                 f"CIAM authorize failed (HTTP {resp.status}): {text[:200]}"
             )
         authorize_data = await resp.json()
@@ -109,7 +144,7 @@ async def _authenticate(
     ) as resp:
         if resp.status != 200:
             text = await resp.text()
-            raise SimplyFiCloudError(
+            raise SimplyFiAuthError(
                 f"CIAM token exchange failed (HTTP {resp.status}): {text[:200]}"
             )
         token_data = await resp.json()
@@ -218,47 +253,85 @@ async def _fetch_dishwasher_downloadable_programs(
         return []
 
 
+def _appliance_ip(appliance: dict[str, Any]) -> str | None:
+    """Best effort extraction of the LAN IP the cloud knows for this appliance."""
+    status_params = appliance.get("current_status_parameters") or {}
+    for source in (status_params, appliance):
+        if not isinstance(source, dict):
+            continue
+        for key in ("ip_address", "ipAddress", "ip", "local_ip", "lan_ip"):
+            value = source.get(key)
+            if value:
+                return str(value).strip()
+    return None
+
+
 def _match_appliance(
     appliances: list[dict[str, Any]],
     device_ip: str,
     downloadable_programs: list[dict[str, Any]],
     dw_downloadable_programs: list[dict[str, Any]],
 ) -> CloudApplianceData:
-    """Find the appliance that matches device_ip via current_status_parameters.
+    """Find the appliance that matches device_ip.
 
-    Falls back to the first appliance if only one is registered and IP cannot be matched,
-    since current_status_parameters may not always contain an IP field.
+    The Simply-Fi appliance payload does not reliably carry the LAN IP of the
+    Wi-Fi module, so when the match fails and more than one appliance is
+    registered we raise SimplyFiApplianceNotFoundError and let the config flow
+    ask the user which appliance to use, instead of failing the setup.
     """
-    matched = None
+    candidates = [
+        entry.get("appliance", {})
+        for entry in appliances
+        if isinstance(entry, dict) and isinstance(entry.get("appliance"), dict)
+    ]
 
-    for entry in appliances:
-        appliance = entry.get("appliance", {})
-        status_params = appliance.get("current_status_parameters", {})
-        # WiFi module may expose its local IP in status
-        if status_params.get("ip_address") == device_ip:
-            matched = appliance
-            break
+    for appliance in candidates:
+        _LOGGER.debug(
+            "Simply-Fi appliance candidate: %s (type=%s, cloud ip=%s)",
+            describe_appliance(appliance),
+            appliance.get("appliance_type") or appliance.get("applianceTypeName"),
+            _appliance_ip(appliance),
+        )
+
+    matched = next(
+        (app for app in candidates if _appliance_ip(app) == device_ip), None
+    )
 
     if matched is None:
-        if len(appliances) == 1:
+        if len(candidates) == 1:
             _LOGGER.debug(
                 "Could not match appliance by IP %s; using the only registered appliance",
                 device_ip,
             )
-            matched = appliances[0].get("appliance", {})
+            matched = candidates[0]
         else:
-            raise SimplyFiCloudError(
+            raise SimplyFiApplianceNotFoundError(
                 f"No Simply-Fi appliance matched device IP {device_ip}. "
-                f"Found {len(appliances)} appliance(s); "
-                "ensure the device is registered in the Simply-Fi app."
+                f"Found {len(candidates)} appliance(s); "
+                "the Simply-Fi cloud does not report the local IP of the Wi-Fi "
+                "module, so the appliance has to be chosen manually.",
+                candidates,
+                downloadable_programs,
+                dw_downloadable_programs,
             )
 
+    return build_appliance_data(
+        matched, downloadable_programs, dw_downloadable_programs
+    )
+
+
+def build_appliance_data(
+    matched: dict[str, Any],
+    downloadable_programs: list[dict[str, Any]],
+    dw_downloadable_programs: list[dict[str, Any]],
+) -> CloudApplianceData:
+    """Convert a raw Simply-Fi appliance dict into CloudApplianceData."""
     encryption_key = matched.get("encryption_key") or ""
 
     programs = matched.get("programs", [])
     if not programs:
         raise SimplyFiCloudError(
-            "Appliance data missing programs — cannot proceed with Full Control setup"
+            "Appliance data missing programs \u2014 cannot proceed with Full Control setup"
         )
 
     app_type = matched.get("appliance_type") or matched.get("applianceTypeName", "")
@@ -267,7 +340,7 @@ def _match_appliance(
     )
 
     return CloudApplianceData(
-        mac_address=matched.get("mac_address", ""),
+        mac_address=matched.get("mac_address") or matched.get("macaddress", ""),
         encryption_key=encryption_key,
         appliance_model=matched.get("appliance_model", ""),
         serial_number=matched.get("sixteen_digits_code", ""),

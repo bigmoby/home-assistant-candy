@@ -7,7 +7,9 @@
     "error": {
       "unknown": "Errore sconosciuto",
       "detect_encryption": "Rilevamento crittografia fallito, controlla i log",
-      "cloud_auth": "Impossibile connettersi al cloud Simply-Fi. Controlla le credenziali e riprova."
+      "cloud_auth": "Impossibile connettersi al cloud Simply-Fi. Controlla le credenziali e riprova.",
+      "cloud_appliance_invalid": "Questo elettrodomestico non contiene i dati dei programmi. Scegline un altro.",
+      "cloud_error": "Credenziali accettate, ma il download dei dati da Simply-Fi è fallito. Controlla il log per il dettaglio."
     },
     "step": {
       "user": {
@@ -111,6 +113,13 @@
         "data": {
           "email": "Email",
           "password": "Password"
+        }
+      },
+      "cloud_appliance": {
+        "title": "Seleziona l'elettrodomestico",
+        "description": "Nel tuo account Simply-Fi sono registrati più elettrodomestici e il cloud non indica l'indirizzo IP locale del modulo Wi-Fi. Scegli quale corrisponde al dispositivo {ip_address}.",
+        "data": {
+          "cloud_appliance": "Elettrodomestico"
         }
       }
     }

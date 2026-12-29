@@ -31,7 +31,15 @@ from .client import (
     parse_wash_programs,
     supports_dishwasher_statistics,
 )
-from .client.cloud import CloudApplianceData, SimplyFiCloudError, fetch_appliance_data
+from .client.cloud import (
+    CloudApplianceData,
+    SimplyFiApplianceNotFoundError,
+    SimplyFiAuthError,
+    SimplyFiCloudError,
+    build_appliance_data,
+    describe_appliance,
+    fetch_appliance_data,
+)
 from .client.decryption import Encryption
 from .client.model import DishwasherStatus, TumbleDryerStatus, WashingMachineStatus
 from .const import (
@@ -43,6 +51,7 @@ from .const import (
     CONF_KEY_BRAND,
     CONF_KEY_CHECKUP_ENABLED,
     CONF_KEY_CHECKUP_SCHEDULE,
+    CONF_KEY_CLOUD_APPLIANCE,
     CONF_KEY_DEVICE_MODEL,
     CONF_KEY_DISHWASHER_BUZZER,
     CONF_KEY_DISHWASHER_REMEMBER_LAST_CYCLE,
@@ -938,7 +947,9 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
                 )
         except SimplyFiCloudError as err:
             _LOGGER.warning("Simply-Fi cloud fetch failed in options flow: %s", err)
-            errors["base"] = "cloud_auth"
+            errors["base"] = (
+                "cloud_auth" if isinstance(err, SimplyFiAuthError) else "cloud_error"
+            )
             return self.async_show_form(
                 step_id="update_cloud_data", data_schema=CLOUD_SCHEMA, errors=errors
             )
@@ -1024,6 +1035,9 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
         self._ip_address: str = ""
         self._config_data: dict[str, Any] = {}  # accumulated config entry data
         self._is_reconfigure: bool = False
+        self._cloud_candidates: list[dict[str, Any]] = []
+        self._cloud_downloadable_programs: list[dict[str, Any]] = []
+        self._cloud_dw_downloadable_programs: list[dict[str, Any]] = []
         self._is_washing_machine: bool = False
         self._is_tumble_dryer: bool = False
         self._is_dishwasher: bool = False
@@ -1283,9 +1297,19 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
                     password=user_input["password"],
                     device_ip=self._ip_address,
                 )
+        except SimplyFiApplianceNotFoundError as err:
+            # Authentication worked; we just cannot tell which registered
+            # appliance is the one at this IP. Let the user pick.
+            _LOGGER.info("Simply-Fi appliance match failed, asking the user: %s", err)
+            self._cloud_candidates = err.candidates
+            self._cloud_downloadable_programs = err.downloadable_programs
+            self._cloud_dw_downloadable_programs = err.dw_downloadable_programs
+            return await self.async_step_cloud_appliance()
         except SimplyFiCloudError as err:
             _LOGGER.warning("Simply-Fi cloud fetch failed: %s", err)
-            errors["base"] = "cloud_auth"
+            errors["base"] = (
+                "cloud_auth" if isinstance(err, SimplyFiAuthError) else "cloud_error"
+            )
             return self.async_show_form(
                 step_id=step_id, data_schema=CLOUD_SCHEMA, errors=errors
             )
@@ -1296,6 +1320,50 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
                 step_id=step_id, data_schema=CLOUD_SCHEMA, errors=errors
             )
 
+        return await self._apply_cloud_appliance(appliance)
+
+    async def async_step_cloud_appliance(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask which Simply-Fi appliance corresponds to the local device."""
+        options = {
+            str(idx): describe_appliance(appliance)
+            for idx, appliance in enumerate(self._cloud_candidates)
+        }
+
+        if user_input is None:
+            return self.async_show_form(
+                step_id="cloud_appliance",
+                data_schema=vol.Schema(
+                    {vol.Required(CONF_KEY_CLOUD_APPLIANCE): vol.In(options)}
+                ),
+                description_placeholders={"ip_address": self._ip_address or ""},
+            )
+
+        selected = self._cloud_candidates[int(user_input[CONF_KEY_CLOUD_APPLIANCE])]
+        try:
+            appliance = build_appliance_data(
+                selected,
+                self._cloud_downloadable_programs,
+                self._cloud_dw_downloadable_programs,
+            )
+        except SimplyFiCloudError as err:
+            _LOGGER.warning("Selected Simply-Fi appliance is unusable: %s", err)
+            return self.async_show_form(
+                step_id="cloud_appliance",
+                data_schema=vol.Schema(
+                    {vol.Required(CONF_KEY_CLOUD_APPLIANCE): vol.In(options)}
+                ),
+                errors={"base": "cloud_appliance_invalid"},
+                description_placeholders={"ip_address": self._ip_address or ""},
+            )
+
+        return await self._apply_cloud_appliance(appliance)
+
+    async def _apply_cloud_appliance(
+        self, appliance: CloudApplianceData
+    ) -> ConfigFlowResult:
+        """Merge fetched cloud appliance data into the pending config entry."""
         if self._is_reconfigure:
             self._config_data[CONF_KEY_MODE] = MODE_FULL_CONTROL
             if self._is_washing_machine:
