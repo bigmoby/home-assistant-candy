@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from dataclasses import replace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import aiohttp
@@ -3799,3 +3800,21 @@ async def test_stats_refresh_listener_wakeup_and_finished(
     await hass.async_block_till_done()
 
     assert stats_coordinator.async_request_refresh.await_count == expected_refreshes
+
+
+def test_make_off_status_washing_machine_forgets_last_program():
+    status = replace(
+        _offline_washing_machine(),
+        machine_state=MachineState.FINISHED1,
+        program=2,
+        program_code=135,
+        temp=40,
+        spin_speed=1000,
+    )
+
+    result = _make_off_status(status)
+
+    assert result.machine_state == MachineState.OFF
+    assert (result.program, result.program_code) == (0, None)
+    assert (result.temp, result.spin_speed) == (0, 0)
+    assert status.program == 2

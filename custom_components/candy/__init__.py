@@ -198,6 +198,16 @@ def _make_off_status(
         # WashingMachineStatus and TumbleDryerStatus both use MachineState
         off_status = copy.copy(last_status)
         off_status.machine_state = MachineState.OFF
+        if isinstance(off_status, WashingMachineStatus):
+            # Forget the finished cycle, as after a restart while the machine is off
+            off_status.program_state = WashProgramState.STOPPED
+            off_status.program = 0
+            off_status.program_code = None
+            off_status.recipe_id = None
+            off_status.temp = 0
+            off_status.spin_speed = 0
+            off_status.remaining_minutes = 0
+            off_status.remote_control = False
     return off_status
 
 
