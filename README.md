@@ -92,7 +92,7 @@ Untested or unlisted appliances families may not behave correctly. If such cases
 
 > **Dishwasher Limitations:**
 > - **Auto-Open Door (`_OD`):** Only available on models whose interface includes `_OD`.
-> - **Statistics:** Disabled automatically on `AXI_BI_LED`, `NAUTILUS_BI_DIGIT_NEL`, and legacy interfaces to prevent firmware hangs/Wi-Fi lockups.
+> - **Read-Only Mode & Statistics:** Statistics polling, cycle-based maintenance reminders, and model-specific `r8` sensors (`lifetime_cycles` and `remember_last_cycle`) require a known hardware interface type (downloaded in **Full Control** mode). On **Read-Only** entries without a known interface type — as well as `AXI_BI_LED`, `NAUTILUS_BI_DIGIT_NEL`, and legacy interfaces — these capabilities are disabled automatically (and any previously created entities are removed with a Repairs notice) to prevent firmware hangs/Wi-Fi lockups.
 > - **Command Pacing:** A 15-second settling delay is enforced after dishwasher commands to avoid overwhelming the appliance Wi-Fi module.
 
 ---

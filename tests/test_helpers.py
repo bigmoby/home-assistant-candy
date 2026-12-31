@@ -484,7 +484,7 @@ def test_dishwasher_program_description_resolution_fallbacks() -> None:
 
 
 def test_supports_dishwasher_statistics() -> None:
-    """Verify supports_dishwasher_statistics excludes legacy and unsupported models."""
+    """Verify supports_dishwasher_statistics excludes legacy, unknown, and unsupported models."""
     assert supports_dishwasher_statistics("AXI_BI_LED") is False
     assert supports_dishwasher_statistics("axi_bi_led") is False
     assert supports_dishwasher_statistics("NAUTILUS_BI_DIGIT_NEL") is False
@@ -493,5 +493,5 @@ def test_supports_dishwasher_statistics() -> None:
     assert supports_dishwasher_statistics("DishwasherInterfaceTypeFSTouch") is False
     assert supports_dishwasher_statistics("BRAVA_BI_DIGIT_OD") is True
     assert supports_dishwasher_statistics("AXI_FS_SMOOTH_OD") is True
-    assert supports_dishwasher_statistics(None) is True
-    assert supports_dishwasher_statistics("") is True
+    assert supports_dishwasher_statistics(None) is False
+    assert supports_dishwasher_statistics("") is False

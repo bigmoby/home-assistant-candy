@@ -34,11 +34,9 @@ def is_legacy_dishwasher(interface_type: str | None) -> bool:
 
 
 def supports_dishwasher_statistics(interface_type: str | None) -> bool:
-    """Return True if the dishwasher interface supports local statistics endpoints."""
-    if is_legacy_dishwasher(interface_type):
+    """Return True if the dishwasher interface is known to support local statistics."""
+    if not interface_type or is_legacy_dishwasher(interface_type):
         return False
-    if not interface_type:
-        return True
     return interface_type.upper() not in DISHWASHER_UNSUPPORTED_STATISTICS_INTERFACES
 
 

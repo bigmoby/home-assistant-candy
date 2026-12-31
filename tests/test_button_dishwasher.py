@@ -151,12 +151,12 @@ async def test_entities_created_in_read_only_mode(
         ("sensor", UNIQUE_ID_DISHWASHER_CYCLE_STATUS),
         ("sensor", UNIQUE_ID_DISHWASHER_WATER_HARDNESS),
         ("sensor", UNIQUE_ID_DISHWASHER_BUZZER),
-        ("sensor", UNIQUE_ID_DISHWASHER_LIFETIME_CYCLES),
     ]:
         _entity_id(hass, entry, domain, unique_id)
 
     registry = er.async_get(hass)
     for domain, unique_id in [
+        ("sensor", UNIQUE_ID_DISHWASHER_LIFETIME_CYCLES),
         ("button", UNIQUE_ID_DISHWASHER_START_BUTTON),
         ("button", UNIQUE_ID_DISHWASHER_STOP_BUTTON),
         ("button", UNIQUE_ID_DISHWASHER_PAUSE_BUTTON),
@@ -208,7 +208,6 @@ async def test_entities_created_in_full_control_mode(
         ("sensor", UNIQUE_ID_DISHWASHER_CYCLE_STATUS),
         ("sensor", UNIQUE_ID_DISHWASHER_WATER_HARDNESS),
         ("sensor", UNIQUE_ID_DISHWASHER_BUZZER),
-        ("sensor", UNIQUE_ID_DISHWASHER_LIFETIME_CYCLES),
     ]:
         _entity_id(hass, entry, domain, unique_id)
 
@@ -227,6 +226,7 @@ async def test_status_sensors(hass: HomeAssistant, aioclient_mock: AiohttpClient
             r7="3",
             r8="120",
         ),
+        extra_config_data={CONF_KEY_INTERFACE_TYPE: "DishwasherInterfaceTypeFSTouch"},
     )
 
     assert _state(hass, entry, "binary_sensor", UNIQUE_ID_DISHWASHER_SALT_EMPTY) == "on"

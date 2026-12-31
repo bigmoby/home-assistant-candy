@@ -6,7 +6,11 @@ import json
 from unittest.mock import AsyncMock, patch
 
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import (
+    device_registry as dr,
+    entity_registry as er,
+    issue_registry as ir,
+)
 from pytest_homeassistant_custom_component.common import MockConfigEntry, load_fixture
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
@@ -23,7 +27,9 @@ from custom_components.candy.const import (
     CONF_KEY_MODE,
     CONF_KEY_WATER_HARDNESS,
     DATA_KEY_STATS_COORDINATOR,
+    ISSUE_ID_DISHWASHER_STATS_DISABLED,
     MODE_FULL_CONTROL,
+    MODE_READ_ONLY,
     UNIQUE_ID_DISHWASHER_CHECKUP_BUTTON,
     UNIQUE_ID_DISHWASHER_LIFETIME_CYCLES,
     UNIQUE_ID_DISHWASHER_MAINT_FILTER,
@@ -531,3 +537,86 @@ async def test_nautilus_bi_digit_nel_skips_statistics_and_lifetime_cycles_r8(
     memo_state = hass.states.get(memo_entity_id)
     assert memo_state is not None
     assert memo_state.state == "off"
+
+
+async def test_read_only_unknown_interface_prunes_entities_and_creates_repair(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
+    """Verify Read-Only dishwasher without interface_type skips stats, prunes entities, and creates repair issue."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="dw-unknown-iface-prune",
+        title="Kitchen Dishwasher",
+        data={
+            "ip_address": TEST_IP,
+            "use_encryption": False,
+            "password": "",
+            CONF_KEY_MODE: MODE_READ_ONLY,
+            CONF_KEY_IS_DISHWASHER: True,
+            CONF_KEY_MAINTENANCE_ENABLED: True,
+        },
+    )
+    entry.add_to_hass(hass)
+
+    registry = er.async_get(hass)
+    stale_entities = [
+        ("sensor", UNIQUE_ID_DISHWASHER_TOTAL_CYCLES),
+        ("sensor", UNIQUE_ID_DISHWASHER_MAINT_FULL_CHECKUP),
+        ("sensor", UNIQUE_ID_DISHWASHER_MAINT_LIMESCALE),
+        ("sensor", UNIQUE_ID_DISHWASHER_MAINT_FILTER),
+        ("button", UNIQUE_ID_DISHWASHER_MAINT_FULL_CHECKUP_BUTTON),
+        ("button", UNIQUE_ID_DISHWASHER_MAINT_LIMESCALE_BUTTON),
+        ("button", UNIQUE_ID_DISHWASHER_MAINT_FILTER_BUTTON),
+        ("sensor", UNIQUE_ID_DISHWASHER_LIFETIME_CYCLES),
+        ("binary_sensor", UNIQUE_ID_DISHWASHER_REMEMBER_LAST_CYCLE),
+    ]
+    for platform, uid_template in stale_entities:
+        registry.async_get_or_create(
+            platform,
+            DOMAIN,
+            uid_template.format(entry.entry_id),
+            config_entry=entry,
+        )
+
+    status = _make_status_json(
+        _READY_FIXTURE, {"StatoWiFi": "1", "StatoDWash": "2", "r8": "1"}
+    )
+    aioclient_mock.get(f"http://{TEST_IP}/http-read.json?encrypted=0", text=status)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert hass.data[DOMAIN][entry.entry_id].get(DATA_KEY_STATS_COORDINATOR) is None
+    assert not any("Statistics" in str(call[1]) for call in aioclient_mock.mock_calls)
+    assert entry.data[CONF_KEY_MAINTENANCE_ENABLED] is True
+
+    for platform, uid_template in stale_entities:
+        assert (
+            registry.async_get_entity_id(
+                platform, DOMAIN, uid_template.format(entry.entry_id)
+            )
+            is None
+        )
+
+    issue_reg = ir.async_get(hass)
+    issue_id = ISSUE_ID_DISHWASHER_STATS_DISABLED.format(entry.entry_id)
+    issue = issue_reg.async_get_issue(DOMAIN, issue_id)
+    assert issue is not None
+    assert issue.translation_key == "dishwasher_stats_disabled"
+    assert issue.is_fixable is False
+
+    # Updating entry with a supported interface_type clears the repair issue
+    hass.config_entries.async_update_entry(
+        entry,
+        data={**entry.data, CONF_KEY_INTERFACE_TYPE: "BRAVA_BI_DIGIT_OD"},
+    )
+    aioclient_mock.get(
+        f"http://{TEST_IP}/http-prepareStatistics.json?encrypted=0", text="{}"
+    )
+    aioclient_mock.get(
+        f"http://{TEST_IP}/http-getStatistics.json?encrypted=0",
+        text=json.dumps({"statusCounters": {"s1": "12"}}),
+    )
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert issue_reg.async_get_issue(DOMAIN, issue_id) is None

@@ -29,6 +29,8 @@ from .client import (
     CandyClient,
     get_dishwasher_command_builder,
     get_dryer_command_builder,
+    is_legacy_dishwasher,
+    is_modern_dishwasher,
     parse_wash_programs,
     supports_dishwasher_statistics,
 )
@@ -95,6 +97,7 @@ from .const import (
     DISHWASHER_MAINTENANCE_FILTER_THRESHOLD,
     DOMAIN,
     ISSUE_ID_DISHWASHER_FULL_CONTROL,
+    ISSUE_ID_DISHWASHER_STATS_DISABLED,
     LEGACY_DISHWASHER_CONTROL_ENTITIES,
     MAINTENANCE_FILTER_THRESHOLD,
     MAINTENANCE_FULL_CHECKUP_THRESHOLD,
@@ -115,7 +118,15 @@ from .const import (
     NOTIF_ID_WASH_ERROR,
     PLATFORMS,
     UNIQUE_ID_DISHWASHER,
+    UNIQUE_ID_DISHWASHER_LIFETIME_CYCLES,
+    UNIQUE_ID_DISHWASHER_MAINT_FILTER,
+    UNIQUE_ID_DISHWASHER_MAINT_FILTER_BUTTON,
+    UNIQUE_ID_DISHWASHER_MAINT_FULL_CHECKUP,
+    UNIQUE_ID_DISHWASHER_MAINT_FULL_CHECKUP_BUTTON,
+    UNIQUE_ID_DISHWASHER_MAINT_LIMESCALE,
+    UNIQUE_ID_DISHWASHER_MAINT_LIMESCALE_BUTTON,
     UNIQUE_ID_DISHWASHER_PROGRAM_DESCRIPTION,
+    UNIQUE_ID_DISHWASHER_REMEMBER_LAST_CYCLE,
     UNIQUE_ID_DISHWASHER_TOTAL_CYCLES,
     UNIQUE_ID_OVEN,
     UNIQUE_ID_TUMBLE_DRYER,
@@ -851,6 +862,58 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> b
             )
             entity_reg.async_remove(legacy_select)
 
+        # Prune dishwasher entities whose capability cannot be determined or is unsupported
+        interface_type = config_entry.data.get(CONF_KEY_INTERFACE_TYPE, "")
+        stats_issue_id = ISSUE_ID_DISHWASHER_STATS_DISABLED.format(
+            config_entry.entry_id
+        )
+        entities_to_prune: list[tuple[str, str]] = []
+        if not supports_dishwasher_statistics(interface_type):
+            entities_to_prune.extend(
+                [
+                    ("sensor", UNIQUE_ID_DISHWASHER_TOTAL_CYCLES),
+                    ("sensor", UNIQUE_ID_DISHWASHER_MAINT_FULL_CHECKUP),
+                    ("sensor", UNIQUE_ID_DISHWASHER_MAINT_LIMESCALE),
+                    ("sensor", UNIQUE_ID_DISHWASHER_MAINT_FILTER),
+                    ("button", UNIQUE_ID_DISHWASHER_MAINT_FULL_CHECKUP_BUTTON),
+                    ("button", UNIQUE_ID_DISHWASHER_MAINT_LIMESCALE_BUTTON),
+                    ("button", UNIQUE_ID_DISHWASHER_MAINT_FILTER_BUTTON),
+                ]
+            )
+        if not is_legacy_dishwasher(interface_type):
+            entities_to_prune.append(("sensor", UNIQUE_ID_DISHWASHER_LIFETIME_CYCLES))
+        if not is_modern_dishwasher(interface_type):
+            entities_to_prune.append(
+                ("binary_sensor", UNIQUE_ID_DISHWASHER_REMEMBER_LAST_CYCLE)
+            )
+
+        removed_any = False
+        for platform, uid_template in entities_to_prune:
+            entity_id = entity_reg.async_get_entity_id(
+                platform, DOMAIN, uid_template.format(config_entry.entry_id)
+            )
+            if entity_id is not None:
+                _LOGGER.info(
+                    "Removing unsupported/ambiguous dishwasher entity %s (interface_type=%r)",
+                    entity_id,
+                    interface_type,
+                )
+                entity_reg.async_remove(entity_id)
+                removed_any = True
+
+        if interface_type:
+            ir.async_delete_issue(hass, DOMAIN, stats_issue_id)
+        elif removed_any:
+            ir.async_create_issue(
+                hass,
+                DOMAIN,
+                stats_issue_id,
+                is_fixable=False,
+                severity=ir.IssueSeverity.WARNING,
+                translation_key="dishwasher_stats_disabled",
+                translation_placeholders={"entry_title": config_entry.title},
+            )
+
     # Backfill missing keys for legacy entries
     needs_update = False
     new_data = dict(config_entry.data)
@@ -926,6 +989,11 @@ async def async_remove_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> 
         hass,
         DOMAIN,
         ISSUE_ID_DISHWASHER_FULL_CONTROL.format(config_entry.entry_id),
+    )
+    ir.async_delete_issue(
+        hass,
+        DOMAIN,
+        ISSUE_ID_DISHWASHER_STATS_DISABLED.format(config_entry.entry_id),
     )
 
 

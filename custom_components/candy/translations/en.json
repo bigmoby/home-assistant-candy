@@ -852,6 +852,10 @@
           "entry_not_found": "The dishwasher integration entry is no longer present."
         }
       }
+    },
+    "dishwasher_stats_disabled": {
+      "title": "Dishwasher statistics and maintenance entities removed ({entry_title})",
+      "description": "Because {entry_title} is configured in Read-Only mode without a known hardware interface type, statistics polling, cycle-based maintenance reminders, and model-specific `r8` sensors (`lifetime_cycles` and `remember_last_cycle`) have been disabled and removed to prevent Wi-Fi module lockups on affected dishwashers.\n\nYour existing maintenance configuration has been preserved. Switch to Full Control mode from the integration's Configure menu to detect your dishwasher's interface type and re-enable supported capabilities."
     }
   },
   "title": "Candy"

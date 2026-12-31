@@ -470,6 +470,7 @@ UNIQUE_ID_DISHWASHER_MAINT_FULL_CHECKUP_BUTTON = (
 # Repair issue ID and legacy v1.7.0 dishwasher control entities that were created
 # without requiring Full Control mode.
 ISSUE_ID_DISHWASHER_FULL_CONTROL = "dishwasher_full_control_{0}"
+ISSUE_ID_DISHWASHER_STATS_DISABLED = "dishwasher_stats_disabled_{0}"
 LEGACY_DISHWASHER_CONTROL_ENTITIES: tuple[tuple[str, str], ...] = (
     ("button", UNIQUE_ID_DISHWASHER_START_BUTTON),
     ("button", UNIQUE_ID_DISHWASHER_STOP_BUTTON),

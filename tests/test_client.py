@@ -768,6 +768,21 @@ async def test_fetch_all_endpoints_modern_vs_legacy_dishwasher(hass, aioclient_m
         in endpoints_axi_led["http-getStatistics.json"]["status"]
     )
 
+    # Unknown interface (e.g., Read-Only mode without cloud catalog) -> skips statistics
+    unknown_client = CandyClient(
+        async_get_clientsession(hass),
+        device_ip=TEST_IP,
+        encryption_key=TEST_ENCRYPTION_KEY_EMPTY,
+        use_encryption=False,
+        interface_type="",
+    )
+    endpoints_unknown = await unknown_client.fetch_all_endpoints()
+    assert endpoints_unknown["http-read.json"] == telemetry
+    assert (
+        "interface type is unknown"
+        in endpoints_unknown["http-getStatistics.json"]["status"]
+    )
+
 
 async def test_set_dishwasher_water_hardness(hass, aioclient_mock):
     """Test set_dishwasher_water_hardness sends HL command."""

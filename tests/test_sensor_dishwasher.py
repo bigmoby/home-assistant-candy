@@ -268,7 +268,12 @@ async def test_dishwasher_hardware_sensors(
         '"statusDWash": {',
         '"statusDWash": {"r6": "3", "r7": "4", "r8": "150", ',
     )
-    await init_integration(hass, aioclient_mock, fixture_data)
+    await init_integration(
+        hass,
+        aioclient_mock,
+        fixture_data,
+        extra_config_data={CONF_KEY_INTERFACE_TYPE: "DishwasherInterfaceTypeFSTouch"},
+    )
 
     buzzer = hass.states.get("sensor.dishwasher_buzzer_volume")
     hardness = hass.states.get("sensor.dishwasher_water_hardness")

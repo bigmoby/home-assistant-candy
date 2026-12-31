@@ -36,7 +36,6 @@ from .client import (
     WashingMachineStatus,
     WashingMachineWashProgram,
     is_legacy_dishwasher,
-    is_modern_dishwasher,
     load_downloadable_programs,
     parse_dryer_programs,
     parse_wash_programs,
@@ -317,16 +316,6 @@ async def async_setup_entry(
             ]
         )
     elif isinstance(coordinator.data, DishwasherStatus):
-        registry = er.async_get(hass)
-
-        def _was_dw_registered(unique_id_template: str) -> bool:
-            return (
-                registry.async_get_entity_id(
-                    "sensor", DOMAIN, unique_id_template.format(config_id)
-                )
-                is not None
-            )
-
         dw_entities: list[CandyBaseSensor] = [
             CandyDishwasherSensor(coordinator, config_entry),
             CandyDishwasherProgramSensor(coordinator, config_entry),
@@ -339,11 +328,7 @@ async def async_setup_entry(
         ]
         stats_coordinator = hass.data[DOMAIN][config_id].get(DATA_KEY_STATS_COORDINATOR)
         interface_type = config_entry.data.get(CONF_KEY_INTERFACE_TYPE, "")
-        if (
-            (stats_coordinator is None and not is_modern_dishwasher(interface_type))
-            or is_legacy_dishwasher(interface_type)
-            or _was_dw_registered(UNIQUE_ID_DISHWASHER_LIFETIME_CYCLES)
-        ):
+        if is_legacy_dishwasher(interface_type):
             dw_entities.append(
                 CandyDishwasherLifetimeCyclesSensor(coordinator, config_entry)
             )
