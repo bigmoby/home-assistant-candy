@@ -9,15 +9,19 @@ import pytest
 
 from custom_components.candy.client.cloud import (
     CloudApplianceData,
+    CloudFetchResult,
+    SimplyFiAuthError,
     SimplyFiCloudError,
+    SimplyFiNoApplianceError,
     _authenticate,
     _fetch_appliances,
     _fetch_dishwasher_downloadable_programs,
     _fetch_downloadable_programs,
     _generate_pkce_pair,
-    _match_appliance,
+    _resolve_appliances,
     base64url,
     fetch_appliance_data,
+    format_appliance_label,
 )
 
 _TOKENS = {"id_token": "id-tok", "cognito_token": "cog-tok"}
@@ -49,16 +53,25 @@ def test_generate_pkce_pair():
 # ---------------------------------------------------------------------------
 
 
-def _appliance_entry(ip=None, key="secret-key", programs=None):
+def _appliance_entry(
+    ip=None,
+    key="secret-key",
+    programs=None,
+    appliance_type="washer",
+    model="RO41274DWMSE/1-S",
+    mac="AA:BB:CC:DD:EE:FF",
+    serial="SN12345678901234",
+    brand="candy",
+):
     appliance = {
-        "mac_address": "AA:BB:CC:DD:EE:FF",
+        "mac_address": mac,
         "encryption_key": key,
-        "appliance_model": "RO41274DWMSE/1-S",
-        "sixteen_digits_code": "SN12345678901234",
+        "appliance_model": model,
+        "sixteen_digits_code": serial,
         "purchase_date": "2024-01-01",
         "interface_type": "RAPIDO_4DIG_STM_NEL",
-        "brand": "candy",
-        "appliance_type": "washer",
+        "brand": brand,
+        "appliance_type": appliance_type,
         "programs": (
             programs
             if programs is not None
@@ -76,62 +89,213 @@ def _appliance_entry(ip=None, key="secret-key", programs=None):
     return {"appliance": appliance}
 
 
-def test_match_appliance_by_ip():
+def test_resolve_appliances_by_ip():
     appliances = [_appliance_entry(ip="10.0.0.1"), _appliance_entry(ip="10.0.0.2")]
-    result = _match_appliance(appliances, "10.0.0.1", [], [])
-    assert isinstance(result, CloudApplianceData)
-    assert result.mac_address == "AA:BB:CC:DD:EE:FF"
-    assert result.encryption_key == "secret-key"
-    assert result.downloadable_programs == []
-    assert result.brand == "candy"
-    assert result.appliance_type == "washer"
+    result = _resolve_appliances(
+        appliances, "10.0.0.1", [], [], frozenset({"washer", "washer_dryer"}), "", ""
+    )
+    assert isinstance(result, CloudFetchResult)
+    assert result.matched is not None
+    assert result.matched.mac_address == "AA:BB:CC:DD:EE:FF"
+    assert result.matched.encryption_key == "secret-key"
+    assert result.matched.downloadable_programs == []
+    assert result.matched.brand == "candy"
+    assert result.matched.appliance_type == "washer"
 
 
-def test_match_appliance_single_fallback():
+def test_resolve_appliances_single_fallback():
     appliances = [_appliance_entry(ip=None)]
-    result = _match_appliance(appliances, "192.168.1.100", [{"id": 99}], [])
-    assert isinstance(result, CloudApplianceData)
-    assert result.downloadable_programs == [{"id": 99}]
+    result = _resolve_appliances(
+        appliances, "192.168.1.100", [{"id": 99}], [], frozenset(), "", ""
+    )
+    assert result.matched is not None
+    assert result.matched.downloadable_programs == [{"id": 99}]
 
 
-def test_match_appliance_washer_dryer_hoover():
-    entry = _appliance_entry(ip="10.0.0.1")
-    entry["appliance"]["brand"] = "hoover"
-    entry["appliance"]["appliance_type"] = "washer_dryer"
-    result = _match_appliance([entry], "10.0.0.1", [], [])
-    assert result.brand == "hoover"
-    assert result.appliance_type == "washer_dryer"
+def test_resolve_appliances_washer_dryer_hoover():
+    entry = _appliance_entry(
+        ip="10.0.0.1", brand="hoover", appliance_type="washer_dryer"
+    )
+    result = _resolve_appliances(
+        [entry], "10.0.0.1", [], [], frozenset({"washer", "washer_dryer"}), "", ""
+    )
+    assert result.matched is not None
+    assert result.matched.brand == "hoover"
+    assert result.matched.appliance_type == "washer_dryer"
 
 
-def test_match_appliance_dishwasher():
-    entry = _appliance_entry(ip="10.0.0.1")
-    entry["appliance"]["appliance_type"] = "dishwasher"
-    result = _match_appliance([entry], "10.0.0.1", [], [{"id": 42}])
-    assert result.appliance_type == "dishwasher"
-    assert result.downloadable_programs == [{"id": 42}]
+def test_resolve_appliances_dishwasher():
+    entry = _appliance_entry(ip="10.0.0.1", appliance_type="dishwasher")
+    result = _resolve_appliances(
+        [entry], "10.0.0.1", [], [{"id": 42}], frozenset({"dishwasher"}), "", ""
+    )
+    assert result.matched is not None
+    assert result.matched.appliance_type == "dishwasher"
+    assert result.matched.downloadable_programs == [{"id": 42}]
 
 
-def test_match_appliance_no_match_multiple():
-    appliances = [_appliance_entry(ip="10.0.0.1"), _appliance_entry(ip="10.0.0.2")]
-    with pytest.raises(SimplyFiCloudError, match="No Simply-Fi appliance matched"):
-        _match_appliance(appliances, "10.0.0.99", [], [])
+def test_resolve_appliances_multiple_same_type_returns_candidates():
+    appliances = [
+        _appliance_entry(model="WASHER-1", mac="AA:BB:CC:DD:EE:01"),
+        _appliance_entry(model="WASHER-2", mac="AA:BB:CC:DD:EE:02"),
+    ]
+    result = _resolve_appliances(
+        appliances,
+        "10.0.0.99",
+        [{"id": 1}],
+        [],
+        frozenset({"washer", "washer_dryer"}),
+        "",
+        "",
+    )
+    assert result.matched is None
+    assert [c.appliance_model for c in result.candidates] == ["WASHER-1", "WASHER-2"]
 
 
-def test_match_appliance_missing_encryption_key():
+def test_resolve_appliances_mixed_household_auto_matches_by_type():
+    """Four appliances of different types (no IP in cloud) auto-match by probed type."""
+    appliances = [
+        _appliance_entry(model="WM-1", appliance_type="washer"),
+        _appliance_entry(model="TD-1", appliance_type="tumble_dryer"),
+        _appliance_entry(model="DW-1", appliance_type="dishwasher"),
+        _appliance_entry(model="OV-1", appliance_type="oven"),
+    ]
+    dryer_res = _resolve_appliances(
+        appliances,
+        "192.168.102.211",
+        [{"id": "wm"}],
+        [{"id": "dw"}],
+        frozenset({"tumble_dryer"}),
+        "",
+        "",
+    )
+    assert dryer_res.matched is not None
+    assert dryer_res.matched.appliance_model == "TD-1"
+
+    dw_res = _resolve_appliances(
+        appliances,
+        "192.168.102.212",
+        [{"id": "wm"}],
+        [{"id": "dw"}],
+        frozenset({"dishwasher"}),
+        "",
+        "",
+    )
+    assert dw_res.matched is not None
+    assert dw_res.matched.appliance_model == "DW-1"
+    assert dw_res.matched.downloadable_programs == [{"id": "dw"}]
+
+
+def test_resolve_appliances_by_known_mac_and_serial():
+    appliances = [
+        _appliance_entry(
+            model="WM-1", mac="AA:BB:CC:DD:EE:01", serial="1111111111111111"
+        ),
+        _appliance_entry(
+            model="WM-2", mac="AA:BB:CC:DD:EE:02", serial="2222222222222222"
+        ),
+    ]
+    by_mac = _resolve_appliances(
+        appliances, "10.0.0.99", [], [], frozenset({"washer"}), "aa:bb:cc:dd:ee:02", ""
+    )
+    assert by_mac.matched is not None
+    assert by_mac.matched.appliance_model == "WM-2"
+
+    by_serial = _resolve_appliances(
+        appliances, "10.0.0.99", [], [], frozenset({"washer"}), "", "1111111111111111"
+    )
+    assert by_serial.matched is not None
+    assert by_serial.matched.appliance_model == "WM-1"
+
+
+def test_resolve_appliances_zero_compatible_raises_no_appliance():
+    appliances = [_appliance_entry(model="OV-1", appliance_type="oven")]
+    with pytest.raises(SimplyFiNoApplianceError):
+        _resolve_appliances(
+            appliances, "10.0.0.99", [], [], frozenset({"tumble_dryer"}), "", ""
+        )
+
+    with pytest.raises(SimplyFiNoApplianceError):
+        _resolve_appliances([], "10.0.0.99", [], [], frozenset({"washer"}), "", "")
+
+
+def test_resolve_appliances_skips_malformed_and_empty_program_washers():
+    appliances = [
+        {"not_an_appliance": {}},
+        "garbage",
+        _appliance_entry(model="BROKEN-WM", programs=[]),
+        _appliance_entry(model="GOOD-WM"),
+    ]
+    result = _resolve_appliances(
+        appliances, "10.0.0.99", [], [], frozenset({"washer"}), "", ""
+    )
+    assert result.matched is not None
+    assert result.matched.appliance_model == "GOOD-WM"
+
+
+def test_resolve_appliances_dishwasher_allows_empty_programs():
+    appliances = [
+        _appliance_entry(model="DW-EMPTY", appliance_type="dishwasher", programs=[])
+    ]
+    result = _resolve_appliances(
+        appliances, "10.0.0.99", [], [], frozenset({"dishwasher"}), "", ""
+    )
+    assert result.matched is not None
+    assert result.matched.appliance_model == "DW-EMPTY"
+    assert result.matched.programs == []
+
+
+def test_resolve_appliances_missing_encryption_key():
     """Missing or empty encryption_key in cloud data is allowed (local transport governs)."""
     appliances = [_appliance_entry(ip="10.0.0.1", key="")]
-    result = _match_appliance(appliances, "10.0.0.1", [], [])
-    assert result.encryption_key == ""
+    result = _resolve_appliances(appliances, "10.0.0.1", [], [], frozenset(), "", "")
+    assert result.matched is not None
+    assert result.matched.encryption_key == ""
 
     appliances_none = [_appliance_entry(ip="10.0.0.1", key=None)]
-    result_none = _match_appliance(appliances_none, "10.0.0.1", [], [])
-    assert result_none.encryption_key == ""
+    result_none = _resolve_appliances(
+        appliances_none, "10.0.0.1", [], [], frozenset(), "", ""
+    )
+    assert result_none.matched is not None
+    assert result_none.matched.encryption_key == ""
 
 
-def test_match_appliance_missing_programs():
+def test_resolve_appliances_exact_match_missing_programs_raises():
     appliances = [_appliance_entry(ip="10.0.0.1", programs=[])]
     with pytest.raises(SimplyFiCloudError, match="missing programs"):
-        _match_appliance(appliances, "10.0.0.1", [], [])
+        _resolve_appliances(
+            appliances, "10.0.0.1", [], [], frozenset({"washer"}), "", ""
+        )
+
+
+def test_format_appliance_label():
+    app = CloudApplianceData(
+        mac_address="AA:BB:CC:DD:EE:FF",
+        encryption_key="",
+        appliance_model="RO41274DWMSE/1-S",
+        serial_number="SN1234",
+        purchase_date="",
+        programs=[],
+        interface_type="",
+        downloadable_programs=[],
+        brand="candy",
+        appliance_type="washer",
+    )
+    assert format_appliance_label(app) == "Candy RO41274DWMSE/1-S (AA:BB:CC:DD:EE:FF)"
+
+    app_no_mac = CloudApplianceData(**{**app.__dict__, "mac_address": ""})
+    assert format_appliance_label(app_no_mac) == "Candy RO41274DWMSE/1-S (SN1234)"
+
+    app_empty = CloudApplianceData(
+        **{
+            **app.__dict__,
+            "brand": "",
+            "appliance_model": "",
+            "mac_address": "",
+            "serial_number": "",
+        }
+    )
+    assert format_appliance_label(app_empty) == "Unknown appliance"
 
 
 # ---------------------------------------------------------------------------
@@ -180,8 +344,13 @@ async def test_authenticate_success():
 
 async def test_authenticate_authorize_non_200():
     session = _make_session(get_resps=[_make_resp(401, text="Unauthorized")])
-    with pytest.raises(SimplyFiCloudError, match="CIAM authorize failed"):
+    with pytest.raises(SimplyFiAuthError, match="CIAM authorize failed"):
         await _authenticate(session, "u", "p")
+
+    session_500 = _make_session(get_resps=[_make_resp(503, text="Unavailable")])
+    with pytest.raises(SimplyFiCloudError, match="CIAM authorize failed") as exc_info:
+        await _authenticate(session_500, "u", "p")
+    assert not isinstance(exc_info.value, SimplyFiAuthError)
 
 
 async def test_authenticate_missing_session_id():
@@ -195,8 +364,18 @@ async def test_authenticate_token_non_200():
         get_resps=[_make_resp(200, _GOOD_AUTHORIZE)],
         post_resps=[_make_resp(500, text="Server Error")],
     )
-    with pytest.raises(SimplyFiCloudError, match="CIAM token exchange failed"):
+    with pytest.raises(
+        SimplyFiCloudError, match="CIAM token exchange failed"
+    ) as exc_info:
         await _authenticate(session, "u", "p")
+    assert not isinstance(exc_info.value, SimplyFiAuthError)
+
+    session_401 = _make_session(
+        get_resps=[_make_resp(200, _GOOD_AUTHORIZE)],
+        post_resps=[_make_resp(401, text="Unauthorized")],
+    )
+    with pytest.raises(SimplyFiAuthError, match="CIAM token exchange failed"):
+        await _authenticate(session_401, "u", "p")
 
 
 async def test_authenticate_missing_tokens():
@@ -356,6 +535,44 @@ async def test_fetch_appliance_data_delegates():
             MagicMock(), "user@x.com", "pass", "10.0.0.1"
         )
 
-    assert isinstance(result, CloudApplianceData)
-    assert result.encryption_key == "secret-key"
-    assert result.downloadable_programs == []
+    assert isinstance(result, CloudFetchResult)
+    assert result.matched is not None
+    assert result.matched.encryption_key == "secret-key"
+    assert result.matched.downloadable_programs == []
+
+
+async def test_fetch_appliance_data_skips_unused_catalog_for_dishwasher():
+    entry = _appliance_entry(appliance_type="Dishwasher")
+    mock_wm = AsyncMock(return_value=[])
+    mock_dw = AsyncMock(return_value=[{"id": "dw-1"}])
+    with (
+        patch(
+            "custom_components.candy.client.cloud._authenticate",
+            AsyncMock(return_value=_TOKENS),
+        ),
+        patch(
+            "custom_components.candy.client.cloud._fetch_appliances",
+            AsyncMock(return_value=[entry]),
+        ),
+        patch(
+            "custom_components.candy.client.cloud._fetch_downloadable_programs",
+            mock_wm,
+        ),
+        patch(
+            "custom_components.candy.client.cloud._fetch_dishwasher_downloadable_programs",
+            mock_dw,
+        ),
+    ):
+        result = await fetch_appliance_data(
+            MagicMock(),
+            "user@x.com",
+            "pass",
+            "10.0.0.99",
+            expected_types=frozenset({"dishwasher"}),
+        )
+
+    mock_wm.assert_not_called()
+    mock_dw.assert_called_once()
+    assert result.matched is not None
+    assert result.matched.appliance_type == "dishwasher"
+    assert result.matched.downloadable_programs == [{"id": "dw-1"}]

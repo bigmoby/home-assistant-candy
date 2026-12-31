@@ -6,7 +6,9 @@
     "error": {
       "unknown": "Erreur inconnue",
       "detect_encryption": "Impossible de détecter le cryptage, vérifiez les journaux.",
-      "cloud_auth": "Impossible de se connecter au cloud Simply-Fi. Vérifiez vos identifiants et réessayez."
+      "cloud_auth": "Impossible de se connecter au cloud Simply-Fi. Vérifiez vos identifiants et réessayez.",
+      "cloud_no_appliance": "Identifiants acceptés, mais aucun appareil compatible n'a été trouvé dans votre compte Simply-Fi.",
+      "cloud_error": "Identifiants acceptés, mais le téléchargement des données depuis Simply-Fi a échoué. Consultez les journaux pour plus de détails."
     },
     "step": {
       "user": {
@@ -47,6 +49,13 @@
         "description": "Choisissez la langue pour les noms des programmes et les messages de l'appareil (rappels, erreurs et résultats de diagnostic). Elle peut différer de la langue de Home Assistant.",
         "data": {
           "program_language": "Langue"
+        }
+      },
+      "cloud_appliance": {
+        "title": "Sélectionnez votre appareil",
+        "description": "Plusieurs appareils compatibles sont enregistrés dans votre compte Simply-Fi. Choisissez celui qui correspond à l'appareil à l'adresse {ip_address}.",
+        "data": {
+          "cloud_appliance": "Appareil"
         }
       }
     }

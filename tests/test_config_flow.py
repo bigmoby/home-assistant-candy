@@ -1,5 +1,7 @@
 import asyncio
 import copy
+import json
+from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from homeassistant import config_entries, data_entry_flow
@@ -10,7 +12,13 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.candy import CONF_KEY_USE_ENCRYPTION, DOMAIN
 from custom_components.candy.client import Encryption
-from custom_components.candy.client.cloud import CloudApplianceData, SimplyFiCloudError
+from custom_components.candy.client.cloud import (
+    CloudApplianceData,
+    CloudFetchResult,
+    SimplyFiAuthError,
+    SimplyFiCloudError,
+    SimplyFiNoApplianceError,
+)
 from custom_components.candy.client.model import (
     DishwasherStatus,
     DryerCycleState,
@@ -33,8 +41,10 @@ from custom_components.candy.config_flow import (
 from custom_components.candy.const import (
     CHECKUP_SCHEDULE_EVERY_CYCLE,
     CHECKUP_SCHEDULE_WEEKLY,
+    CONF_KEY_APPLIANCE_TYPE,
     CONF_KEY_CHECKUP_ENABLED,
     CONF_KEY_CHECKUP_SCHEDULE,
+    CONF_KEY_CLOUD_APPLIANCE,
     CONF_KEY_DEVICE_MODEL,
     CONF_KEY_DISHWASHER_BUZZER,
     CONF_KEY_DISHWASHER_REMEMBER_LAST_CYCLE,
@@ -538,12 +548,17 @@ _MOCK_APPLIANCE = CloudApplianceData(
 )
 
 
+def _cloud_match(appliance: CloudApplianceData) -> CloudFetchResult:
+    """Wrap a single CloudApplianceData into a matched CloudFetchResult."""
+    return CloudFetchResult(matched=appliance, candidates=[appliance])
+
+
 @pytest.fixture(name="mock_cloud_success")
 def _mock_cloud_success_fixture():
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=_MOCK_APPLIANCE,
+        return_value=_cloud_match(_MOCK_APPLIANCE),
     ):
         yield
 
@@ -553,7 +568,7 @@ def _mock_cloud_error_fixture():
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        side_effect=SimplyFiCloudError("bad credentials"),
+        side_effect=SimplyFiAuthError("bad credentials"),
     ):
         yield
 
@@ -1014,7 +1029,7 @@ async def test_tumble_dryer_full_control_skips_checkup_schedule(
         patch(
             "custom_components.candy.config_flow.fetch_appliance_data",
             new_callable=AsyncMock,
-            return_value=dryer_appliance,
+            return_value=_cloud_match(dryer_appliance),
         ),
     ):
         result = await hass.config_entries.flow.async_init(
@@ -1072,7 +1087,7 @@ async def test_tumble_dryer_unsupported_interface_reverts_to_read_only(
         patch(
             "custom_components.candy.config_flow.fetch_appliance_data",
             new_callable=AsyncMock,
-            return_value=dryer_appliance,
+            return_value=_cloud_match(dryer_appliance),
         ),
     ):
         result = await hass.config_entries.flow.async_init(
@@ -1526,7 +1541,7 @@ async def test_full_control_cloud_detects_washer_dryer_from_appliance_type(
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=appliance_wd,
+        return_value=_cloud_match(appliance_wd),
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -1590,7 +1605,7 @@ async def test_full_control_cloud_does_not_set_washer_dryer_when_appliance_type_
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=appliance_washer,
+        return_value=_cloud_match(appliance_washer),
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -1654,7 +1669,7 @@ async def test_full_control_cloud_detects_washer_dryer_from_hardware_parameters_
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=appliance_untyped,
+        return_value=_cloud_match(appliance_untyped),
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -2010,7 +2025,7 @@ async def test_cloud_step_unexpected_exception(
 
     assert result["type"] == data_entry_flow.FlowResultType.FORM
     assert result["step_id"] == "cloud"
-    assert result["errors"] == {"base": "cloud_auth"}
+    assert result["errors"] == {"base": "cloud_error"}
 
 
 async def test_full_control_flow_with_checkup_schedule(
@@ -2130,7 +2145,7 @@ async def test_full_control_dualtech_skips_counter_types_when_maintenance_enable
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=dualtech_appliance,
+        return_value=_cloud_match(dualtech_appliance),
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -2393,7 +2408,7 @@ async def test_options_flow_update_cloud_data_exceptions_and_washer_dryer(hass):
         )
     assert result["type"] == data_entry_flow.FlowResultType.FORM
     assert result["step_id"] == "update_cloud_data"
-    assert result["errors"] == {"base": "cloud_auth"}
+    assert result["errors"] == {"base": "cloud_error"}
 
     # 2. appliance_type == 'washer_dryer' and malformed programs (lines 649, 652-654)
     wd_appliance = CloudApplianceData(
@@ -2411,7 +2426,7 @@ async def test_options_flow_update_cloud_data_exceptions_and_washer_dryer(hass):
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=wd_appliance,
+        return_value=_cloud_match(wd_appliance),
     ):
         result = await hass.config_entries.options.async_configure(
             result["flow_id"],
@@ -2456,7 +2471,7 @@ async def test_options_flow_update_cloud_data_exceptions_and_washer_dryer(hass):
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=wd_appliance_dry,
+        return_value=_cloud_match(wd_appliance_dry),
     ):
         result = await hass.config_entries.options.async_configure(
             result["flow_id"],
@@ -2502,7 +2517,7 @@ async def test_config_flow_cloud_washer_dryer_and_malformed_programs(
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=appliance,
+        return_value=_cloud_match(appliance),
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -2565,7 +2580,7 @@ async def test_config_flow_dryer_advances_to_checkup_when_supported(
         patch(
             "custom_components.candy.config_flow.fetch_appliance_data",
             new_callable=AsyncMock,
-            return_value=dryer_appliance,
+            return_value=_cloud_match(dryer_appliance),
         ),
         patch(
             "custom_components.candy.config_flow.supports_scheduled_checkup",
@@ -2612,7 +2627,7 @@ async def test_config_flow_dualtech_maintenance_without_checkup(
         patch(
             "custom_components.candy.config_flow.fetch_appliance_data",
             new_callable=AsyncMock,
-            return_value=dualtech_appliance,
+            return_value=_cloud_match(dualtech_appliance),
         ),
         patch(
             "custom_components.candy.config_flow.supports_scheduled_checkup",
@@ -2651,7 +2666,7 @@ async def test_config_flow_maintenance_baselines_advance_to_checkup(
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=_MOCK_APPLIANCE,
+        return_value=_cloud_match(_MOCK_APPLIANCE),
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -3387,7 +3402,7 @@ async def test_config_flow_legacy_dishwasher_skips_settings(
         patch(
             "custom_components.candy.config_flow.fetch_appliance_data",
             new_callable=AsyncMock,
-            return_value=appliance,
+            return_value=_cloud_match(appliance),
         ),
     ):
         result = await hass.config_entries.flow.async_init(
@@ -3548,7 +3563,7 @@ async def test_reconfigure_flow_washing_machine_and_encryption_key(hass) -> None
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=cloud_data,
+        return_value=_cloud_match(cloud_data),
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN,
@@ -3609,7 +3624,7 @@ async def test_reconfigure_flow_tumble_dryer(hass) -> None:
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=cloud_data,
+        return_value=_cloud_match(cloud_data),
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN,
@@ -3673,7 +3688,7 @@ async def test_options_flow_update_cloud_data_dryer_and_encryption_and_malformed
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=cloud_data,
+        return_value=_cloud_match(cloud_data),
     ):
         result = await hass.config_entries.options.async_configure(
             result["flow_id"],
@@ -3718,7 +3733,7 @@ async def test_options_flow_update_cloud_data_dishwasher_default_programs_fallba
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=cloud_data,
+        return_value=_cloud_match(cloud_data),
     ):
         result = await hass.config_entries.options.async_configure(
             result["flow_id"],
@@ -3763,7 +3778,7 @@ async def test_options_flow_update_cloud_data_malformed_programs_parse_error(
     with patch(
         "custom_components.candy.config_flow.fetch_appliance_data",
         new_callable=AsyncMock,
-        return_value=cloud_data,
+        return_value=_cloud_match(cloud_data),
     ):
         result = await hass.config_entries.options.async_configure(
             result["flow_id"],
@@ -3799,7 +3814,7 @@ async def test_config_flow_cloud_step_tumble_dryer_and_encryption_key(
         patch(
             "custom_components.candy.config_flow.fetch_appliance_data",
             new_callable=AsyncMock,
-            return_value=cloud_data,
+            return_value=_cloud_match(cloud_data),
         ),
     ):
         result = await hass.config_entries.flow.async_init(
@@ -3845,7 +3860,7 @@ async def test_config_flow_cloud_step_washing_machine_with_encryption_and_malfor
         patch(
             "custom_components.candy.config_flow.fetch_appliance_data",
             new_callable=AsyncMock,
-            return_value=cloud_data,
+            return_value=_cloud_match(cloud_data),
         ),
     ):
         result = await hass.config_entries.flow.async_init(
@@ -3900,3 +3915,270 @@ async def test_axi_bi_led_dishwasher_skips_maintenance_in_onboarding_and_options
     selector_opts = opts_res["data_schema"].schema["next_step"].config["options"]
     assert "dishwasher_settings" in selector_opts
     assert "maintenance_settings" not in selector_opts
+
+
+# ---------------------------------------------------------------------------
+# Multi-appliance cloud picker and error differentiation (#51)
+# ---------------------------------------------------------------------------
+
+
+def _make_cloud_appliance(
+    model: str, mac: str, appliance_type: str = "washer"
+) -> CloudApplianceData:
+    return CloudApplianceData(
+        mac_address=mac,
+        encryption_key="cloud-key",
+        appliance_model=model,
+        serial_number=f"SN-{model}",
+        purchase_date="2024-01-01",
+        programs=[{"program": {"id": "p1", "name": "RESISTANT_COTTONS"}}],
+        interface_type="RAPIDO_4DIG_STM_NEL",
+        downloadable_programs=[{"id": "dl-1"}],
+        brand="candy",
+        appliance_type=appliance_type,
+    )
+
+
+async def test_config_flow_multi_appliance_picker(
+    hass, no_discovery, detect_no_encryption
+):
+    """When multiple compatible appliances exist, initial setup shows cloud_appliance picker."""
+    wm1 = _make_cloud_appliance("RO41274DWMSE/1-S", "AA:BB:CC:DD:EE:01")
+    wm2 = _make_cloud_appliance("RO1484DWMCE/1-S", "AA:BB:CC:DD:EE:02")
+
+    with patch(
+        "custom_components.candy.config_flow.fetch_appliance_data",
+        new_callable=AsyncMock,
+        return_value=CloudFetchResult(matched=None, candidates=[wm1, wm2]),
+    ) as mock_fetch:
+        result = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": config_entries.SOURCE_USER}
+        )
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], user_input={CONF_IP_ADDRESS: "192.168.0.66"}
+        )
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], user_input={CONF_KEY_MODE: MODE_FULL_CONTROL}
+        )
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            user_input={"email": "user@example.com", "password": "secret"},
+        )
+
+    assert result["type"] == data_entry_flow.FlowResultType.FORM
+    assert result["step_id"] == "cloud_appliance"
+    assert mock_fetch.call_args.kwargs["expected_types"] == frozenset(
+        {"washer", "washer_dryer"}
+    )
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_KEY_CLOUD_APPLIANCE: "1"}
+    )
+    assert result["type"] == data_entry_flow.FlowResultType.FORM
+    assert result["step_id"] == "language"
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_KEY_PROGRAM_LANGUAGE: "en"}
+    )
+    assert result["step_id"] == "maintenance"
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_KEY_MAINTENANCE_ENABLED: False}
+    )
+    assert result["step_id"] == "checkup"
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_KEY_CHECKUP_ENABLED: False}
+    )
+    assert result["type"] == data_entry_flow.FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_KEY_DEVICE_MODEL] == "RO1484DWMCE/1-S"
+    assert result["data"][CONF_KEY_APPLIANCE_TYPE] == "washer"
+
+
+async def test_options_flow_multi_appliance_picker(hass):
+    """Options flow update_cloud_data shows cloud_appliance picker when multiple match."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="opts-multi-wm",
+        data={
+            CONF_IP_ADDRESS: "192.168.0.66",
+            CONF_KEY_USE_ENCRYPTION: False,
+            CONF_KEY_MODE: MODE_FULL_CONTROL,
+            CONF_KEY_IS_WASHING_MACHINE: True,
+        },
+    )
+    entry.add_to_hass(hass)
+
+    wm1 = _make_cloud_appliance("WM-ONE", "AA:BB:CC:DD:EE:01")
+    wm2 = _make_cloud_appliance("WM-TWO", "AA:BB:CC:DD:EE:02")
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], user_input={"next_step": "update_cloud_data"}
+    )
+    assert result["step_id"] == "update_cloud_data"
+
+    with patch(
+        "custom_components.candy.config_flow.fetch_appliance_data",
+        new_callable=AsyncMock,
+        return_value=CloudFetchResult(matched=None, candidates=[wm1, wm2]),
+    ):
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"],
+            user_input={"email": "user@example.com", "password": "secret"},
+        )
+
+    assert result["type"] == data_entry_flow.FlowResultType.FORM
+    assert result["step_id"] == "cloud_appliance"
+
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], user_input={CONF_KEY_CLOUD_APPLIANCE: "1"}
+    )
+    assert result["step_id"] == "language"
+
+    with patch.object(hass.config_entries, "async_reload", new_callable=AsyncMock):
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"], user_input={CONF_KEY_PROGRAM_LANGUAGE: "it"}
+        )
+
+    assert result["type"] == data_entry_flow.FlowResultType.CREATE_ENTRY
+    assert entry.data[CONF_KEY_DEVICE_MODEL] == "WM-TWO"
+    assert entry.data[CONF_KEY_MODE] == MODE_FULL_CONTROL
+
+
+async def test_reconfigure_flow_multi_appliance_picker(hass):
+    """Reconfigure flow shows cloud_appliance picker when multiple compatible appliances exist."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="reconf-multi-wm",
+        data={
+            CONF_IP_ADDRESS: "192.168.0.66",
+            CONF_KEY_USE_ENCRYPTION: False,
+            CONF_KEY_MODE: MODE_READ_ONLY,
+            CONF_KEY_IS_WASHING_MACHINE: True,
+        },
+    )
+    entry.add_to_hass(hass)
+
+    wm1 = _make_cloud_appliance("WM-ONE", "AA:BB:CC:DD:EE:01")
+    wm2 = _make_cloud_appliance("WM-TWO", "AA:BB:CC:DD:EE:02")
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={
+            "source": config_entries.SOURCE_RECONFIGURE,
+            "entry_id": entry.entry_id,
+        },
+    )
+    assert result["step_id"] == "reconfigure"
+
+    with patch(
+        "custom_components.candy.config_flow.fetch_appliance_data",
+        new_callable=AsyncMock,
+        return_value=CloudFetchResult(matched=None, candidates=[wm1, wm2]),
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            user_input={"email": "user@example.com", "password": "secret"},
+        )
+
+    assert result["type"] == data_entry_flow.FlowResultType.FORM
+    assert result["step_id"] == "cloud_appliance"
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input={CONF_KEY_CLOUD_APPLIANCE: "0"}
+    )
+    assert result["step_id"] == "language"
+
+    with patch.object(hass.config_entries, "async_reload", new_callable=AsyncMock):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], user_input={CONF_KEY_PROGRAM_LANGUAGE: "en"}
+        )
+
+    assert result["type"] == data_entry_flow.FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data[CONF_KEY_DEVICE_MODEL] == "WM-ONE"
+    assert entry.data[CONF_KEY_MODE] == MODE_FULL_CONTROL
+
+
+@pytest.mark.parametrize(
+    ("exc", "expected_error"),
+    [
+        (SimplyFiAuthError("bad creds"), "cloud_auth"),
+        (SimplyFiNoApplianceError("none"), "cloud_no_appliance"),
+        (SimplyFiCloudError("HTTP 500"), "cloud_error"),
+    ],
+)
+async def test_cloud_error_mapping_in_config_and_options_flows(
+    hass, no_discovery, detect_no_encryption, exc, expected_error
+):
+    """Auth, no-appliance, and generic cloud errors map to distinct error keys."""
+    with patch(
+        "custom_components.candy.config_flow.fetch_appliance_data",
+        new_callable=AsyncMock,
+        side_effect=exc,
+    ):
+        res = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": config_entries.SOURCE_USER}
+        )
+        res = await hass.config_entries.flow.async_configure(
+            res["flow_id"], user_input={CONF_IP_ADDRESS: "192.168.0.66"}
+        )
+        res = await hass.config_entries.flow.async_configure(
+            res["flow_id"], user_input={CONF_KEY_MODE: MODE_FULL_CONTROL}
+        )
+        res = await hass.config_entries.flow.async_configure(
+            res["flow_id"],
+            user_input={"email": "user@example.com", "password": "secret"},
+        )
+    assert res["step_id"] == "cloud"
+    assert res["errors"] == {"base": expected_error}
+
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=f"opts-err-{expected_error}",
+        data={
+            CONF_IP_ADDRESS: "192.168.0.66",
+            CONF_KEY_USE_ENCRYPTION: False,
+            CONF_KEY_MODE: MODE_FULL_CONTROL,
+            CONF_KEY_IS_WASHING_MACHINE: True,
+        },
+    )
+    entry.add_to_hass(hass)
+    opt = await hass.config_entries.options.async_init(entry.entry_id)
+    opt = await hass.config_entries.options.async_configure(
+        opt["flow_id"], user_input={"next_step": "update_cloud_data"}
+    )
+    with patch(
+        "custom_components.candy.config_flow.fetch_appliance_data",
+        new_callable=AsyncMock,
+        side_effect=exc,
+    ):
+        opt = await hass.config_entries.options.async_configure(
+            opt["flow_id"],
+            user_input={"email": "user@example.com", "password": "secret"},
+        )
+    assert opt["step_id"] == "update_cloud_data"
+    assert opt["errors"] == {"base": expected_error}
+
+
+def test_cloud_appliance_translations_complete_and_preserve_dishwasher_settings():
+    """Verify all translation files have cloud_appliance/errors and keep dishwasher_settings."""
+    base = Path("custom_components/candy")
+    for path in [base / "strings.json", base / "translations" / "en.json"]:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert "dishwasher_settings" in data["config"]["step"]
+        assert "cloud_appliance" in data["config"]["step"]
+        assert "cloud_appliance" in data["options"]["step"]
+        assert "cloud_error" in data["options"]["error"]
+        assert "cloud_no_appliance" in data["options"]["error"]
+        fix_flow = data["issues"]["dishwasher_full_control_required"]["fix_flow"]
+        assert "cloud_appliance" in fix_flow["step"]
+        assert "cloud_error" in fix_flow["error"]
+        assert "cloud_no_appliance" in fix_flow["error"]
+
+    for lang in ("ca", "en", "es", "fr", "it", "pt", "ru", "ua"):
+        data = json.loads(
+            (base / "translations" / f"{lang}.json").read_text(encoding="utf-8")
+        )
+        assert "cloud_appliance" in data["config"]["step"], lang
+        assert "cloud_error" in data["config"]["error"], lang
+        assert "cloud_no_appliance" in data["config"]["error"], lang

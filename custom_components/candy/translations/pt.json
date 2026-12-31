@@ -6,7 +6,9 @@
     "error": {
       "unknown": "Erro inesperado",
       "detect_encryption": "Falha ao detectar criptografia, verifique os logs.",
-      "cloud_auth": "Não foi possível conectar ao cloud Simply-Fi. Verifique suas credenciais e tente novamente."
+      "cloud_auth": "Não foi possível conectar ao cloud Simply-Fi. Verifique suas credenciais e tente novamente.",
+      "cloud_no_appliance": "Credenciais aceites, mas não foi encontrado nenhum eletrodoméstico compatível na sua conta Simply-Fi.",
+      "cloud_error": "Credenciais aceites, mas a transferência dos dados do Simply-Fi falhou. Consulte os registos para mais detalhes."
     },
     "step": {
       "user": {
@@ -47,6 +49,13 @@
         "description": "Escolha o idioma para os nomes dos programas e mensagens do aparelho (lembretes, erros e resultados de verificação). Pode ser diferente do idioma do Home Assistant.",
         "data": {
           "program_language": "Idioma"
+        }
+      },
+      "cloud_appliance": {
+        "title": "Selecione o seu eletrodoméstico",
+        "description": "Existem vários eletrodomésticos compatíveis registados na sua conta Simply-Fi. Escolha o que corresponde ao dispositivo em {ip_address}.",
+        "data": {
+          "cloud_appliance": "Eletrodoméstico"
         }
       }
     }
