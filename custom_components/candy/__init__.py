@@ -208,6 +208,10 @@ def _make_off_status(
             off_status.spin_speed = 0
             off_status.remaining_minutes = 0
             off_status.remote_control = False
+            off_status.fill_percent = None
+            off_status.delay_value = None
+            off_status.soil_level = None
+            off_status.dry_target = None
     return off_status
 
 

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import copy
-from dataclasses import replace
+from dataclasses import asdict, replace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import aiohttp
@@ -55,6 +55,7 @@ from custom_components.candy.client.model import (
     OvenState,
     OvenStatus,
     TumbleDryerStatus,
+    WasherDryerDryTarget,
     WashingMachineStatistics,
     WashingMachineStatus,
     WashProgramState,
@@ -3803,18 +3804,46 @@ async def test_stats_refresh_listener_wakeup_and_finished(
 
 
 def test_make_off_status_washing_machine_forgets_last_program():
+    cleared = {
+        "program_state": WashProgramState.STOPPED,
+        "program": 0,
+        "program_code": None,
+        "recipe_id": None,
+        "temp": 0,
+        "spin_speed": 0,
+        "remaining_minutes": 0,
+        "remote_control": False,
+        "fill_percent": None,
+        "delay_value": None,
+        "soil_level": None,
+        "dry_target": None,
+    }
     status = replace(
         _offline_washing_machine(),
-        machine_state=MachineState.FINISHED1,
+        machine_state=MachineState.DELAYED_START_PROGRAMMED,
+        program_state=WashProgramState.WASH,
         program=2,
         program_code=135,
+        recipe_id="D_33",
         temp=40,
         spin_speed=1000,
+        remaining_minutes=75,
+        remote_control=True,
+        fill_percent=50,
+        delay_value=120,
+        soil_level=3,
+        dry_target=WasherDryerDryTarget.CUPBOARD_DRY,
+        dis_test_res=CheckUpResult.OK,
+        detergent_cycles_remaining=12,
+        softener_cycles_remaining=8,
+        water_hardness=2,
     )
+    before = asdict(status)
+    # Every cleared field has to start with a value that isn't the cleared one
+    assert all(before[name] != value for name, value in cleared.items())
 
     result = _make_off_status(status)
 
-    assert result.machine_state == MachineState.OFF
-    assert (result.program, result.program_code) == (0, None)
-    assert (result.temp, result.spin_speed) == (0, 0)
-    assert status.program == 2
+    # Everything else is kept, such as the auto-dose counters and the last check-up
+    assert asdict(result) == {**before, **cleared, "machine_state": MachineState.OFF}
+    assert asdict(status) == before
