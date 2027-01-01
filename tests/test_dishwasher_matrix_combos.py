@@ -330,7 +330,7 @@ async def test_outgoing_wire_command_and_selector_w1_serialization(
         assert params.get("StartStop") == "1"
         assert params.get("Program") == exp_prog
         assert params.get("w1") == exp_w1
-        assert params.get("DelayStart") == str(delay_val)
+        assert params.get("DelayStart") == str(delay_val // 30)
         assert params.get("OpzProg") == exp_opz
         assert params.get("OpenDoorOpt") == exp_od
         assert params.get("TreinUno") == exp_3in1

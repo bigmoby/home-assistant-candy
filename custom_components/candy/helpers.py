@@ -113,7 +113,12 @@ def command_settling_delay(interface_type: str | None) -> int:
     """Return the post-command settling delay in seconds for the interface type."""
     if not interface_type:
         return 5
-    if is_dualtech(interface_type) or is_dualtech_dryer(interface_type):
+    if (
+        is_dualtech(interface_type)
+        or is_dualtech_dryer(interface_type)
+        or is_modern_dishwasher(interface_type)
+        or is_legacy_dishwasher(interface_type)
+    ):
         return 15
     return 5
 

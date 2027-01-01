@@ -15,6 +15,7 @@ from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
 )
 
+from .client import is_modern_dishwasher
 from .client.model import DishwasherStatus, TumbleDryerStatus, WashingMachineStatus
 from .const import (
     CONF_KEY_INTERFACE_TYPE,
@@ -53,16 +54,19 @@ async def async_setup_entry(
     coordinator = hass.data[DOMAIN][config_id][DATA_KEY_COORDINATOR]
 
     if isinstance(coordinator.data, DishwasherStatus):
-        async_add_entities(
-            [
-                DishwasherSaltEmptyBinarySensor(coordinator, config_entry),
-                DishwasherRinseAidEmptyBinarySensor(coordinator, config_entry),
-                DishwasherDoorBinarySensor(coordinator, config_entry),
-                DishwasherRemoteControlBinarySensor(coordinator, config_entry),
-                DishwasherAutoCleanBinarySensor(coordinator, config_entry),
-                DishwasherRememberLastCycleBinarySensor(coordinator, config_entry),
-            ]
-        )
+        dw_binary_sensors: list[BinarySensorEntity] = [
+            DishwasherSaltEmptyBinarySensor(coordinator, config_entry),
+            DishwasherRinseAidEmptyBinarySensor(coordinator, config_entry),
+            DishwasherDoorBinarySensor(coordinator, config_entry),
+            DishwasherRemoteControlBinarySensor(coordinator, config_entry),
+            DishwasherAutoCleanBinarySensor(coordinator, config_entry),
+        ]
+        interface_type = config_entry.data.get(CONF_KEY_INTERFACE_TYPE, "")
+        if is_modern_dishwasher(interface_type):
+            dw_binary_sensors.append(
+                DishwasherRememberLastCycleBinarySensor(coordinator, config_entry)
+            )
+        async_add_entities(dw_binary_sensors)
         return
 
     if isinstance(coordinator.data, WashingMachineStatus):

@@ -333,6 +333,13 @@ def test_supports_scheduled_checkup(
         ("RAPIDO_4DIG_STM_NEL", 5),
         ("BIANCA_TOUCH", 5),
         ("SMART_PRO", 5),
+        ("BRAVA_BI_DIGIT_OD", 15),
+        ("DW_WIFI_BI", 15),
+        ("AXI_BI_LED", 15),
+        ("AXI_FS_SMOOTH_OD", 15),
+        ("NAUTILUS_BI_DIGIT_NEL", 15),
+        ("DishwasherInterfaceTypeFSTouch", 15),
+        ("DW_NFC_DIGIT_FS", 15),
     ],
 )
 def test_command_settling_delay(interface_type: str | None, expected: int) -> None:
@@ -477,12 +484,14 @@ def test_dishwasher_program_description_resolution_fallbacks() -> None:
 
 
 def test_supports_dishwasher_statistics() -> None:
-    """Verify supports_dishwasher_statistics excludes legacy and AXI_BI_LED models."""
+    """Verify supports_dishwasher_statistics excludes legacy, unknown, and unsupported models."""
     assert supports_dishwasher_statistics("AXI_BI_LED") is False
     assert supports_dishwasher_statistics("axi_bi_led") is False
+    assert supports_dishwasher_statistics("NAUTILUS_BI_DIGIT_NEL") is False
+    assert supports_dishwasher_statistics("nautilus_bi_digit_nel") is False
     assert supports_dishwasher_statistics("DishwasherInterfaceTypeBuiltIn") is False
     assert supports_dishwasher_statistics("DishwasherInterfaceTypeFSTouch") is False
     assert supports_dishwasher_statistics("BRAVA_BI_DIGIT_OD") is True
     assert supports_dishwasher_statistics("AXI_FS_SMOOTH_OD") is True
-    assert supports_dishwasher_statistics(None) is True
-    assert supports_dishwasher_statistics("") is True
+    assert supports_dishwasher_statistics(None) is False
+    assert supports_dishwasher_statistics("") is False

@@ -290,6 +290,7 @@ class CandyClient:
 
         # 2. Statistics counters (/http-getStatistics.json)
         is_dw = "statusDWash" in telemetry
+        is_unknown_dw = is_dw and not self.interface_type
         is_legacy_dw = is_dw and is_legacy_dishwasher(self.interface_type)
         is_unsupported_dw = is_dw and not supports_dishwasher_statistics(
             self.interface_type
@@ -308,7 +309,11 @@ class CandyClient:
                     "error": f"Error fetching statistics: {err!r}"
                 }
         else:
-            if is_legacy_dw:
+            if is_unknown_dw:
+                status_msg = (
+                    "Statistics counters skipped: dishwasher interface type is unknown"
+                )
+            elif is_legacy_dw:
                 status_msg = "Statistics counters not supported for legacy dishwashers"
             elif is_unsupported_dw:
                 status_msg = (

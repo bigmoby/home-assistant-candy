@@ -22,6 +22,7 @@ from custom_components.candy.binary_sensor import (
     DishwasherSaltEmptyBinarySensor,
 )
 from custom_components.candy.const import (
+    CONF_KEY_INTERFACE_TYPE,
     UNIQUE_ID_DISHWASHER_DOOR,
     UNIQUE_ID_DISHWASHER_MAINT_CLEAN,
     UNIQUE_ID_DISHWASHER_REMEMBER_LAST_CYCLE,
@@ -55,7 +56,12 @@ async def test_dishwasher_binary_sensors_normal(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
 ) -> None:
     """Test binary sensors in normal ready state (no errors, door shut, remote on)."""
-    entry = await init_integration(hass, aioclient_mock, load_fixture(_READY))
+    entry = await init_integration(
+        hass,
+        aioclient_mock,
+        load_fixture(_READY),
+        extra_config_data={CONF_KEY_INTERFACE_TYPE: "BRAVA_BI_DIGIT_OD"},
+    )
 
     salt_id = _entity_id(hass, entry, "binary_sensor", UNIQUE_ID_DISHWASHER_SALT_EMPTY)
     rinse_id = _entity_id(
@@ -109,7 +115,12 @@ async def test_dishwasher_binary_sensors_alerts(
         r8="1",
         r9="H_CLEAN_REQUIRED",
     )
-    entry = await init_integration(hass, aioclient_mock, payload)
+    entry = await init_integration(
+        hass,
+        aioclient_mock,
+        payload,
+        extra_config_data={CONF_KEY_INTERFACE_TYPE: "BRAVA_BI_DIGIT_OD"},
+    )
 
     salt_id = _entity_id(hass, entry, "binary_sensor", UNIQUE_ID_DISHWASHER_SALT_EMPTY)
     rinse_id = _entity_id(
@@ -138,7 +149,12 @@ async def test_dishwasher_binary_sensors_diagnostic_category(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
 ) -> None:
     """Verify diagnostic consumable sensors have DIAGNOSTIC entity category."""
-    entry = await init_integration(hass, aioclient_mock, load_fixture(_READY))
+    entry = await init_integration(
+        hass,
+        aioclient_mock,
+        load_fixture(_READY),
+        extra_config_data={CONF_KEY_INTERFACE_TYPE: "BRAVA_BI_DIGIT_OD"},
+    )
     registry = er.async_get(hass)
 
     salt_id = _entity_id(hass, entry, "binary_sensor", UNIQUE_ID_DISHWASHER_SALT_EMPTY)

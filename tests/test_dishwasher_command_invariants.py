@@ -248,8 +248,13 @@ async def test_water_hardness_routing_and_bounds_validation(
 
 def test_command_builder_interface_type_classification() -> None:
     """Verify interface family classification predicates."""
-    # Modern Brava / AXI
-    for iface in ("BRAVA_BI_DIGIT_OD", "DW_WIFI_FS", "AXI_FS_SMOOTH_OD"):
+    # Modern Brava / AXI / Nautilus
+    for iface in (
+        "BRAVA_BI_DIGIT_OD",
+        "DW_WIFI_FS",
+        "AXI_FS_SMOOTH_OD",
+        "NAUTILUS_BI_DIGIT_NEL",
+    ):
         assert is_modern_dishwasher(iface) is True
         assert is_legacy_dishwasher(iface) is False
         assert isinstance(

@@ -844,6 +844,10 @@
           "entry_not_found": "La voce di integrazione della lavastoviglie non è più presente."
         }
       }
+    },
+    "dishwasher_stats_disabled": {
+      "title": "Statistiche ed entità di manutenzione della lavastoviglie rimosse ({entry_title})",
+      "description": "Poiché {entry_title} è configurata in modalità Solo Lettura senza un tipo di interfaccia hardware noto, il polling delle statistiche, i promemoria di manutenzione basati sui cicli e i sensori `r8` specifici del modello (`lifetime_cycles` e `remember_last_cycle`) sono stati disabilitati e rimossi per prevenire blocchi del modulo Wi-Fi sulle lavastoviglie interessate.\n\nLa configurazione di manutenzione esistente è stata preservata. Passa alla modalità Controllo Completo dal menu Configura dell'integrazione per rilevare l'interfaccia della lavastoviglie e riattivare le funzionalità supportate."
     }
   }
 }

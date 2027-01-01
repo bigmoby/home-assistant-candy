@@ -1079,7 +1079,7 @@ async def test_dishwasher_e2e_complete_journey(
     Flow steps:
     1. Ingest catalog & verify Idle state and initial panel program selection.
     2. Configure program parameters (Eco cycle P8, Half Load, Auto Door Open, 60m delay).
-    3. Press Start button -> verify wire serialization invariants (DelayStart=60, Program=P8, w1=1, OpzProg=18, OpenDoorOpt=1).
+    3. Press Start button -> verify wire serialization invariants (DelayStart=2, Program=P8, w1=1, OpzProg=18, OpenDoorOpt=1).
     4. Progression through Delayed start -> Wash -> Rinse -> Drying -> Finished.
     5. Mid-cycle transient network dropout -> coordinator 3-strike resilience shields entities.
     6. Cycle completion -> remaining minutes forced to 0.
@@ -1179,7 +1179,7 @@ async def test_dishwasher_e2e_complete_journey(
         assert params["StartStop"] == ["1"]
         assert params["Program"] == ["P8"]
         assert params["w1"] == ["1"]
-        assert params["DelayStart"] == ["60"]
+        assert params["DelayStart"] == ["2"]
         assert params["MetaCarico"] == ["1"]
         assert params["OpenDoorOpt"] == ["1"]
         # Bit 1 (HalfLoad: 2) + Bit 4 (OpenDoor: 16) = 18

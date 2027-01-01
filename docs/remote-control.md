@@ -116,7 +116,7 @@ Washer-dryers combine standard washing controls with dedicated drying management
 - **Live Diagnostic Sensors:** Real-time hardware settings are exposed as diagnostic entities on your device page:
   - `sensor.<device>_dishwasher_water_hardness`: Current hardware hardness register (`r7`).
   - `sensor.<device>_dishwasher_buzzer`: End-of-cycle acoustic chime status (`r6`).
-  - `binary_sensor.<device>_dishwasher_remember_last_cycle`: Last cycle memory status (`r8`).
+  - `binary_sensor.<device>_dishwasher_remember_last_cycle`: Last cycle memory status (`r8`). *(Requires a known modern interface type from Full Control mode.)*
 - **Delay Start:** Program start delays in minutes or hours to run dishes during cheaper off-peak electricity hours.
 - **Door Safety & Interlocks:** Cycles are safely locked out whenever the door is open or the physical knob is turned away from the Wi-Fi position.
 
@@ -153,6 +153,9 @@ Dishwashers combine real-time consumable monitoring with periodic tub care, soft
 - **Filter Cleaning Reminder:** Cycle-based countdown reminding you to inspect and clean the debris filter (calibrated to the 30-cycle vendor recommendation).
 - **Limescale Cleaning Reminder:** Descaling reminder scaled dynamically according to your configured water hardness and display family.
 - **Electronic Self Check-up:** Tap the **Check-up** button to run an on-demand hardware diagnostic self-test verifying inlet valves, heating elements, and wash/drain circulation pumps. Unlike washing machines, dishwashers execute checkups on demand and do not have an automated scheduled countdown.
+
+> [!NOTE]
+> **Read-Only Mode Limitation:** Statistics (`total_cycles`), cycle-based maintenance reminders (filter, limescale, full check-up), and model-specific `r8` sensors (`lifetime_cycles` and `remember_last_cycle`) require a known hardware interface type obtained in **Full Control** mode. In **Read-Only** mode they are disabled (and any previously created entities are removed with a Repairs notice) to prevent Wi-Fi module lockups on affected hardware. Live consumable alerts (salt, rinse aid, and tub clean warning) remain available in Read-Only mode.
 
 ---
 
