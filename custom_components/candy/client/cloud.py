@@ -46,8 +46,44 @@ class CloudApplianceData:
     appliance_type: str
 
 
+@dataclasses.dataclass
+class CloudFetchResult:
+    """Result of fetching and resolving Simply-Fi cloud appliances.
+
+    When a single appliance can be determined, `matched` is populated.
+    When multiple compatible appliances exist, `matched` is None and
+    `candidates` contains the validated options for user selection.
+    """
+
+    matched: CloudApplianceData | None
+    candidates: list[CloudApplianceData]
+
+
 class SimplyFiCloudError(Exception):
     """Raised when cloud auth or appliance fetch fails."""
+
+
+class SimplyFiAuthError(SimplyFiCloudError):
+    """Raised when Simply-Fi rejected the user's credentials."""
+
+
+class SimplyFiNoApplianceError(SimplyFiCloudError):
+    """Raised when auth succeeded but no compatible usable appliance was found."""
+
+
+def format_appliance_label(appliance: CloudApplianceData) -> str:
+    """Format a human-readable label for an appliance picker option."""
+    parts = [
+        p
+        for p in (
+            appliance.brand.strip().title(),
+            appliance.appliance_model.strip(),
+        )
+        if p
+    ]
+    label = " ".join(parts) or "Unknown appliance"
+    identifier = appliance.mac_address.strip() or appliance.serial_number.strip()
+    return f"{label} ({identifier})" if identifier else label
 
 
 async def fetch_appliance_data(
@@ -55,20 +91,36 @@ async def fetch_appliance_data(
     email: str,
     password: str,
     device_ip: str,
-) -> CloudApplianceData:
-    """Authenticate against Simply-Fi cloud and return appliance data for the given device IP.
+    *,
+    expected_types: frozenset[str] = frozenset(),
+    known_mac: str = "",
+    known_serial: str = "",
+) -> CloudFetchResult:
+    """Authenticate against Simply-Fi cloud and resolve appliance data.
 
     Credentials are used only for this call and must not be stored by the caller.
-    Raises SimplyFiCloudError on any failure.
+    Raises SimplyFiAuthError on rejected credentials, SimplyFiNoApplianceError
+    when no compatible appliance is found, or SimplyFiCloudError on other failures.
     """
     tokens = await _authenticate(session, email, password)
     appliances = await _fetch_appliances(session, tokens)
-    downloadable_programs = await _fetch_downloadable_programs(session, tokens)
-    dw_downloadable_programs = await _fetch_dishwasher_downloadable_programs(
-        session, tokens
+    is_dw_only = expected_types == frozenset({"dishwasher"})
+    downloadable_programs = (
+        [] if is_dw_only else await _fetch_downloadable_programs(session, tokens)
     )
-    return _match_appliance(
-        appliances, device_ip, downloadable_programs, dw_downloadable_programs
+    dw_downloadable_programs = (
+        await _fetch_dishwasher_downloadable_programs(session, tokens)
+        if not expected_types or "dishwasher" in expected_types
+        else []
+    )
+    return _resolve_appliances(
+        appliances,
+        device_ip,
+        downloadable_programs,
+        dw_downloadable_programs,
+        expected_types,
+        known_mac,
+        known_serial,
     )
 
 
@@ -88,6 +140,11 @@ async def _authenticate(
         params={"username": email, "password": password, "code_challenge": challenge},
         headers={"User-Agent": _HON_USER_AGENT},
     ) as resp:
+        if resp.status in (400, 401, 403):
+            text = await resp.text()
+            raise SimplyFiAuthError(
+                f"CIAM authorize failed (HTTP {resp.status}): {text[:200]}"
+            )
         if resp.status != 200:
             text = await resp.text()
             raise SimplyFiCloudError(
@@ -107,6 +164,11 @@ async def _authenticate(
         json={"session_id": session_id, "code_verifier": verifier},
         headers={"User-Agent": _HON_USER_AGENT},
     ) as resp:
+        if resp.status in (400, 401, 403):
+            text = await resp.text()
+            raise SimplyFiAuthError(
+                f"CIAM token exchange failed (HTTP {resp.status}): {text[:200]}"
+            )
         if resp.status != 200:
             text = await resp.text()
             raise SimplyFiCloudError(
@@ -218,63 +280,171 @@ async def _fetch_dishwasher_downloadable_programs(
         return []
 
 
-def _match_appliance(
+def _raw_appliance_type(raw: dict[str, Any]) -> str:
+    """Extract normalized appliance type from a raw Simply-Fi appliance dict."""
+    return (
+        str(raw.get("appliance_type") or raw.get("applianceTypeName") or "")
+        .strip()
+        .lower()
+    )
+
+
+def _build_appliance_data(
+    raw: dict[str, Any],
+    downloadable_programs: list[dict[str, Any]],
+    dw_downloadable_programs: list[dict[str, Any]],
+    allow_empty_programs: bool,
+) -> CloudApplianceData | None:
+    """Convert a raw Simply-Fi appliance dict into CloudApplianceData.
+
+    Returns None when a non-dishwasher appliance has no program data.
+    """
+    app_type = _raw_appliance_type(raw)
+    programs = raw.get("programs") or []
+    is_dishwasher = app_type == "dishwasher"
+
+    if not programs and not (allow_empty_programs or is_dishwasher):
+        _LOGGER.warning(
+            "Skipping Simply-Fi appliance %s (%s): missing programs",
+            raw.get("appliance_model", ""),
+            raw.get("mac_address", ""),
+        )
+        return None
+
+    dl_progs = dw_downloadable_programs if is_dishwasher else downloadable_programs
+
+    return CloudApplianceData(
+        mac_address=str(raw.get("mac_address") or ""),
+        encryption_key=str(raw.get("encryption_key") or ""),
+        appliance_model=str(raw.get("appliance_model") or ""),
+        serial_number=str(raw.get("sixteen_digits_code") or ""),
+        purchase_date=str(raw.get("purchase_date") or ""),
+        programs=programs,
+        interface_type=str(raw.get("interface_type") or ""),
+        downloadable_programs=dl_progs,
+        brand=str(raw.get("brand") or ""),
+        appliance_type=app_type,
+    )
+
+
+def _find_exact_raw_match(
+    raw_candidates: list[dict[str, Any]],
+    device_ip: str,
+    expected_types: frozenset[str],
+    known_mac: str,
+    known_serial: str,
+) -> dict[str, Any] | None:
+    """Attempt deterministic matching by MAC, serial number, or cloud-reported IP."""
+    norm_mac = known_mac.strip().lower()
+    if norm_mac:
+        for raw in raw_candidates:
+            if str(raw.get("mac_address") or "").strip().lower() == norm_mac:
+                return raw
+
+    norm_serial = known_serial.strip()
+    if norm_serial:
+        for raw in raw_candidates:
+            if str(raw.get("sixteen_digits_code") or "").strip() == norm_serial:
+                return raw
+
+    if device_ip:
+        for raw in raw_candidates:
+            status_params = raw.get("current_status_parameters")
+            if (
+                isinstance(status_params, dict)
+                and status_params.get("ip_address") == device_ip
+            ):
+                app_type = _raw_appliance_type(raw)
+                if not expected_types or not app_type or app_type in expected_types:
+                    return raw
+
+    return None
+
+
+def _resolve_appliances(
     appliances: list[dict[str, Any]],
     device_ip: str,
     downloadable_programs: list[dict[str, Any]],
     dw_downloadable_programs: list[dict[str, Any]],
-) -> CloudApplianceData:
-    """Find the appliance that matches device_ip via current_status_parameters.
+    expected_types: frozenset[str],
+    known_mac: str,
+    known_serial: str,
+) -> CloudFetchResult:
+    """Resolve Simply-Fi appliances to a single match or a list of compatible candidates."""
+    raw_candidates = [
+        entry["appliance"]
+        for entry in appliances
+        if isinstance(entry, dict) and isinstance(entry.get("appliance"), dict)
+    ]
 
-    Falls back to the first appliance if only one is registered and IP cannot be matched,
-    since current_status_parameters may not always contain an IP field.
-    """
-    matched = None
-
-    for entry in appliances:
-        appliance = entry.get("appliance", {})
-        status_params = appliance.get("current_status_parameters", {})
-        # WiFi module may expose its local IP in status
-        if status_params.get("ip_address") == device_ip:
-            matched = appliance
-            break
-
-    if matched is None:
-        if len(appliances) == 1:
-            _LOGGER.debug(
-                "Could not match appliance by IP %s; using the only registered appliance",
-                device_ip,
-            )
-            matched = appliances[0].get("appliance", {})
-        else:
-            raise SimplyFiCloudError(
-                f"No Simply-Fi appliance matched device IP {device_ip}. "
-                f"Found {len(appliances)} appliance(s); "
-                "ensure the device is registered in the Simply-Fi app."
-            )
-
-    encryption_key = matched.get("encryption_key") or ""
-
-    programs = matched.get("programs", [])
-    if not programs:
-        raise SimplyFiCloudError(
-            "Appliance data missing programs — cannot proceed with Full Control setup"
+    for raw in raw_candidates:
+        _LOGGER.debug(
+            "Simply-Fi appliance candidate: brand=%s model=%s type=%s mac=%s",
+            raw.get("brand"),
+            raw.get("appliance_model"),
+            _raw_appliance_type(raw),
+            raw.get("mac_address"),
         )
 
-    app_type = matched.get("appliance_type") or matched.get("applianceTypeName", "")
-    dl_progs = (
-        dw_downloadable_programs if app_type == "dishwasher" else downloadable_programs
-    )
+    allow_empty_programs = expected_types == frozenset({"dishwasher"})
 
-    return CloudApplianceData(
-        mac_address=matched.get("mac_address", ""),
-        encryption_key=encryption_key,
-        appliance_model=matched.get("appliance_model", ""),
-        serial_number=matched.get("sixteen_digits_code", ""),
-        purchase_date=matched.get("purchase_date", ""),
-        programs=programs,
-        interface_type=matched.get("interface_type", ""),
-        downloadable_programs=dl_progs,
-        brand=matched.get("brand", ""),
-        appliance_type=app_type,
+    exact = _find_exact_raw_match(
+        raw_candidates, device_ip, expected_types, known_mac, known_serial
     )
+    if exact is not None:
+        built = _build_appliance_data(
+            exact, downloadable_programs, dw_downloadable_programs, allow_empty_programs
+        )
+        if built is None:
+            raise SimplyFiCloudError(
+                "Appliance data missing programs — cannot proceed with Full Control setup"
+            )
+        return CloudFetchResult(matched=built, candidates=[built])
+
+    if expected_types:
+        typed = [
+            raw for raw in raw_candidates if _raw_appliance_type(raw) in expected_types
+        ]
+        filtered = (
+            typed
+            if typed
+            else [raw for raw in raw_candidates if not _raw_appliance_type(raw)]
+        )
+    else:
+        filtered = raw_candidates
+
+    built_candidates = [
+        built
+        for raw in filtered
+        if (
+            built := _build_appliance_data(
+                raw,
+                downloadable_programs,
+                dw_downloadable_programs,
+                allow_empty_programs,
+            )
+        )
+        is not None
+    ]
+
+    if not built_candidates:
+        raise SimplyFiNoApplianceError(
+            f"No compatible Simply-Fi appliance found for device IP {device_ip} "
+            f"(checked {len(raw_candidates)} registered appliance(s))."
+        )
+
+    if len(built_candidates) == 1:
+        _LOGGER.debug(
+            "Matched single compatible Simply-Fi appliance: %s",
+            format_appliance_label(built_candidates[0]),
+        )
+        return CloudFetchResult(
+            matched=built_candidates[0], candidates=built_candidates
+        )
+
+    _LOGGER.debug(
+        "Found %d compatible Simply-Fi appliances for %s; manual selection required",
+        len(built_candidates),
+        device_ip,
+    )
+    return CloudFetchResult(matched=None, candidates=built_candidates)

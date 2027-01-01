@@ -7,7 +7,9 @@
     "error": {
       "unknown": "Errore sconosciuto",
       "detect_encryption": "Rilevamento crittografia fallito, controlla i log",
-      "cloud_auth": "Impossibile connettersi al cloud Simply-Fi. Controlla le credenziali e riprova."
+      "cloud_auth": "Impossibile connettersi al cloud Simply-Fi. Controlla le credenziali e riprova.",
+      "cloud_no_appliance": "Credenziali accettate, ma nessun elettrodomestico compatibile è stato trovato nel tuo account Simply-Fi.",
+      "cloud_error": "Credenziali accettate, ma il download dei dati da Simply-Fi è fallito. Controlla i log per i dettagli."
     },
     "step": {
       "user": {
@@ -111,6 +113,13 @@
         "data": {
           "email": "Email",
           "password": "Password"
+        }
+      },
+      "cloud_appliance": {
+        "title": "Seleziona l'elettrodomestico",
+        "description": "Nel tuo account Simply-Fi sono registrati più elettrodomestici compatibili. Scegli quello corrispondente al dispositivo {ip_address}.",
+        "data": {
+          "cloud_appliance": "Elettrodomestico"
         }
       }
     }
@@ -732,10 +741,19 @@
         "data": {
           "checkup_schedule": "Frequenza"
         }
+      },
+      "cloud_appliance": {
+        "title": "Seleziona l'elettrodomestico",
+        "description": "Nel tuo account Simply-Fi sono registrati più elettrodomestici compatibili. Scegli quello corrispondente al dispositivo {ip_address}.",
+        "data": {
+          "cloud_appliance": "Elettrodomestico"
+        }
       }
     },
     "error": {
-      "cloud_auth": "Impossibile connettersi al cloud Simply-Fi. Controlla le credenziali e riprova."
+      "cloud_auth": "Impossibile connettersi al cloud Simply-Fi. Controlla le credenziali e riprova.",
+      "cloud_no_appliance": "Credenziali accettate, ma nessun elettrodomestico compatibile è stato trovato nel tuo account Simply-Fi.",
+      "cloud_error": "Credenziali accettate, ma il download dei dati da Simply-Fi è fallito. Controlla i log per i dettagli."
     }
   },
   "selector": {
@@ -835,10 +853,19 @@
           "keep_read_only": {
             "title": "Mantieni modalità Solo Lettura",
             "description": "Questa operazione rimuoverà da Home Assistant le entità di controllo non disponibili e manterrà la lavastoviglie in modalità di solo monitoraggio.\n\nPotrai passare a Controllo Completo in qualsiasi momento dal menu Configura dell'integrazione."
+          },
+          "cloud_appliance": {
+            "title": "Seleziona l'elettrodomestico",
+            "description": "Nel tuo account Simply-Fi sono registrati più elettrodomestici compatibili. Scegli quello corrispondente al dispositivo {ip_address}.",
+            "data": {
+              "cloud_appliance": "Elettrodomestico"
+            }
           }
         },
         "error": {
-          "cloud_auth": "Impossibile connettersi al cloud Simply-Fi. Controlla le credenziali e riprova."
+          "cloud_auth": "Impossibile connettersi al cloud Simply-Fi. Controlla le credenziali e riprova.",
+          "cloud_no_appliance": "Credenziali accettate, ma nessun elettrodomestico compatibile è stato trovato nel tuo account Simply-Fi.",
+          "cloud_error": "Credenziali accettate, ma il download dei dati da Simply-Fi è fallito. Controlla i log per i dettagli."
         },
         "abort": {
           "entry_not_found": "La voce di integrazione della lavastoviglie non è più presente."

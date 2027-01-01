@@ -104,20 +104,20 @@
           "password": "Password"
         }
       },
-      "dishwasher_settings": {
-        "title": "Dishwasher settings",
-        "description": "Configure dishwasher hardware settings. These parameters will be sent directly to the machine over local Wi-Fi.",
+      "cloud_appliance": {
+        "title": "Select your appliance",
+        "description": "Multiple compatible appliances are registered in your Simply-Fi account. Choose the one corresponding to the device at {ip_address}.",
         "data": {
-          "water_hardness": "Water hardness",
-          "dishwasher_buzzer": "End-of-cycle acoustic signal (buzzer)",
-          "dishwasher_remember_last_cycle": "Remember last used program"
+          "cloud_appliance": "Appliance"
         }
       }
     },
     "error": {
       "unknown": "[%key:common::config_flow::error::unknown%]",
       "detect_encryption": "Failed to detect encryption, check logs",
-      "cloud_auth": "Failed to connect to Simply-Fi cloud. Check your credentials and try again."
+      "cloud_auth": "Failed to connect to Simply-Fi cloud. Check your credentials and try again.",
+      "cloud_no_appliance": "Credentials were accepted, but no compatible appliance was found in your Simply-Fi account.",
+      "cloud_error": "Credentials were accepted, but downloading appliance data from Simply-Fi failed. Check the logs for details."
     },
     "abort": {
       "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
@@ -205,10 +205,19 @@
           "dishwasher_buzzer": "End-of-cycle acoustic signal (buzzer)",
           "dishwasher_remember_last_cycle": "Remember last used program"
         }
+      },
+      "cloud_appliance": {
+        "title": "Select your appliance",
+        "description": "Multiple compatible appliances are registered in your Simply-Fi account. Choose the one corresponding to the device at {ip_address}.",
+        "data": {
+          "cloud_appliance": "Appliance"
+        }
       }
     },
     "error": {
-      "cloud_auth": "Failed to connect to Simply-Fi cloud. Check your credentials and try again."
+      "cloud_auth": "Failed to connect to Simply-Fi cloud. Check your credentials and try again.",
+      "cloud_no_appliance": "Credentials were accepted, but no compatible appliance was found in your Simply-Fi account.",
+      "cloud_error": "Credentials were accepted, but downloading appliance data from Simply-Fi failed. Check the logs for details."
     }
   },
   "entity": {
@@ -844,10 +853,19 @@
           "keep_read_only": {
             "title": "Keep Read-Only mode",
             "description": "This will remove the unavailable control entities from Home Assistant and keep your dishwasher in Read-Only monitoring mode.\n\nYou can switch to Full Control later from the integration's Configure menu."
+          },
+          "cloud_appliance": {
+            "title": "Select your appliance",
+            "description": "Multiple compatible appliances are registered in your Simply-Fi account. Choose the one corresponding to the device at {ip_address}.",
+            "data": {
+              "cloud_appliance": "Appliance"
+            }
           }
         },
         "error": {
-          "cloud_auth": "Failed to connect to Simply-Fi cloud. Check your credentials and try again."
+          "cloud_auth": "Failed to connect to Simply-Fi cloud. Check your credentials and try again.",
+          "cloud_no_appliance": "Credentials were accepted, but no compatible appliance was found in your Simply-Fi account.",
+          "cloud_error": "Credentials were accepted, but downloading appliance data from Simply-Fi failed. Check the logs for details."
         },
         "abort": {
           "entry_not_found": "The dishwasher integration entry is no longer present."

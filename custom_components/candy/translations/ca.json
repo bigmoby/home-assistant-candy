@@ -6,7 +6,9 @@
     "error": {
       "unknown": "Error inesperat",
       "detect_encryption": "No s'ha pogut detectar el xifratge, comproveu els registres",
-      "cloud_auth": "No s'ha pogut connectar al núvol Simply-Fi. Comproveu les credencials i torneu a intentar-ho."
+      "cloud_auth": "No s'ha pogut connectar al núvol Simply-Fi. Comproveu les credencials i torneu a intentar-ho.",
+      "cloud_no_appliance": "Credencials acceptades, però no s'ha trobat cap electrodomèstic compatible al teu compte Simply-Fi.",
+      "cloud_error": "Credencials acceptades, però ha fallat la descàrrega de dades des de Simply-Fi. Comprova els registres per obtenir més detalls."
     },
     "step": {
       "user": {
@@ -47,6 +49,13 @@
         "description": "Trieu l'idioma per als noms dels programes i els missatges de l'aparell (recordatoris, errors i resultats de comprovació). Pot ser diferent de l'idioma de Home Assistant.",
         "data": {
           "program_language": "Idioma"
+        }
+      },
+      "cloud_appliance": {
+        "title": "Selecciona el teu electrodomèstic",
+        "description": "Hi ha diversos electrodomèstics compatibles registrats al teu compte Simply-Fi. Tria el que correspon al dispositiu a {ip_address}.",
+        "data": {
+          "cloud_appliance": "Electrodomèstic"
         }
       }
     }

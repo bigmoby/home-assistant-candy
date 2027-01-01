@@ -14,9 +14,22 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 import voluptuous as vol
 
-from .client.cloud import SimplyFiCloudError, fetch_appliance_data
-from .config_flow import CLOUD_SCHEMA, _language_schema, apply_cloud_appliance_data
-from .const import CONF_KEY_PROGRAM_LANGUAGE, DOMAIN, LEGACY_DISHWASHER_CONTROL_ENTITIES
+from .client.cloud import CloudApplianceData, SimplyFiCloudError, fetch_appliance_data
+from .config_flow import (
+    CLOUD_SCHEMA,
+    _language_schema,
+    apply_cloud_appliance_data,
+    cloud_appliance_schema,
+    cloud_error_key,
+)
+from .const import (
+    CONF_KEY_CLOUD_APPLIANCE,
+    CONF_KEY_MAC_ADDRESS,
+    CONF_KEY_PROGRAM_LANGUAGE,
+    CONF_KEY_SERIAL_NUMBER,
+    DOMAIN,
+    LEGACY_DISHWASHER_CONTROL_ENTITIES,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -29,6 +42,7 @@ class DishwasherFullControlRepairFlow(RepairsFlow):
         super().__init__()
         self._entry_id = entry_id
         self._pending_data: dict[str, Any] = {}
+        self._cloud_candidates: list[CloudApplianceData] = []
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
@@ -60,15 +74,18 @@ class DishwasherFullControlRepairFlow(RepairsFlow):
         errors: dict[str, str] = {}
         try:
             async with async_timeout.timeout(30):
-                appliance = await fetch_appliance_data(
+                result = await fetch_appliance_data(
                     session=async_get_clientsession(self.hass),
                     email=user_input["email"],
                     password=user_input["password"],
                     device_ip=entry.data[CONF_IP_ADDRESS],
+                    expected_types=frozenset({"dishwasher"}),
+                    known_mac=str(entry.data.get(CONF_KEY_MAC_ADDRESS, "")),
+                    known_serial=str(entry.data.get(CONF_KEY_SERIAL_NUMBER, "")),
                 )
         except SimplyFiCloudError as err:
             _LOGGER.warning("Simply-Fi cloud fetch failed in repair flow: %s", err)
-            errors["base"] = "cloud_auth"
+            errors["base"] = cloud_error_key(err)
             return self.async_show_form(
                 step_id="switch_to_full_control",
                 data_schema=CLOUD_SCHEMA,
@@ -76,13 +93,43 @@ class DishwasherFullControlRepairFlow(RepairsFlow):
             )
         except Exception:  # pylint: disable=broad-except
             _LOGGER.exception("Unexpected error in repair flow cloud fetch")
-            errors["base"] = "cloud_auth"
+            errors["base"] = "cloud_error"
             return self.async_show_form(
                 step_id="switch_to_full_control",
                 data_schema=CLOUD_SCHEMA,
                 errors=errors,
             )
 
+        if result.matched is None:
+            self._cloud_candidates = result.candidates
+            return await self.async_step_cloud_appliance()
+
+        return await self._apply_cloud_appliance(entry, result.matched)
+
+    async def async_step_cloud_appliance(
+        self, user_input: dict[str, Any] | None = None
+    ) -> data_entry_flow.FlowResult:
+        """Let the user choose which Simply-Fi dishwasher matches this device."""
+        entry = self.hass.config_entries.async_get_entry(self._entry_id)
+        if entry is None:
+            return self.async_abort(reason="entry_not_found")
+
+        if user_input is None:
+            return self.async_show_form(
+                step_id="cloud_appliance",
+                data_schema=cloud_appliance_schema(self._cloud_candidates),
+                description_placeholders={
+                    "ip_address": entry.data.get(CONF_IP_ADDRESS, "")
+                },
+            )
+
+        selected = self._cloud_candidates[int(user_input[CONF_KEY_CLOUD_APPLIANCE])]
+        return await self._apply_cloud_appliance(entry, selected)
+
+    async def _apply_cloud_appliance(
+        self, entry: Any, appliance: CloudApplianceData
+    ) -> data_entry_flow.FlowResult:
+        """Apply fetched cloud appliance data and proceed to language selection."""
         self._pending_data = apply_cloud_appliance_data(
             dict(entry.data),
             appliance,

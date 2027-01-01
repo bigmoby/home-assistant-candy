@@ -31,7 +31,14 @@ from .client import (
     parse_wash_programs,
     supports_dishwasher_statistics,
 )
-from .client.cloud import CloudApplianceData, SimplyFiCloudError, fetch_appliance_data
+from .client.cloud import (
+    CloudApplianceData,
+    SimplyFiAuthError,
+    SimplyFiCloudError,
+    SimplyFiNoApplianceError,
+    fetch_appliance_data,
+    format_appliance_label,
+)
 from .client.decryption import Encryption
 from .client.model import DishwasherStatus, TumbleDryerStatus, WashingMachineStatus
 from .const import (
@@ -43,6 +50,7 @@ from .const import (
     CONF_KEY_BRAND,
     CONF_KEY_CHECKUP_ENABLED,
     CONF_KEY_CHECKUP_SCHEDULE,
+    CONF_KEY_CLOUD_APPLIANCE,
     CONF_KEY_DEVICE_MODEL,
     CONF_KEY_DISHWASHER_BUZZER,
     CONF_KEY_DISHWASHER_REMEMBER_LAST_CYCLE,
@@ -300,6 +308,48 @@ def _dishwasher_settings_schema(
     )
 
 
+def expected_cloud_types(
+    is_washing_machine: bool,
+    is_tumble_dryer: bool,
+    is_dishwasher: bool,
+) -> frozenset[str]:
+    """Return the Simply-Fi appliance_type values compatible with the local device."""
+    if is_washing_machine:
+        return frozenset({"washer", "washer_dryer"})
+    if is_tumble_dryer:
+        return frozenset({"tumble_dryer"})
+    if is_dishwasher:
+        return frozenset({"dishwasher"})
+    return frozenset()
+
+
+def cloud_error_key(err: Exception) -> str:
+    """Map a cloud exception to its config/options/repair flow error translation key."""
+    if isinstance(err, SimplyFiAuthError):
+        return "cloud_auth"
+    if isinstance(err, SimplyFiNoApplianceError):
+        return "cloud_no_appliance"
+    return "cloud_error"
+
+
+def cloud_appliance_schema(candidates: list[CloudApplianceData]) -> vol.Schema:
+    """Build dropdown schema for choosing among compatible Simply-Fi appliances."""
+    options = [
+        SelectOptionDict(value=str(idx), label=format_appliance_label(candidate))
+        for idx, candidate in enumerate(candidates)
+    ]
+    return vol.Schema(
+        {
+            vol.Required(CONF_KEY_CLOUD_APPLIANCE): SelectSelector(
+                SelectSelectorConfig(
+                    options=options,
+                    mode=SelectSelectorMode.DROPDOWN,
+                )
+            )
+        }
+    )
+
+
 def _language_schema(default_lang: str) -> vol.Schema:
     return vol.Schema(
         {
@@ -366,7 +416,7 @@ def apply_cloud_appliance_data(
         new_data[CONF_KEY_APPLIANCE_TYPE] = appliance.appliance_type
         if appliance.appliance_type == "washer_dryer":
             new_data[CONF_KEY_IS_WASHER_DRYER] = True
-    elif appliance.programs:
+    elif not is_tumble_dryer and appliance.programs:
         try:
             parsed = parse_wash_programs(appliance.programs)
             if any(
@@ -376,6 +426,12 @@ def apply_cloud_appliance_data(
                 new_data[CONF_KEY_IS_WASHER_DRYER] = True
         except (KeyError, TypeError, ValueError):
             pass
+    if is_tumble_dryer and not is_dualtech_dryer(appliance.interface_type):
+        _LOGGER.warning(
+            "Tumble dryer interface '%s' is not supported in Full Control mode; setting mode to Read-Only",
+            appliance.interface_type,
+        )
+        new_data[CONF_KEY_MODE] = MODE_READ_ONLY
     return new_data
 
 
@@ -384,6 +440,7 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
 
     def __init__(self) -> None:
         self._pending_data: dict[str, Any] = {}
+        self._cloud_candidates: list[CloudApplianceData] = []
 
     def _is_washing_machine(self) -> bool:
         if CONF_KEY_IS_WASHING_MACHINE in self.config_entry.data:
@@ -930,25 +987,60 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
         errors: dict[str, str] = {}
         try:
             async with async_timeout.timeout(30):
-                appliance = await fetch_appliance_data(
+                result = await fetch_appliance_data(
                     session=async_get_clientsession(self.hass),
                     email=user_input["email"],
                     password=user_input["password"],
                     device_ip=self.config_entry.data[CONF_IP_ADDRESS],
+                    expected_types=expected_cloud_types(
+                        self._is_washing_machine(),
+                        self._is_tumble_dryer(),
+                        self._is_dishwasher(),
+                    ),
+                    known_mac=str(self.config_entry.data.get(CONF_KEY_MAC_ADDRESS, "")),
+                    known_serial=str(
+                        self.config_entry.data.get(CONF_KEY_SERIAL_NUMBER, "")
+                    ),
                 )
         except SimplyFiCloudError as err:
             _LOGGER.warning("Simply-Fi cloud fetch failed in options flow: %s", err)
-            errors["base"] = "cloud_auth"
+            errors["base"] = cloud_error_key(err)
             return self.async_show_form(
                 step_id="update_cloud_data", data_schema=CLOUD_SCHEMA, errors=errors
             )
         except Exception:  # pylint: disable=broad-except
             _LOGGER.exception("Unexpected error in options flow cloud fetch")
-            errors["base"] = "cloud_auth"
+            errors["base"] = "cloud_error"
             return self.async_show_form(
                 step_id="update_cloud_data", data_schema=CLOUD_SCHEMA, errors=errors
             )
 
+        if result.matched is None:
+            self._cloud_candidates = result.candidates
+            return await self.async_step_cloud_appliance()
+
+        return await self._apply_cloud_appliance(result.matched)
+
+    async def async_step_cloud_appliance(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Let the user choose which Simply-Fi appliance matches this device."""
+        if user_input is None:
+            return self.async_show_form(
+                step_id="cloud_appliance",
+                data_schema=cloud_appliance_schema(self._cloud_candidates),
+                description_placeholders={
+                    "ip_address": self.config_entry.data.get(CONF_IP_ADDRESS, "")
+                },
+            )
+
+        selected = self._cloud_candidates[int(user_input[CONF_KEY_CLOUD_APPLIANCE])]
+        return await self._apply_cloud_appliance(selected)
+
+    async def _apply_cloud_appliance(
+        self, appliance: CloudApplianceData
+    ) -> ConfigFlowResult:
+        """Apply fetched cloud appliance data to pending options entry data."""
         self._pending_data = apply_cloud_appliance_data(
             dict(self.config_entry.data),
             appliance,
@@ -1024,6 +1116,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
         self._ip_address: str = ""
         self._config_data: dict[str, Any] = {}  # accumulated config entry data
         self._is_reconfigure: bool = False
+        self._cloud_candidates: list[CloudApplianceData] = []
         self._is_washing_machine: bool = False
         self._is_tumble_dryer: bool = False
         self._is_dishwasher: bool = False
@@ -1277,82 +1370,63 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
         errors: dict[str, str] = {}
         try:
             async with async_timeout.timeout(30):
-                appliance = await fetch_appliance_data(
+                result = await fetch_appliance_data(
                     session=async_get_clientsession(self.hass),
                     email=user_input["email"],
                     password=user_input["password"],
                     device_ip=self._ip_address,
+                    expected_types=expected_cloud_types(
+                        self._is_washing_machine,
+                        self._is_tumble_dryer,
+                        self._is_dishwasher,
+                    ),
+                    known_mac=str(self._config_data.get(CONF_KEY_MAC_ADDRESS, "")),
+                    known_serial=str(self._config_data.get(CONF_KEY_SERIAL_NUMBER, "")),
                 )
         except SimplyFiCloudError as err:
             _LOGGER.warning("Simply-Fi cloud fetch failed: %s", err)
-            errors["base"] = "cloud_auth"
+            errors["base"] = cloud_error_key(err)
             return self.async_show_form(
                 step_id=step_id, data_schema=CLOUD_SCHEMA, errors=errors
             )
         except Exception:  # pylint: disable=broad-except
             _LOGGER.exception("Unexpected error during Simply-Fi cloud fetch")
-            errors["base"] = "cloud_auth"
+            errors["base"] = "cloud_error"
             return self.async_show_form(
                 step_id=step_id, data_schema=CLOUD_SCHEMA, errors=errors
             )
 
-        if self._is_reconfigure:
-            self._config_data[CONF_KEY_MODE] = MODE_FULL_CONTROL
-            if self._is_washing_machine:
-                self._config_data[CONF_KEY_IS_WASHING_MACHINE] = True
-            if self._is_tumble_dryer:
-                self._config_data[CONF_KEY_IS_TUMBLE_DRYER] = True
-            if self._is_dishwasher:
-                self._config_data[CONF_KEY_IS_DISHWASHER] = True
+        if result.matched is None:
+            self._cloud_candidates = result.candidates
+            return await self.async_step_cloud_appliance()
 
-        # Credentials are NOT stored — only the fetched appliance data
-        # Device transport (encryption mode and local key) is detected and verified
-        # during local setup; do not overwrite working local transport with cloud keys.
-        if (
-            CONF_KEY_USE_ENCRYPTION not in self._config_data
-            and appliance.encryption_key
-        ):
-            self._config_data[CONF_KEY_USE_ENCRYPTION] = True
-            self._config_data[CONF_PASSWORD] = appliance.encryption_key
-        if appliance.mac_address:
-            self._config_data[CONF_KEY_MAC_ADDRESS] = appliance.mac_address
-        if appliance.appliance_model:
-            self._config_data[CONF_KEY_DEVICE_MODEL] = appliance.appliance_model
-        if appliance.serial_number:
-            self._config_data[CONF_KEY_SERIAL_NUMBER] = appliance.serial_number
-        if appliance.purchase_date:
-            self._config_data[CONF_KEY_PURCHASE_DATE] = appliance.purchase_date
-        self._config_data[CONF_KEY_PROGRAMS] = appliance.programs
-        self._config_data[CONF_KEY_DOWNLOADABLE_PROGRAMS] = (
-            appliance.downloadable_programs
+        return await self._apply_cloud_appliance(result.matched)
+
+    async def async_step_cloud_appliance(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Let the user choose which Simply-Fi appliance matches this device."""
+        if user_input is None:
+            return self.async_show_form(
+                step_id="cloud_appliance",
+                data_schema=cloud_appliance_schema(self._cloud_candidates),
+                description_placeholders={"ip_address": self._ip_address},
+            )
+
+        selected = self._cloud_candidates[int(user_input[CONF_KEY_CLOUD_APPLIANCE])]
+        return await self._apply_cloud_appliance(selected)
+
+    async def _apply_cloud_appliance(
+        self, appliance: CloudApplianceData
+    ) -> ConfigFlowResult:
+        """Merge fetched cloud appliance data into the pending config entry."""
+        self._config_data = apply_cloud_appliance_data(
+            self._config_data,
+            appliance,
+            is_washing_machine=self._is_washing_machine,
+            is_tumble_dryer=self._is_tumble_dryer,
+            is_dishwasher=self._is_dishwasher,
         )
-        if appliance.interface_type:
-            self._config_data[CONF_KEY_INTERFACE_TYPE] = appliance.interface_type
-        if appliance.brand:
-            self._config_data[CONF_KEY_BRAND] = appliance.brand
-        if appliance.appliance_type:
-            self._config_data[CONF_KEY_APPLIANCE_TYPE] = appliance.appliance_type
-            if appliance.appliance_type == "washer_dryer":
-                self._config_data[CONF_KEY_IS_WASHER_DRYER] = True
-        elif not self._is_tumble_dryer and appliance.programs:
-            try:
-                parsed = parse_wash_programs(appliance.programs)
-                if any(
-                    p.program_type in ("D", "WD") or p.selector_position_dry is not None
-                    for p in parsed
-                ):
-                    self._config_data[CONF_KEY_IS_WASHER_DRYER] = True
-            except (KeyError, TypeError, ValueError):
-                pass
-        if self._is_dishwasher and not appliance.programs:
-            self._config_data[CONF_KEY_PROGRAMS] = DEFAULT_DISHWASHER_PROGRAMS
-        if self._is_tumble_dryer:
-            if not is_dualtech_dryer(appliance.interface_type):
-                _LOGGER.warning(
-                    "Tumble dryer interface '%s' is not supported in Full Control mode; setting mode to Read-Only",
-                    appliance.interface_type,
-                )
-                self._config_data[CONF_KEY_MODE] = MODE_READ_ONLY
 
         return await self.async_step_language()
 

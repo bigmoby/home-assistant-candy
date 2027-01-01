@@ -42,6 +42,7 @@ CONF_KEY_SERIAL_NUMBER = "serial_number"
 CONF_KEY_PURCHASE_DATE = "purchase_date"
 CONF_KEY_PROGRAM_LANGUAGE = "program_language"
 CONF_KEY_BRAND = "brand"
+CONF_KEY_CLOUD_APPLIANCE = "cloud_appliance"
 CONF_KEY_APPLIANCE_TYPE = "appliance_type"
 
 PROGRAM_LANGUAGES: dict[str, str] = {
