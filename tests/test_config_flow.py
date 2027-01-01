@@ -4182,3 +4182,55 @@ def test_cloud_appliance_translations_complete_and_preserve_dishwasher_settings(
         assert "cloud_appliance" in data["config"]["step"], lang
         assert "cloud_error" in data["config"]["error"], lang
         assert "cloud_no_appliance" in data["config"]["error"], lang
+
+
+async def test_options_update_cloud_data_non_dualtech_dryer_sets_read_only(hass):
+    """Options flow downgrades unsupported tumble dryer interfaces to Read-Only."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="opts-non-dualtech-td",
+        data={
+            CONF_IP_ADDRESS: "192.168.0.77",
+            CONF_KEY_USE_ENCRYPTION: False,
+            CONF_KEY_MODE: MODE_FULL_CONTROL,
+            CONF_KEY_IS_TUMBLE_DRYER: True,
+        },
+    )
+    entry.add_to_hass(hass)
+
+    non_dualtech = CloudApplianceData(
+        mac_address="AA:BB:CC:DD:EE:77",
+        encryption_key="",
+        appliance_model="CSO H9A2TE-S",
+        serial_number="7777",
+        purchase_date="",
+        programs=[{"program": {"name": "COTTON", "position": 1}}],
+        downloadable_programs=[],
+        interface_type="WIFIBLE_TD",
+        brand="candy",
+        appliance_type="tumble_dryer",
+    )
+
+    opt = await hass.config_entries.options.async_init(entry.entry_id)
+    opt = await hass.config_entries.options.async_configure(
+        opt["flow_id"], user_input={"next_step": "update_cloud_data"}
+    )
+    with patch(
+        "custom_components.candy.config_flow.fetch_appliance_data",
+        new_callable=AsyncMock,
+        return_value=CloudFetchResult(matched=non_dualtech, candidates=[non_dualtech]),
+    ):
+        opt = await hass.config_entries.options.async_configure(
+            opt["flow_id"],
+            user_input={"email": "user@example.com", "password": "secret"},
+        )
+
+    assert opt["step_id"] == "language"
+    with patch.object(hass.config_entries, "async_reload", new_callable=AsyncMock):
+        opt = await hass.config_entries.options.async_configure(
+            opt["flow_id"], user_input={CONF_KEY_PROGRAM_LANGUAGE: "en"}
+        )
+
+    assert opt["type"] == data_entry_flow.FlowResultType.CREATE_ENTRY
+    assert entry.data[CONF_KEY_MODE] == MODE_READ_ONLY
+    assert entry.data[CONF_KEY_INTERFACE_TYPE] == "WIFIBLE_TD"

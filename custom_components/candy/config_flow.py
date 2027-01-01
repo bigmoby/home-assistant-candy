@@ -426,6 +426,12 @@ def apply_cloud_appliance_data(
                 new_data[CONF_KEY_IS_WASHER_DRYER] = True
         except (KeyError, TypeError, ValueError):
             pass
+    if is_tumble_dryer and not is_dualtech_dryer(appliance.interface_type):
+        _LOGGER.warning(
+            "Tumble dryer interface '%s' is not supported in Full Control mode; setting mode to Read-Only",
+            appliance.interface_type,
+        )
+        new_data[CONF_KEY_MODE] = MODE_READ_ONLY
     return new_data
 
 
@@ -1421,12 +1427,6 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
             is_tumble_dryer=self._is_tumble_dryer,
             is_dishwasher=self._is_dishwasher,
         )
-        if self._is_tumble_dryer and not is_dualtech_dryer(appliance.interface_type):
-            _LOGGER.warning(
-                "Tumble dryer interface '%s' is not supported in Full Control mode; setting mode to Read-Only",
-                appliance.interface_type,
-            )
-            self._config_data[CONF_KEY_MODE] = MODE_READ_ONLY
 
         return await self.async_step_language()
 
